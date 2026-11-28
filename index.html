@@ -13,12 +13,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ewmew11.github.io/" />
   <meta property="og:site_name" content="ewmew11" />
-  <meta property="og:title" content="Mew · Services you can run, read and test" />
-  <meta property="og:description" content="Event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia. Each one runs with a single command." />
+  <meta property="og:title" content="Mew · Full-stack engineer" />
+  <meta property="og:description" content="Full-stack engineer working with NestJS, Elysia, React and Next.js. Personal projects include event-driven payments in Rust and an MCP server on Bun." />
   <meta property="og:image" content="https://ewmew11.github.io/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mew, full-stack engineer: Services you can run, read and test. paystream and shipkit-mcp." />
+  <meta property="og:image:alt" content="Mew, full-stack engineer working with NestJS, Elysia and React." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://ewmew11.github.io/og.png" />
 
@@ -57,7 +57,7 @@
         "https://github.com/ewmew11",
         "https://www.linkedin.com/in/ew-mew-11-saiaungkham/"
       ],
-      "knowsAbout": ["TypeScript", "Bun", "Elysia", "NestJS", "React", "PostgreSQL", "Rust", "Kafka", "Model Context Protocol"]
+      "knowsAbout": ["NestJS", "Elysia", "React", "Next.js", "Bun", "PostgreSQL", "TypeScript", "Rust", "Kafka", "Model Context Protocol"]
     }
   }
   </script>
@@ -100,14 +100,14 @@
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer <span aria-hidden="true">·</span> 7 years, mostly TypeScript</p>
-        <h1 class="hero__title">Services you can run, read and test</h1>
+        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer <span aria-hidden="true">·</span> 7 years in web and mobile</p>
+        <h1 class="hero__title">Full-stack engineer working with NestJS, Elysia and React</h1>
         <p class="hero__lede">
-          Event-driven payments in Rust on Kafka. An MCP server on Bun and Elysia.
-          Each repo starts with one command, ships with tests, and runs CI on every push.
+          Web apps and APIs from the database to the browser, with payments, integrations
+          and AI tooling. Below is my work, including two personal projects you can run yourself.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#paystream">See the projects</a>
+          <a class="btn btn--primary" href="#work">See my work</a>
           <a class="link" href="https://github.com/ewmew11">GitHub profile</a>
         </div>
       </div>
@@ -133,7 +133,7 @@
         <article class="tile">
           <div class="tile__surface">
             <h3 class="tile__name"><a class="tile__link" href="#paystream">paystream</a></h3>
-            <p class="tile__line">Payments that settle exactly once</p>
+            <p class="tile__line">Event-driven payments in Rust</p>
             <p class="tile__desc">Four Rust services on Kafka: fraud scoring, a double-entry ledger in Postgres, and a read model rebuilt from the log.</p>
             <ul class="tile__tags" aria-label="Stack"><li>Rust</li><li>Kafka</li><li>Postgres</li><li>Docker</li></ul>
             <div class="tile__foot">
@@ -145,7 +145,7 @@
         <article class="tile">
           <div class="tile__surface">
             <h3 class="tile__name"><a class="tile__link" href="#shipkit">shipkit-mcp</a></h3>
-            <p class="tile__line">Shipping tools an AI assistant can call</p>
+            <p class="tile__line">An MCP server for AI assistants</p>
             <p class="tile__desc">An MCP server on Bun and Elysia with four typed tools that Claude can discover and call over HTTP or stdio.</p>
             <ul class="tile__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>MCP</li></ul>
             <div class="tile__foot">
@@ -161,7 +161,7 @@
     <section class="project" id="paystream" aria-labelledby="paystream-title">
       <div class="project__head">
         <h2 class="project__title" id="paystream-title">paystream</h2>
-        <p class="project__line">Payments that settle exactly once</p>
+        <p class="project__line">Event-driven payments in Rust</p>
         <p class="project__body">
           Four Rust services on Kafka. Each payment is scored for fraud, settled in a
           double-entry ledger in Postgres, and projected into a read model that rebuilds
@@ -236,11 +236,10 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
       <div class="band__inner">
         <div class="project__head">
           <h2 class="project__title" id="shipkit-title">shipkit-mcp</h2>
-          <p class="project__line">Shipping tools an AI assistant can call</p>
+          <p class="project__line">An MCP server for AI assistants</p>
           <p class="project__body">
-            An MCP server on Bun and Elysia. Four typed tools (chargeable weight, carrier
-            quotes, HS code search and landed cost), each returning structured JSON.
-            It serves both the 2026-07-28 and 2025 protocol revisions over HTTP, plus stdio
+            An MCP server on Bun and Elysia with four typed tools, each returning
+            structured JSON. It serves both the 2026-07-28 and 2025 protocol revisions over HTTP, plus stdio
             for desktop clients.
           </p>
           <a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" /></a>
@@ -319,29 +318,29 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
             <h3 class="job__name">Connex</h3>
             <p class="job__where">CloudCommerce · FastShip</p>
           </div>
-          <p class="job__what">A multi-tenant order management SaaS. I work across checkout, payments, orders and the integrations with Shopify, eBay and carrier APIs.</p>
+          <p class="job__what">A multi-tenant order management app. I work across checkout, payments, orders and the integrations with Shopify, eBay and carrier APIs.</p>
           <p class="job__stack">NestJS · Prisma · PostgreSQL · Vite</p>
         </li>
         <li class="job">
           <div class="job__who">
             <h3 class="job__name">SuperSix</h3>
-            <p class="job__where">Game credit top-up</p>
+            <p class="job__where">Personal project</p>
           </div>
-          <p class="job__what">A B2B platform for game credit top-ups, with a reseller portal and a customer storefront.</p>
+          <p class="job__what">A reseller portal and a customer storefront for game credit top-ups.</p>
           <p class="job__stack">Bun · Elysia · Eden Query · React 19 · Astro</p>
         </li>
         <li class="job">
           <div class="job__who">
             <h3 class="job__name"><a class="link" href="#shipkit">shipkit-mcp</a></h3>
-            <p class="job__where">Open source</p>
+            <p class="job__where">Personal project · open source</p>
           </div>
-          <p class="job__what">An MCP server that gives AI assistants shipping tools: rates, chargeable weight, HS codes and landed cost.</p>
+          <p class="job__what">An MCP server with typed tools for AI assistants, built on Bun and Elysia.</p>
           <p class="job__stack">Bun · Elysia · MCP SDK · zod</p>
         </li>
         <li class="job">
           <div class="job__who">
             <h3 class="job__name"><a class="link" href="#paystream">paystream</a></h3>
-            <p class="job__where">Open source</p>
+            <p class="job__where">Personal project · open source</p>
           </div>
           <p class="job__what">Event-driven payments: fraud scoring, a double-entry ledger and a replayable read model.</p>
           <p class="job__stack">Rust · Kafka · Postgres · Docker</p>
@@ -355,16 +354,16 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
         <h2 class="section-title" id="about-title">About</h2>
         <p class="about__lede">
           I'm Mew, a full-stack engineer with seven years of building web and mobile apps
-          end to end. I work mostly in TypeScript, from the database to the browser: APIs,
+          end to end. I work with frameworks like NestJS, Elysia, React and Next.js, from the database to the browser: APIs,
           dashboards, payments, third-party integrations and AI tooling.
         </p>
         <p>
-          Day to day I build production systems at FastShip and CloudCommerce, including
-          Connex, a multi-tenant order management SaaS that integrates Shopify, eBay and
-          carrier APIs. I'm also building SuperSix, a B2B game-credit top-up platform, and
-          currently experimenting with Python and FastAPI.
+          Day to day I work on several projects at FastShip and CloudCommerce, including
+          Connex, an order management app that integrates Shopify, eBay and carrier APIs.
+          SuperSix is my personal project, and I'm currently experimenting with Python
+          and FastAPI.
         </p>
-        <p>Open to interesting collaborations and opportunities.</p>
+        <p>Open to new opportunities and collaborations.</p>
         <p class="about__also">
           Also on GitHub:
           <a class="link" href="https://github.com/ewmew11/elysiaJS-blank">elysiaJS-blank</a>,
@@ -376,7 +375,7 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
       <div class="stack">
         <h3 class="stack__title">Stack</h3>
         <dl class="stack__list">
-          <div><dt>Backend</dt><dd>TypeScript, Bun, Elysia, NestJS, Node.js, GraphQL, REST</dd></div>
+          <div><dt>Backend</dt><dd>NestJS, Elysia, Bun, Node.js, GraphQL, REST, TypeScript</dd></div>
           <div><dt>Frontend</dt><dd>React 19, Vite, Astro, Tailwind, MUI, Zustand, React Query</dd></div>
           <div><dt>Data</dt><dd>PostgreSQL, MySQL, MariaDB, Redis, Prisma</dd></div>
           <div><dt>Infrastructure</dt><dd>Docker, AWS Lightsail and ECR, Nginx, GitHub Actions</dd></div>
