@@ -27,9 +27,6 @@
   --color-on-graphite-muted: oklch(72% 0.012 258);
   --color-accent-on-graphite: oklch(76% 0.13 256);
 
-  /* Placeholder marker */
-  --color-todo: oklch(55% 0.13 75);
-  --color-todo-soft: oklch(96% 0.035 85);
 
   /* Type */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;

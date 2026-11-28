@@ -1,0 +1,9 @@
+{
+  "name": "ewmew11.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bunx serve . -l 8000",
+    "test": "bun test"
+  }
+}

@@ -3,17 +3,68 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ewmew11 · Backend projects</title>
-  <meta name="description" content="Backend projects by ewmew11: event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia." />
+  <title>Mew · Full-stack engineer</title>
+  <meta name="description" content="Mew (ewmew11), full-stack engineer. Projects: event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia. Each one runs with a single command." />
+  <link rel="canonical" href="https://ewmew11.github.io/" />
   <meta name="color-scheme" content="light" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#f7f9fc" />
+
+  <!-- Share previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ewmew11.github.io/" />
+  <meta property="og:site_name" content="ewmew11" />
+  <meta property="og:title" content="Mew · Services you can run, read and test" />
+  <meta property="og:description" content="Event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia. Each one runs with a single command." />
+  <meta property="og:image" content="https://ewmew11.github.io/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Mew, full-stack engineer: Services you can run, read and test. paystream and shipkit-mcp." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ewmew11.github.io/og.png" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f5fd0'/%3E%3Cpath d='M9 11l6 5-6 5M17 21h6' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "https://ewmew11.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Mew",
+      "alternateName": "ewmew11",
+      "jobTitle": "Full-stack engineer",
+      "url": "https://ewmew11.github.io/",
+      "email": "mailto:ewmew11@gmail.com",
+      "sameAs": [
+        "https://github.com/ewmew11",
+        "https://www.linkedin.com/in/ew-mew-11-saiaungkham/"
+      ],
+      "knowsAbout": ["TypeScript", "Bun", "Elysia", "NestJS", "React", "PostgreSQL", "Rust", "Kafka", "Model Context Protocol"]
+    }
+  }
+  </script>
 </head>
 <body>
+  <!-- One icon set: 1.5px stroke, round caps, drawn on a 16px grid -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-external" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 16 16"><path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.3M3 2.5v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4.5A1.5 1.5 0 0 0 3 3v4.5A1.5 1.5 0 0 0 4.5 9h.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 16 16"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" data-nav>
@@ -27,7 +78,7 @@
       <div class="nav__actions">
         <button class="cmdk-pill" type="button" data-cmdk-open aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K">
           <span class="cmdk-pill__label">Jump to…</span>
-          <kbd>⌘K</kbd>
+          <kbd data-mod-key>⌘K</kbd>
         </button>
         <a class="btn btn--primary" href="#contact">Contact</a>
       </div>
@@ -38,12 +89,7 @@
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="hero__who">
-          <!-- TODO: replace with your name and role -->
-          <span class="todo" title="Placeholder: edit in index.html">Your name</span>
-          <span aria-hidden="true">·</span>
-          <span class="todo" title="Placeholder: edit in index.html">Your role, e.g. Backend engineer</span>
-        </p>
+        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer, mostly TypeScript</p>
         <h1 class="hero__title">Services you can run, read and test.</h1>
         <p class="hero__lede">
           Event-driven payments in Rust on Kafka. An MCP server on Bun and Elysia.
@@ -55,14 +101,14 @@
         </div>
       </div>
 
-      <figure class="term reveal" aria-labelledby="hero-cap">
+      <figure class="term" aria-labelledby="hero-cap">
         <figcaption class="term__label" id="hero-cap">
           <span>paystream · scripts/demo.sh</span>
           <span class="chip">real output</span>
         </figcaption>
-<pre class="term__body" tabindex="0"><code><span class="prompt">$</span> <span data-typein>./scripts/demo.sh</span>
-<span class="dim">Sending payments...</span>
-<span class="dim">Idempotent retry returned the same payment: 01a223ab-482b…</span>
+<pre class="term__body" tabindex="0" aria-label="Output of the paystream demo script"><code><span class="prompt">$</span> <span data-typein>./scripts/demo.sh</span>
+<span class="dim">Waiting for services... ready.</span>
+<span class="dim">Idempotent retry returned the same payment: 01a223bb-e244…</span>
 
 <span class="dim">STATUS     DETAIL</span>
 <span class="ok">settled</span>    coffee
@@ -79,7 +125,7 @@
 
     <!-- ───────────── paystream ───────────── -->
     <section class="project" id="paystream" aria-labelledby="paystream-title">
-      <div class="project__head reveal">
+      <div class="project__head">
         <h2 class="project__title" id="paystream-title">paystream</h2>
         <p class="project__line">Payments that settle exactly once.</p>
         <p class="project__body">
@@ -90,18 +136,18 @@
         <img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" />
       </div>
 
-      <figure class="flow reveal" aria-labelledby="flow-cap">
-        <figcaption class="flow__label" id="flow-cap">Event flow · every message keyed by the paying account</figcaption>
+      <figure class="flow" aria-labelledby="flow-cap">
+        <figcaption class="flow__label" id="flow-cap">Event flow. Every message is keyed by the paying account.</figcaption>
         <ol class="flow__steps">
-          <li><span class="node">payment-api</span><span class="edge">requested</span></li>
-          <li><span class="node node--topic">payment.events</span><span class="edge">fan-out</span></li>
-          <li><span class="node">fraud-detector</span><span class="edge">fraud_checked</span></li>
-          <li><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge">settled · declined</span></li>
-          <li><span class="node">payment-query</span><span class="edge edge--end">replays from offset 0</span></li>
+          <li><span class="node">payment-api</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>requested</span></li>
+          <li><span class="node node--topic">payment.events</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fan-out</span></li>
+          <li><span class="node">fraud-detector</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fraud_checked</span></li>
+          <li><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>settled · declined</span></li>
+          <li><span class="node">payment-query</span><span class="edge"><svg class="icon"><use href="#i-replay"/></svg>replays from offset 0</span></li>
         </ol>
       </figure>
 
-      <dl class="decisions reveal">
+      <dl class="decisions">
         <div>
           <dt>Partitioned by payer</dt>
           <dd>All of an account's events land on one partition, in order. The fraud velocity window and the ledger debits stay correct with any number of instances.</dd>
@@ -120,20 +166,36 @@
         </div>
       </dl>
 
-      <div class="project__foot reveal">
+      <div class="run">
+        <h3 class="run__title">Run it yourself</h3>
+        <p class="run__note">Needs Docker. The first build compiles librdkafka, so allow a few minutes. After that, about 30 seconds.</p>
+        <div class="cmd" data-cmd>
+          <div class="cmd__bar"><span>Terminal</span>
+            <button class="copy" type="button" data-copy aria-label="Copy the paystream commands">
+              <svg class="icon copy__idle"><use href="#i-copy"/></svg>
+              <svg class="icon copy__done"><use href="#i-check"/></svg>
+              <span class="copy__text" data-copy-label>Copy</span>
+            </button>
+          </div>
+<pre class="cmd__body" tabindex="0"><code data-copy-source>git clone https://github.com/ewmew11/paystream && cd paystream
+docker compose up -d --build && ./scripts/demo.sh</code></pre>
+        </div>
+      </div>
+
+      <div class="project__foot">
         <ul class="facts">
-          <li>Rust 2024 · Tokio · Axum · rdkafka · SQLx · Kafka 4 (KRaft)</li>
-          <li>18 unit tests, plus an end-to-end CI job running the full Compose stack</li>
-          <li>3–5 MB of RAM per service, measured in Docker</li>
+          <li><svg class="icon"><use href="#i-dash"/></svg>Rust 2024, Tokio, Axum, rdkafka, SQLx, Kafka 4 (KRaft)</li>
+          <li><svg class="icon"><use href="#i-dash"/></svg>18 unit tests, plus an end-to-end CI job running the full Compose stack</li>
+          <li><svg class="icon"><use href="#i-dash"/></svg>3–5 MB of RAM per service, measured in Docker</li>
         </ul>
-        <a class="link link--strong" href="https://github.com/ewmew11/paystream">Read the code on GitHub</a>
+        <a class="link link--strong" href="https://github.com/ewmew11/paystream">Read the code on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
     <!-- ───────────── shipkit-mcp (the one dark band) ───────────── -->
     <section class="band" id="shipkit" aria-labelledby="shipkit-title">
       <div class="band__inner">
-        <div class="project__head reveal">
+        <div class="project__head">
           <h2 class="project__title" id="shipkit-title">shipkit-mcp</h2>
           <p class="project__line">Shipping tools an AI assistant can call.</p>
           <p class="project__body">
@@ -145,10 +207,10 @@
           <img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" />
         </div>
 
-        <div class="exchange reveal">
+        <div class="exchange">
           <figure class="term term--on-band" aria-labelledby="req-cap">
             <figcaption class="term__label" id="req-cap"><span>POST /mcp · tools/call</span></figcaption>
-<pre class="term__body" tabindex="0"><code>{
+<pre class="term__body" tabindex="0" aria-label="Example MCP tool call request"><code>{
   <span class="key">"method"</span>: "tools/call",
   <span class="key">"params"</span>: {
     <span class="key">"name"</span>: "search_hs_codes",
@@ -161,7 +223,7 @@
           </figure>
           <figure class="term term--on-band" aria-labelledby="res-cap">
             <figcaption class="term__label" id="res-cap"><span>structuredContent</span><span class="chip chip--on-band">result</span></figcaption>
-<pre class="term__body" tabindex="0"><code>{
+<pre class="term__body" tabindex="0" aria-label="Example MCP tool call result"><code>{
   <span class="key">"query"</span>: "leather handbag",
   <span class="key">"matches"</span>: [{
     <span class="key">"code"</span>: "420221",
@@ -174,26 +236,50 @@
           </figure>
         </div>
 
-        <div class="project__foot reveal">
+        <div class="run">
+          <h3 class="run__title">Run it yourself</h3>
+          <p class="run__note">Needs Bun 1.3 or later. The second line connects it to Claude Code.</p>
+          <div class="cmd" data-cmd>
+            <div class="cmd__bar"><span>Terminal</span>
+              <button class="copy" type="button" data-copy aria-label="Copy the shipkit-mcp commands">
+                <svg class="icon copy__idle"><use href="#i-copy"/></svg>
+                <svg class="icon copy__done"><use href="#i-check"/></svg>
+                <span class="copy__text" data-copy-label>Copy</span>
+              </button>
+            </div>
+<pre class="cmd__body" tabindex="0"><code data-copy-source>git clone https://github.com/ewmew11/shipkit-mcp && cd shipkit-mcp
+bun install && bun run dev
+claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
+          </div>
+        </div>
+
+        <div class="project__foot">
           <ul class="facts">
-            <li>TypeScript · Bun · Elysia · MCP TypeScript SDK v2 · zod</li>
-            <li>18 tests, including end-to-end calls through the official MCP client</li>
-            <li>Carriers and tariff rates are mock data, and the README says so</li>
+            <li><svg class="icon"><use href="#i-dash"/></svg>TypeScript, Bun, Elysia, MCP TypeScript SDK v2, zod</li>
+            <li><svg class="icon"><use href="#i-dash"/></svg>18 tests, including end-to-end calls through the official MCP client</li>
+            <li><svg class="icon"><use href="#i-dash"/></svg>Carriers and tariff rates are mock data, and the README says so</li>
           </ul>
-          <a class="link link--strong" href="https://github.com/ewmew11/shipkit-mcp">Read the code on GitHub</a>
+          <a class="link link--strong" href="https://github.com/ewmew11/shipkit-mcp">Read the code on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
 
     <!-- ───────────── About ───────────── -->
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about__text reveal">
+      <div class="about__text">
         <h2 class="section-title" id="about-title">About</h2>
-        <!-- TODO: replace with 2–3 sentences about you -->
-        <p class="todo todo--block">
-          Two or three sentences about you: what you work on, what you enjoy building, and
-          what kind of role or project you're looking for. Edit this in <code>index.html</code>.
+        <p class="about__lede">
+          I'm Mew, a full-stack engineer with seven years of building web and mobile apps
+          end to end. I work mostly in TypeScript, from the database to the browser: APIs,
+          dashboards, payments, third-party integrations and AI tooling.
         </p>
+        <p>
+          Day to day I build production systems at FastShip and CloudCommerce, including
+          Connex, a multi-tenant order management SaaS that integrates Shopify, eBay and
+          carrier APIs. On the side I'm building SuperSix, a B2B game-credit top-up platform,
+          and experimenting with Python and FastAPI.
+        </p>
+        <p>Open to interesting collaborations and opportunities.</p>
         <p class="about__also">
           Also on GitHub:
           <a class="link" href="https://github.com/ewmew11/elysiaJS-blank">elysiaJS-blank</a>,
@@ -202,26 +288,32 @@
         </p>
       </div>
 
-      <div class="toolbox reveal">
+      <div class="toolbox">
         <h3 class="toolbox__title">Toolbox</h3>
         <ul class="toolbox__list">
-          <li>Rust</li><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>Axum</li>
-          <li>Kafka</li><li>PostgreSQL</li><li>Docker</li><li>GitHub Actions</li><li>MCP</li>
+          <li>TypeScript</li><li>Bun</li><li>Elysia</li><li>NestJS</li><li>React 19</li>
+          <li>Astro</li><li>PostgreSQL</li><li>Redis</li><li>Prisma</li><li>Rust</li>
+          <li>Kafka</li><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>MCP</li>
         </ul>
       </div>
     </section>
 
     <!-- ───────────── Contact ───────────── -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="section-title reveal" id="contact-title">Talk about a role or a project.</h2>
-      <div class="contact__actions reveal">
-        <!-- TODO: replace you@example.com with your email -->
-        <a class="btn btn--primary" href="mailto:you@example.com" data-todo>Email me</a>
-        <a class="btn btn--ghost" href="https://github.com/ewmew11">GitHub</a>
-        <!-- TODO: add your LinkedIn URL, or delete this link -->
-        <a class="btn btn--ghost" href="#" data-todo>LinkedIn</a>
+      <h2 class="section-title" id="contact-title">Talk about a role or a project.</h2>
+      <div class="contact__email">
+        <a class="contact__address" href="mailto:ewmew11@gmail.com">ewmew11@gmail.com</a>
+        <button class="copy copy--light" type="button" data-copy="ewmew11@gmail.com" aria-label="Copy email address">
+          <svg class="icon copy__idle"><use href="#i-copy"/></svg>
+          <svg class="icon copy__done"><use href="#i-check"/></svg>
+          <span class="copy__text" data-copy-label>Copy</span>
+        </button>
       </div>
-      <p class="contact__note todo">Placeholder links: set your email and LinkedIn in <code>index.html</code>.</p>
+      <div class="contact__actions">
+        <a class="btn btn--primary" href="mailto:ewmew11@gmail.com">Email me</a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/ew-mew-11-saiaungkham/">LinkedIn<svg class="icon"><use href="#i-external"/></svg></a>
+        <a class="btn btn--ghost" href="https://github.com/ewmew11">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+      </div>
     </section>
   </main>
 
@@ -229,7 +321,7 @@
     <p>
       <span class="wordmark wordmark--sm">ewmew11</span>
       <span aria-hidden="true">·</span>
-      <span>Plain HTML and CSS on GitHub Pages</span>
+      <span>Plain HTML and CSS on GitHub Pages. No cookies, no tracking.</span>
       <span aria-hidden="true">·</span>
       <a class="link" href="https://github.com/ewmew11/ewmew11.github.io">Source</a>
     </p>
@@ -240,11 +332,13 @@
     <div class="cmdk__backdrop" data-cmdk-close></div>
     <div class="cmdk__panel" role="dialog" aria-modal="true" aria-label="Jump to">
       <input class="cmdk__input" type="text" placeholder="Jump to a project, section or link…"
-             aria-label="Search commands" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" />
+             aria-label="Search commands" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" />
       <ul class="cmdk__list" id="cmdk-list" role="listbox" aria-label="Commands"></ul>
       <p class="cmdk__hint"><kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> open · <kbd>esc</kbd> close</p>
     </div>
   </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
 
   <script src="main.js" defer></script>
 </body>

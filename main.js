@@ -1,25 +1,14 @@
-// Progressive enhancement: the page is fully readable without this script.
-document.documentElement.classList.add("js");
+// Progressive enhancement: every section is readable and every link works
+// without this script. It adds the hero type-in, copy buttons and the
+// ⌘K command palette.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const EMAIL = "ewmew11@gmail.com";
 
-/* ───── Reveal: one fade + rise per block, once ───── */
-const reveals = document.querySelectorAll(".reveal");
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
-        }
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px" },
-  );
-  reveals.forEach((el) => io.observe(el));
-} else {
-  reveals.forEach((el) => el.classList.add("is-in"));
+/* ───── Show the right shortcut for this keyboard ───── */
+if (!isMac) {
+  document.querySelectorAll("[data-mod-key]").forEach((k) => (k.textContent = "Ctrl K"));
 }
 
 /* ───── Hero: type the command in once, then stay static ───── */
@@ -43,16 +32,80 @@ const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
+/* ───── Toast: one polite live region for feedback ───── */
+const toast = document.querySelector("[data-toast]");
+let toastTimer;
+function announce(message) {
+  clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.classList.add("is-on");
+  toastTimer = setTimeout(() => toast.classList.remove("is-on"), 2200);
+}
+
+/* ───── Copy to clipboard ───── */
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Fallback for browsers or contexts without the async clipboard API.
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch { ok = false; }
+    area.remove();
+    return ok;
+  }
+}
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  const label = button.querySelector("[data-copy-label]");
+  const source = button.closest("[data-cmd]")?.querySelector("[data-copy-source]");
+  let resetTimer;
+
+  button.addEventListener("click", async () => {
+    const text = button.dataset.copy || source?.textContent.trim() || "";
+    if (!text) return;
+    button.disabled = true;
+    const ok = await copyText(text);
+    button.disabled = false;
+    button.dataset.state = ok ? "success" : "error";
+    label.textContent = ok ? "Copied" : isMac ? "Press ⌘C" : "Press Ctrl+C";
+    if (!ok && source) {
+      // Select the text so the visitor can copy it by hand.
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+    announce(ok ? "Copied to clipboard" : "Couldn't copy. The text is selected, copy it by hand.");
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      delete button.dataset.state;
+      label.textContent = "Copy";
+    }, 2000);
+  });
+});
+
 /* ───── ⌘K command palette ───── */
+const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
 const COMMANDS = [
-  { label: "paystream", hint: "section", href: "#paystream" },
-  { label: "shipkit-mcp", hint: "section", href: "#shipkit" },
-  { label: "About", hint: "section", href: "#about" },
-  { label: "Contact", hint: "section", href: "#contact" },
-  { label: "paystream on GitHub", hint: "repo ↗", href: "https://github.com/ewmew11/paystream" },
-  { label: "shipkit-mcp on GitHub", hint: "repo ↗", href: "https://github.com/ewmew11/shipkit-mcp" },
-  { label: "All repositories", hint: "github ↗", href: "https://github.com/ewmew11?tab=repositories" },
-  { label: "Page source", hint: "repo ↗", href: "https://github.com/ewmew11/ewmew11.github.io" },
+  { label: "paystream", hint: "Section", href: "#paystream" },
+  { label: "shipkit-mcp", hint: "Section", href: "#shipkit" },
+  { label: "About", hint: "Section", href: "#about" },
+  { label: "Contact", hint: "Section", href: "#contact" },
+  { label: "Copy email address", hint: EMAIL, run: async () => announce((await copyText(EMAIL)) ? `Copied ${EMAIL}` : `Couldn't copy. Email: ${EMAIL}`) },
+  { label: "paystream on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/paystream", external: true },
+  { label: "shipkit-mcp on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/shipkit-mcp", external: true },
+  { label: "All repositories", hint: "GitHub", href: "https://github.com/ewmew11?tab=repositories", external: true },
+  { label: "LinkedIn profile", hint: "LinkedIn", href: "https://www.linkedin.com/in/ew-mew-11-saiaungkham/", external: true },
+  { label: "Print or save as PDF", hint: "Print", run: () => window.print() },
 ];
 
 const root = document.querySelector("[data-cmdk]");
@@ -70,7 +123,7 @@ function render() {
   if (results.length === 0) {
     const li = document.createElement("li");
     li.className = "cmdk__empty";
-    li.textContent = "No matches. Try “repo” or “contact”.";
+    li.textContent = "No matches. Try “github”, “email” or “print”.";
     list.append(li);
     input.removeAttribute("aria-activedescendant");
     return;
@@ -85,6 +138,7 @@ function render() {
     label.textContent = c.label;
     const hint = document.createElement("small");
     hint.textContent = c.hint;
+    if (c.external) hint.insertAdjacentHTML("beforeend", icon("i-external"));
     li.append(label, hint);
     li.addEventListener("mousemove", () => {
       if (active !== i) { active = i; render(); }
@@ -99,6 +153,7 @@ function render() {
 function open() {
   lastFocus = document.activeElement;
   root.hidden = false;
+  document.body.style.overflow = "hidden";
   input.value = "";
   active = 0;
   render();
@@ -107,11 +162,13 @@ function open() {
 
 function close() {
   root.hidden = true;
+  document.body.style.overflow = "";
   lastFocus?.focus?.();
 }
 
 function run(cmd) {
   close();
+  if (cmd.run) return cmd.run();
   if (cmd.href.startsWith("#")) {
     const target = document.querySelector(cmd.href);
     target?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
