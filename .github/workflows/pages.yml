@@ -47,7 +47,7 @@ jobs:
                 logo.svg favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png \
                 og.png site.webmanifest robots.txt sitemap.xml _site/
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
