@@ -1,0 +1,71 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Cobalt · enrichment: none (real captured output) · nav: N13 · footer: Ft2
+ * tone: technical · anchor hue: cobalt 256
+ * audience: hiring engineers + tech recruiters · use: open the two project repos, then make contact
+ */
+:root {
+  /* Paper + ink (cool, never #fff / #000) */
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.5% 0.006 252);
+  --color-ink: oklch(24% 0.02 258);
+  --color-ink-2: oklch(34% 0.018 257);
+  --color-muted: oklch(48% 0.016 257);
+  --color-rule: oklch(90% 0.008 255);
+  --color-rule-2: oklch(84% 0.01 255);
+
+  /* The one signal */
+  --color-accent: oklch(52% 0.2 256);
+  --color-accent-hover: oklch(46% 0.19 257);
+  --color-accent-ink: oklch(98.5% 0.004 250);
+  --color-accent-soft: oklch(94% 0.03 256);
+  --color-focus: oklch(52% 0.2 256);
+
+  /* Graphite (code + the one dark band) */
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(26% 0.017 260);
+  --color-graphite-rule: oklch(34% 0.016 260);
+  --color-on-graphite: oklch(93% 0.008 255);
+  --color-on-graphite-muted: oklch(72% 0.012 258);
+  --color-accent-on-graphite: oklch(76% 0.13 256);
+
+  /* Placeholder marker */
+  --color-todo: oklch(55% 0.13 75);
+  --color-todo-soft: oklch(96% 0.035 85);
+
+  /* Type */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
+  --text-display: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --rule-1: 1px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-reveal: 600ms;
+
+  --measure: 62ch;
+  --page-max: 72rem;
+}
