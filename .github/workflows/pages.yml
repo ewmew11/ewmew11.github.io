@@ -44,7 +44,7 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html 404.html styles.css tokens.css main.js fonts \
-                favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png \
+                logo.svg favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png \
                 og.png site.webmanifest robots.txt sitemap.xml _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
