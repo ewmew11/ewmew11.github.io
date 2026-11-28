@@ -28,7 +28,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn answers bots with status 999, so it can't be checked here.
-          args: --no-progress --exclude linkedin.com --exclude 127.0.0.1 index.html 404.html
+          args: --no-progress --root-dir ${{ github.workspace }} --exclude linkedin.com --exclude 127.0.0.1 index.html 404.html
           fail: true
 
   deploy:
