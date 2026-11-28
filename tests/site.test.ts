@@ -88,6 +88,16 @@ describe("index.html", () => {
   });
 });
 
+describe("brand", () => {
+  test("the logo symbol exists and the nav and footer use it", () => {
+    const html = read("index.html");
+    expect(html).toContain('<symbol id="logo"');
+    expect([...html.matchAll(/<use href="#logo"\/>/g)].length).toBeGreaterThanOrEqual(2);
+    expect(read("logo.svg")).toContain("<title>Mew</title>");
+    expect(read("favicon.svg")).toContain("<svg");
+  });
+});
+
 describe("site files", () => {
   test("web manifest is valid and its icons exist", () => {
     const manifest = JSON.parse(read("site.webmanifest"));

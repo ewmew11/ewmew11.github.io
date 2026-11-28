@@ -1,0 +1,20 @@
+<!doctype html><html><head><link rel="stylesheet" href="../tokens.css"><style>
+body{margin:0;background:var(--color-paper);font:14px system-ui;color:var(--color-ink);padding:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.opt{display:grid;gap:12px;justify-items:start}
+.row{display:flex;gap:16px;align-items:center}
+.tile{background:var(--color-accent);border-radius:22%;display:grid;place-items:center}
+svg{display:block}
+</style></head><body>
+<script>
+const V = {
+ E: `<path d="M7 24.5 L9.4 7.5 L16 16.4 L22.6 7.5 L25 24.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="12.6" cy="21" r="1.6" fill="currentColor"/><circle cx="19.4" cy="21" r="1.6" fill="currentColor"/>`,
+ F: `<path fill-rule="evenodd" d="M5.5 26 L8.4 5.5 L16 15 L23.6 5.5 L26.5 26 Z M12.6 19.4 a1.75 1.75 0 1 0 0.01 0 Z M19.4 19.4 a1.75 1.75 0 1 0 0.01 0 Z" fill="currentColor"/>`,
+ G: `<path d="M7 24.5 L9.4 7.5 L16 16.4 L22.6 7.5 L25 24.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="12.6" cy="21" r="1.6" fill="currentColor"/><circle cx="19.4" cy="21" r="1.6" fill="currentColor"/><path d="M15 24.6 h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+};
+for (const [k, g] of Object.entries(V)) {
+  const svg = (s, col) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32" style="color:${col}">${g}</svg>`;
+  document.body.insertAdjacentHTML("beforeend", `<div class="opt"><b>${k}</b>
+   <div class="row">${svg(128,'var(--color-accent)')}<div class="tile" style="width:128px;height:128px">${svg(104,'var(--color-accent-ink)')}</div></div>
+   <div class="row"><div class="tile" style="width:32px;height:32px">${svg(26,'var(--color-accent-ink)')}</div><div class="tile" style="width:16px;height:16px">${svg(13,'var(--color-accent-ink)')}</div>${svg(20,'var(--color-ink)')}<span style="font:500 20px var(--font-display)">Mew</span></div></div>`);
+}
+</script></body></html>

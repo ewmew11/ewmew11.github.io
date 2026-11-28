@@ -1,34 +1,36 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Cobalt · enrichment: none (real captured output) · nav: N13 · footer: Ft2
- * tone: technical · anchor hue: cobalt 256
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Rosewood (custom: smooth red on cream) · enrichment: none (real captured output) · nav: N13 · footer: Ft2
+ * tone: technical · anchor hue: rosewood 26
  * audience: hiring engineers + tech recruiters · use: open the two project repos, then make contact
  */
 :root {
-  /* Paper + ink (cool, never #fff / #000) */
-  --color-paper: oklch(98.5% 0.004 250);
-  --color-paper-2: oklch(96.5% 0.006 252);
-  --color-ink: oklch(24% 0.02 258);
-  --color-ink-2: oklch(34% 0.018 257);
-  --color-muted: oklch(48% 0.016 257);
-  --color-rule: oklch(90% 0.008 255);
-  --color-rule-2: oklch(84% 0.01 255);
+  /* Rosewood: smooth red on cream. Inspired by warm editorial palettes, but its
+   * own values: a deeper, redder accent (hue 26) on a peachier cream (hue 78). */
 
-  /* The one signal */
-  --color-accent: oklch(52% 0.2 256);
-  --color-accent-hover: oklch(46% 0.19 257);
-  --color-accent-ink: oklch(98.5% 0.004 250);
-  --color-accent-soft: oklch(94% 0.03 256);
-  --color-focus: oklch(52% 0.2 256);
+  /* Paper + ink (warm, never #fff / #000) */
+  --color-paper: oklch(97.6% 0.016 78);
+  --color-paper-2: oklch(95.4% 0.022 74);
+  --color-ink: oklch(24% 0.022 32);
+  --color-ink-2: oklch(35% 0.022 36);
+  --color-muted: oklch(48% 0.022 42);
+  --color-rule: oklch(89.5% 0.016 70);
+  --color-rule-2: oklch(83.5% 0.02 64);
 
-  /* Graphite (code + the one dark band) */
-  --color-graphite: oklch(22% 0.016 260);
-  --color-graphite-2: oklch(26% 0.017 260);
-  --color-graphite-rule: oklch(34% 0.016 260);
-  --color-on-graphite: oklch(93% 0.008 255);
-  --color-on-graphite-muted: oklch(72% 0.012 258);
-  --color-accent-on-graphite: oklch(76% 0.13 256);
-  --color-accent-glow: oklch(76% 0.13 256 / 0.16);
-  --color-lift-shadow: oklch(48% 0.03 257 / 0.22);
+  /* The one signal: rosewood red */
+  --color-accent: oklch(50% 0.165 26);
+  --color-accent-hover: oklch(44% 0.155 25);
+  --color-accent-ink: oklch(98% 0.014 78);
+  --color-accent-soft: oklch(93.5% 0.035 30);
+  --color-focus: oklch(50% 0.165 26);
 
+  /* Warm ink panels (code + the one dark band) */
+  --color-graphite: oklch(21.5% 0.016 34);
+  --color-graphite-2: oklch(25.5% 0.018 34);
+  --color-graphite-rule: oklch(34% 0.02 36);
+  --color-on-graphite: oklch(94% 0.014 78);
+  --color-on-graphite-muted: oklch(75% 0.02 64);
+  --color-accent-on-graphite: oklch(75% 0.115 30);
+  --color-accent-glow: oklch(75% 0.115 30 / 0.16);
+  --color-lift-shadow: oklch(40% 0.05 35 / 0.22);
 
   /* Type */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;

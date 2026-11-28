@@ -1,4 +1,4 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Cobalt · enrichment: none (real captured output) · nav: N13 · footer: Ft2
+/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Rosewood (custom) · enrichment: none (real captured output) · nav: N13 · footer: Ft2
  * Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4
  * Every colour and font below references a token from tokens.css.
  * Monospace is reserved for code, commands and identifiers.
@@ -115,13 +115,12 @@ p code, dd code {
   display: flex; align-items: center; gap: var(--space-md);
   padding: var(--space-xs) var(--space-md);
 }
-.wordmark {
-  font: 500 var(--text-lg)/1 var(--font-mono);
-  color: var(--color-ink); text-decoration: none; letter-spacing: 0;
-  white-space: nowrap;
-}
-.wordmark::before { content: "~/"; color: var(--color-accent); }
-.wordmark--sm { font-size: var(--text-sm); }
+.brand { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--color-ink); text-decoration: none; white-space: nowrap; }
+.brand__mark { width: 1.75rem; height: 1.75rem; color: var(--color-accent); transition: transform var(--dur-base) var(--ease-out); }
+.brand__name { font: 500 var(--text-lg)/1 var(--font-display); }
+.brand:hover .brand__mark { transform: rotate(-6deg); }
+.brand--sm .brand__mark { width: 1.25rem; height: 1.25rem; }
+.brand--sm .brand__name { font-size: var(--text-sm); }
 .nav__links { display: flex; gap: var(--space-md); }
 .nav__links a {
   color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); white-space: nowrap;
@@ -341,14 +340,33 @@ main > section.band {
 .about__text .section-title { margin-bottom: var(--space-2xs); }
 .about__lede { font-size: var(--text-lg); color: var(--color-ink); }
 .about__also { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
-.toolbox { border-top: var(--rule-1) solid var(--color-rule); padding-top: var(--space-sm); align-self: start; }
-.toolbox__title { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); margin-bottom: var(--space-sm); letter-spacing: 0; }
-.toolbox__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-.toolbox__list li {
-  font-size: var(--text-sm); line-height: 1; color: var(--color-ink);
-  border: var(--rule-1) solid var(--color-rule-2); border-radius: var(--radius-sm);
-  padding: 0.5rem 0.75rem;
+.stack { border-top: var(--rule-1) solid var(--color-rule); padding-top: var(--space-sm); align-self: start; }
+.stack__title { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); margin-bottom: var(--space-xs); }
+.stack__list { margin: 0; display: grid; }
+.stack__list div {
+  display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); gap: var(--space-sm);
+  padding: var(--space-xs) 0; border-bottom: var(--rule-1) solid var(--color-rule);
+  font-size: var(--text-sm);
 }
+.stack__list dt { color: var(--color-muted); }
+.stack__list dd { margin: 0; color: var(--color-ink); }
+
+/* ───── Work history ───── */
+.history { display: grid; gap: var(--space-xl); padding-bottom: var(--space-3xl); }
+.history__head { display: grid; gap: var(--space-sm); max-width: var(--measure); }
+.history__lede { font-size: var(--text-lg); color: var(--color-ink-2); }
+.jobs { list-style: none; margin: 0; padding: 0; border-top: var(--rule-1) solid var(--color-rule); }
+.job {
+  display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, 15rem);
+  gap: var(--space-lg); align-items: baseline;
+  padding: var(--space-md) 0; border-bottom: var(--rule-1) solid var(--color-rule);
+}
+.job__who { display: grid; gap: var(--space-3xs); }
+.job__name { font-size: var(--text-xl); letter-spacing: -0.01em; }
+.job__name .link { white-space: nowrap; }
+.job__where { font-size: var(--text-sm); color: var(--color-muted); }
+.job__what { color: var(--color-ink-2); max-width: 52ch; }
+.job__stack { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ───── Contact ───── */
 .contact {
@@ -507,6 +525,8 @@ main > section.band {
 .badge-link { display: inline-block; margin-top: var(--space-2xs); border-radius: 4px; }
 .badge-link .badge { margin: 0; filter: grayscale(1); opacity: 0.7; transition: filter var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
 .badge-link:hover .badge, .badge-link:focus-visible .badge { filter: none; opacity: 1; }
+.band .badge-link .badge { filter: grayscale(1) brightness(1.5); opacity: 0.85; }
+.band .badge-link:hover .badge, .band .badge-link:focus-visible .badge { filter: none; opacity: 1; }
 
 /* Project index: the two projects, front and centre */
 .work { padding-bottom: var(--space-3xl); display: grid; gap: var(--space-md); }
@@ -569,11 +589,10 @@ main > section.band {
 .nav__ind.is-on { opacity: 1; }
 .nav__links a[aria-current="true"] { color: var(--color-ink); background-size: 0% 1px; }
 
-.toolbox__list li { transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-.toolbox__list li:hover { border-color: var(--color-accent); color: var(--color-accent); }
 
 /* Reduced motion: final states, no travel. Colour and border changes stay as feedback. */
 @media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand__mark { transform: none; }
   .tile:hover .tile__surface, .tile:focus-within .tile__surface,
   .tile:hover .icon--down { transform: none; }
   .tile:hover .icon--down { transform: rotate(90deg); }
@@ -592,11 +611,15 @@ main > section.band {
   .flow__steps { grid-template-columns: minmax(0, 1fr); }
   .flow__steps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .exchange, .about { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
+  .job__stack { grid-column: 2; }
 }
 @media (max-width: 48rem) {
   .nav__links { display: none; }
   .cmdk-pill { gap: var(--space-xs); }
   .decisions, .tiles { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+  .job__stack { grid-column: auto; }
   .tile__surface { padding: var(--space-md); }
   main > section, .band__inner { padding-inline: var(--space-sm); }
   .nav__inner { padding: var(--space-xs) var(--space-sm); gap: var(--space-xs); }

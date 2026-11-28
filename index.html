@@ -7,7 +7,7 @@
   <meta name="description" content="Mew (ewmew11), full-stack engineer. Projects: event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia. Each one runs with a single command." />
   <link rel="canonical" href="https://ewmew11.github.io/" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#f7f9fc" />
+  <meta name="theme-color" content="#fdf6eb" />
 
   <!-- Share previews -->
   <meta property="og:type" content="website" />
@@ -65,6 +65,7 @@
 <body>
   <!-- One icon set: 1.5px stroke, round caps, drawn on a 16px grid -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo" viewBox="0 0 32 32"><path d="M7 24.5 L9.4 7.5 L16 16.4 L22.6 7.5 L25 24.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter" stroke-miterlimit="10"/><circle cx="12.6" cy="21" r="1.6" fill="currentColor"/><circle cx="19.4" cy="21" r="1.6" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-external" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-replay" viewBox="0 0 16 16"><path d="M3.5 8a4.5 4.5 0 1 0 1.4-3.3M3 2.5v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -77,11 +78,12 @@
 
   <header class="nav" data-nav>
     <div class="nav__inner">
-      <a class="wordmark" href="#top" aria-label="ewmew11, back to top">ewmew11</a>
+      <a class="brand" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <nav class="nav__links" aria-label="Sections">
         <span class="nav__ind" aria-hidden="true"></span>
         <a href="#paystream">paystream</a>
         <a href="#shipkit">shipkit-mcp</a>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
       </nav>
       <div class="nav__actions">
@@ -98,7 +100,7 @@
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer, mostly TypeScript</p>
+        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer <span aria-hidden="true">·</span> 7 years, mostly TypeScript</p>
         <h1 class="hero__title">Services you can run, read and test</h1>
         <p class="hero__lede">
           Event-driven payments in Rust on Kafka. An MCP server on Bun and Elysia.
@@ -165,7 +167,7 @@
           double-entry ledger in Postgres, and projected into a read model that rebuilds
           itself by replaying the log.
         </p>
-        <a class="badge-link" href="https://github.com/ewmew11/paystream/actions" aria-label="paystream CI runs"><img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" /></a>
+        <a class="badge-link" href="https://github.com/ewmew11/paystream/actions" aria-label="paystream CI runs"><img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" /></a>
       </div>
 
       <figure class="flow" aria-labelledby="flow-cap" data-flow>
@@ -241,7 +243,7 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
             It serves both the 2026-07-28 and 2025 protocol revisions over HTTP, plus stdio
             for desktop clients.
           </p>
-          <a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" /></a>
+          <a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" /></a>
         </div>
 
         <div class="exchange" data-exchange>
@@ -305,6 +307,48 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
       </div>
     </section>
 
+    <!-- ───────────── Work ───────────── -->
+    <section class="history" id="work" aria-labelledby="work-history-title">
+      <div class="history__head">
+        <h2 class="section-title" id="work-history-title">Work</h2>
+        <p class="history__lede">Seven years of building web and mobile apps end to end. Most of that work is private, so here is what each system does and what it runs on.</p>
+      </div>
+      <ol class="jobs">
+        <li class="job">
+          <div class="job__who">
+            <h3 class="job__name">Connex</h3>
+            <p class="job__where">CloudCommerce · FastShip</p>
+          </div>
+          <p class="job__what">A multi-tenant order management SaaS. I work across checkout, payments, orders and the integrations with Shopify, eBay and carrier APIs.</p>
+          <p class="job__stack">NestJS · Prisma · PostgreSQL · Vite</p>
+        </li>
+        <li class="job">
+          <div class="job__who">
+            <h3 class="job__name">SuperSix</h3>
+            <p class="job__where">Game credit top-up</p>
+          </div>
+          <p class="job__what">A B2B platform for game credit top-ups, with a reseller portal and a customer storefront.</p>
+          <p class="job__stack">Bun · Elysia · Eden Query · React 19 · Astro</p>
+        </li>
+        <li class="job">
+          <div class="job__who">
+            <h3 class="job__name"><a class="link" href="#shipkit">shipkit-mcp</a></h3>
+            <p class="job__where">Open source</p>
+          </div>
+          <p class="job__what">An MCP server that gives AI assistants shipping tools: rates, chargeable weight, HS codes and landed cost.</p>
+          <p class="job__stack">Bun · Elysia · MCP SDK · zod</p>
+        </li>
+        <li class="job">
+          <div class="job__who">
+            <h3 class="job__name"><a class="link" href="#paystream">paystream</a></h3>
+            <p class="job__where">Open source</p>
+          </div>
+          <p class="job__what">Event-driven payments: fraud scoring, a double-entry ledger and a replayable read model.</p>
+          <p class="job__stack">Rust · Kafka · Postgres · Docker</p>
+        </li>
+      </ol>
+    </section>
+
     <!-- ───────────── About ───────────── -->
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about__text">
@@ -317,8 +361,8 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
         <p>
           Day to day I build production systems at FastShip and CloudCommerce, including
           Connex, a multi-tenant order management SaaS that integrates Shopify, eBay and
-          carrier APIs. On the side I'm building SuperSix, a B2B game-credit top-up platform,
-          and experimenting with Python and FastAPI.
+          carrier APIs. I'm also building SuperSix, a B2B game-credit top-up platform, and
+          currently experimenting with Python and FastAPI.
         </p>
         <p>Open to interesting collaborations and opportunities.</p>
         <p class="about__also">
@@ -329,13 +373,17 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
         </p>
       </div>
 
-      <div class="toolbox">
-        <h3 class="toolbox__title">Toolbox</h3>
-        <ul class="toolbox__list">
-          <li>TypeScript</li><li>Bun</li><li>Elysia</li><li>NestJS</li><li>React 19</li>
-          <li>Astro</li><li>PostgreSQL</li><li>Redis</li><li>Prisma</li><li>Rust</li>
-          <li>Kafka</li><li>Docker</li><li>AWS</li><li>GitHub Actions</li><li>MCP</li>
-        </ul>
+      <div class="stack">
+        <h3 class="stack__title">Stack</h3>
+        <dl class="stack__list">
+          <div><dt>Backend</dt><dd>TypeScript, Bun, Elysia, NestJS, Node.js, GraphQL, REST</dd></div>
+          <div><dt>Frontend</dt><dd>React 19, Vite, Astro, Tailwind, MUI, Zustand, React Query</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, MySQL, MariaDB, Redis, Prisma</dd></div>
+          <div><dt>Infrastructure</dt><dd>Docker, AWS Lightsail and ECR, Nginx, GitHub Actions</dd></div>
+          <div><dt>Auth</dt><dd>JWT, Google OAuth</dd></div>
+          <div><dt>AI tooling</dt><dd>Claude Code, Anthropic SDK, MCP</dd></div>
+          <div><dt>In the portfolio</dt><dd>Rust, Kafka</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -360,7 +408,7 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
 
   <footer class="footer">
     <p>
-      <span class="wordmark wordmark--sm">ewmew11</span>
+      <a class="brand brand--sm" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <span aria-hidden="true">·</span>
       <span>Plain HTML and CSS on GitHub Pages. No cookies, no tracking.</span>
       <span aria-hidden="true">·</span>

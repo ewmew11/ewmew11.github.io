@@ -212,6 +212,7 @@ const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/><
 const COMMANDS = [
   { label: "paystream", hint: "Section", href: "#paystream" },
   { label: "shipkit-mcp", hint: "Section", href: "#shipkit" },
+  { label: "Work", hint: "Section", href: "#work" },
   { label: "About", hint: "Section", href: "#about" },
   { label: "Contact", hint: "Section", href: "#contact" },
   { label: "Copy email address", hint: EMAIL, run: async () => announce((await copyText(EMAIL)) ? `Copied ${EMAIL}` : `Couldn't copy. Email: ${EMAIL}`) },
@@ -337,7 +338,7 @@ if ("IntersectionObserver" in window && navInd) {
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  ["top", "paystream", "shipkit", "about", "contact"].forEach((id) => {
+  ["top", "paystream", "shipkit", "work", "about", "contact"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
