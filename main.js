@@ -11,20 +11,134 @@ if (!isMac) {
   document.querySelectorAll("[data-mod-key]").forEach((k) => (k.textContent = "Ctrl K"));
 }
 
-/* ───── Hero: type the command in once, then stay static ───── */
-const typein = document.querySelector("[data-typein]");
-if (typein && !reduceMotion) {
-  const text = typein.textContent;
-  typein.textContent = "";
-  typein.classList.add("is-typing");
-  let i = 0;
-  const tick = () => {
-    typein.textContent = text.slice(0, ++i);
-    if (i < text.length) setTimeout(tick, 55);
-    else setTimeout(() => typein.classList.remove("is-typing"), 900);
-  };
-  setTimeout(tick, 400);
+/* ───── Motion helpers ───── */
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+window.__runClaimed = true;
+
+function busy(button, on) {
+  if (!button) return;
+  button.disabled = on;
+  button.setAttribute("aria-busy", String(on));
 }
+
+/** Run once when the element is half in view. */
+function onceInView(el, fn) {
+  if (!el) return;
+  if (!("IntersectionObserver" in window)) return fn();
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); fn(); }
+  }, { threshold: 0.45 });
+  io.observe(el);
+}
+
+/* ───── Focal moment: the hero terminal runs the demo ───── */
+const runEl = document.querySelector("[data-run]");
+const heroReplay = document.querySelector('[data-replay="hero"]');
+let heroRunning = false;
+
+async function playHero() {
+  if (!runEl || heroRunning) return;
+  heroRunning = true;
+  busy(heroReplay, true);
+  const lines = [...runEl.querySelectorAll(".ln")];
+  const finalLine = runEl.querySelector("[data-final]");
+
+  if (reduceMotion) {
+    // No travel: everything is already in its final state; acknowledge with the settle tint.
+    document.documentElement.classList.remove("will-run");
+    finalLine.classList.remove("is-flash"); void finalLine.offsetWidth; finalLine.classList.add("is-flash");
+    await wait(400);
+    busy(heroReplay, false); heroRunning = false;
+    return;
+  }
+
+  // Fade out the previous run's output instead of cutting it, then reset.
+  if (!document.documentElement.classList.contains("will-run") && !runEl.classList.contains("is-running")) {
+    runEl.classList.add("is-clearing");
+    await wait(200);
+  }
+  runEl.classList.add("is-running");
+  runEl.classList.remove("is-clearing");
+  document.documentElement.classList.remove("will-run");
+  lines.forEach((l) => l.classList.remove("is-shown"));
+  const statuses = [...runEl.querySelectorAll(".st[data-st]")];
+  statuses.forEach((st) => {
+    st.dataset.cls ??= st.classList.contains("ok") ? "ok" : "bad";
+    st.classList.remove("ok", "bad");
+    st.dataset.pending = "";
+    st.textContent = "pending";
+  });
+  const cmd = runEl.querySelector("[data-typein]");
+  const command = (cmd.dataset.text ??= cmd.textContent);
+  cmd.textContent = "";
+
+  // Type the command.
+  lines[0].classList.add("is-shown");
+  cmd.classList.add("is-typing");
+  await wait(250);
+  for (let i = 1; i <= command.length; i++) { cmd.textContent = command.slice(0, i); await wait(48); }
+  await wait(380);
+  cmd.classList.remove("is-typing");
+
+  // Print the output; each payment shows "pending", then resolves.
+  for (const line of lines.slice(1)) {
+    line.classList.add("is-shown");
+    const st = line.querySelector(".st[data-st]");
+    if (st) {
+      await wait(170);
+      st.textContent = st.dataset.st;
+      delete st.dataset.pending;
+      st.classList.add(st.dataset.cls);
+      st.animate([{ opacity: 0.25, filter: "blur(3px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+      await wait(90);
+    } else {
+      await wait(line.textContent.trim() ? 150 : 60);
+    }
+  }
+  finalLine.classList.remove("is-flash"); void finalLine.offsetWidth; finalLine.classList.add("is-flash");
+  await wait(300);
+  runEl.classList.remove("is-running");
+  busy(heroReplay, false);
+  heroRunning = false;
+}
+heroReplay?.addEventListener("click", playHero);
+onceInView(runEl, () => setTimeout(playHero, 250));
+
+/* ───── Sequences driven by one class: restart = remove, reflow, add ─────
+ * The sequence ends when its last animation ends (with a fallback timeout),
+ * so JS never cuts the CSS short. */
+function playSequence(el, button, lastSelector, fallbackMs) {
+  if (!el || el.classList.contains("is-playing")) return;
+  busy(button, true);
+  void el.offsetWidth;
+  el.classList.add("is-playing");
+  const last = el.querySelector(lastSelector);
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    last?.removeEventListener("animationend", onEnd);
+    el.classList.remove("is-playing");
+    busy(button, false);
+  };
+  const onEnd = (e) => { if (e.target === last) finish(); };
+  last?.addEventListener("animationend", onEnd);
+  setTimeout(finish, fallbackMs);
+}
+
+/* paystream: one payment travels through the services */
+const flowEl = document.querySelector("[data-flow]");
+const flowReplay = document.querySelector('[data-replay="flow"]');
+const playFlow = () => playSequence(flowEl, flowReplay, "li:last-child .node", 3400);
+flowReplay?.addEventListener("click", playFlow);
+onceInView(flowEl, playFlow);
+
+/* shipkit-mcp: the request goes out, the response arrives */
+const exEl = document.querySelector("[data-exchange]");
+const exReplay = document.querySelector('[data-replay="exchange"]');
+const playExchange = () => playSequence(exEl, exReplay, "[data-response] .term__body", 1400);
+exReplay?.addEventListener("click", playExchange);
+onceInView(exEl, playExchange);
 
 /* ───── Nav: frost once the page scrolls ───── */
 const nav = document.querySelector("[data-nav]");
@@ -196,20 +310,37 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "Tab") { e.preventDefault(); input.focus(); } // keep focus inside the dialog
 });
 
-/* ───── Highlight the nav link for the section in view ───── */
+/* ───── Nav: one indicator slides to the section in view ───── */
+const navWrap = document.querySelector(".nav__links");
+const navInd = document.querySelector(".nav__ind");
 const navLinks = [...document.querySelectorAll(".nav__links a")];
-if ("IntersectionObserver" in window) {
+let currentLink = null;
+
+function placeIndicator() {
+  if (!currentLink || !currentLink.offsetParent) { navInd?.classList.remove("is-on"); return; }
+  const a = currentLink.getBoundingClientRect();
+  const w = navWrap.getBoundingClientRect();
+  navInd.style.setProperty("--ind-x", `${a.left - w.left}px`);
+  navInd.style.setProperty("--ind-w", `${a.width}px`);
+  navInd.classList.add("is-on");
+}
+
+if ("IntersectionObserver" in window && navInd) {
   const spy = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
-        navLinks.forEach((a) => a.setAttribute("aria-current", String(a.hash === `#${e.target.id}`)));
+        currentLink = navLinks.find((a) => a.hash === `#${e.target.id}`) ?? null;
+        navLinks.forEach((a) => a.setAttribute("aria-current", String(a === currentLink)));
+        placeIndicator();
       }
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  ["paystream", "shipkit", "about"].forEach((id) => {
+  ["top", "paystream", "shipkit", "about", "contact"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) spy.observe(el);
   });
+  window.addEventListener("resize", placeIndicator, { passive: true });
+  document.fonts?.ready.then(placeIndicator);
 }

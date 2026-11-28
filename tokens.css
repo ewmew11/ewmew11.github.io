@@ -26,6 +26,8 @@
   --color-on-graphite: oklch(93% 0.008 255);
   --color-on-graphite-muted: oklch(72% 0.012 258);
   --color-accent-on-graphite: oklch(76% 0.13 256);
+  --color-accent-glow: oklch(76% 0.13 256 / 0.16);
+  --color-lift-shadow: oklch(48% 0.03 257 / 0.22);
 
 
   /* Type */
@@ -62,6 +64,7 @@
   --dur-fast: 150ms;
   --dur-base: 240ms;
   --dur-reveal: 600ms;
+  --dur-slow: 420ms;
 
   --measure: 62ch;
   --page-max: 72rem;

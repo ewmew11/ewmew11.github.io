@@ -32,6 +32,14 @@
   <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Hide only the lines the hero run is about to print, before first paint.
+    // Failsafe: if main.js never claims the run, show everything after 2.5s.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("will-run");
+      setTimeout(function () { if (!window.__runClaimed) document.documentElement.classList.remove("will-run"); }, 2500);
+    }
+  </script>
 
   <script type="application/ld+json">
   {
@@ -71,6 +79,7 @@
     <div class="nav__inner">
       <a class="wordmark" href="#top" aria-label="ewmew11, back to top">ewmew11</a>
       <nav class="nav__links" aria-label="Sections">
+        <span class="nav__ind" aria-hidden="true"></span>
         <a href="#paystream">paystream</a>
         <a href="#shipkit">shipkit-mcp</a>
         <a href="#about">About</a>
@@ -90,7 +99,7 @@
     <section class="hero" id="top">
       <div class="hero__text">
         <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer, mostly TypeScript</p>
-        <h1 class="hero__title">Services you can run, read and test.</h1>
+        <h1 class="hero__title">Services you can run, read and test</h1>
         <p class="hero__lede">
           Event-driven payments in Rust on Kafka. An MCP server on Bun and Elysia.
           Each repo starts with one command, ships with tests, and runs CI on every push.
@@ -104,46 +113,74 @@
       <figure class="term" aria-labelledby="hero-cap">
         <figcaption class="term__label" id="hero-cap">
           <span>paystream · scripts/demo.sh</span>
-          <span class="chip">real output</span>
+          <span class="term__tools">
+            <span class="chip">real output</span>
+            <button class="replay replay--dark" type="button" data-replay="hero" aria-label="Replay the demo run">
+              <svg class="icon"><use href="#i-replay"/></svg><span>Replay</span>
+            </button>
+          </span>
         </figcaption>
-<pre class="term__body" tabindex="0" aria-label="Output of the paystream demo script"><code><span class="prompt">$</span> <span data-typein>./scripts/demo.sh</span>
-<span class="dim">Waiting for services... ready.</span>
-<span class="dim">Idempotent retry returned the same payment: 01a223bb-e244…</span>
-
-<span class="dim">STATUS     DETAIL</span>
-<span class="ok">settled</span>    coffee
-<span class="bad">rejected</span>   invoice 42: large amount, round amount
-<span class="bad">declined</span>   rent: insufficient funds
-<span class="bad">declined</span>   wrong currency: payment in USD, accounts in USD/EUR
-<span class="bad">rejected</span>   self: self-transfer
-<span class="ok">settled</span>    burst 4: velocity: 5 payments in 60s
-
-<span class="dim">Ledger check:</span>
-{"balanced":<span class="ok">true</span>,"entries":12,"net_minor":0}</code></pre>
+<pre class="term__body" tabindex="0" aria-label="Output of the paystream demo script" data-run><code><span class="ln"><span class="prompt">$</span> <span data-typein>./scripts/demo.sh</span></span><span class="ln dim">Waiting for services... ready.</span><span class="ln dim">Idempotent retry returned the same payment: 01a223bb-e244…</span><span class="ln"> </span><span class="ln dim"><span class="st">STATUS</span>DETAIL</span><span class="ln"><span class="st ok" data-st="settled">settled</span>coffee</span><span class="ln"><span class="st bad" data-st="rejected">rejected</span>invoice 42: large amount, round amount</span><span class="ln"><span class="st bad" data-st="declined">declined</span>rent: insufficient funds</span><span class="ln"><span class="st bad" data-st="declined">declined</span>wrong currency: payment in USD, accounts in USD/EUR</span><span class="ln"><span class="st bad" data-st="rejected">rejected</span>self: self-transfer</span><span class="ln"><span class="st ok" data-st="settled">settled</span>burst 4: velocity: 5 payments in 60s</span><span class="ln"> </span><span class="ln dim">Ledger check:</span><span class="ln" data-final>{"balanced":<span class="ok">true</span>,"entries":12,"net_minor":0}</span></code></pre>
       </figure>
+    </section>
+
+    <!-- ───────────── Project index ───────────── -->
+    <section class="work" aria-labelledby="work-title">
+      <h2 class="work__title" id="work-title">Projects</h2>
+      <div class="tiles">
+        <article class="tile">
+          <div class="tile__surface">
+            <h3 class="tile__name"><a class="tile__link" href="#paystream">paystream</a></h3>
+            <p class="tile__line">Payments that settle exactly once</p>
+            <p class="tile__desc">Four Rust services on Kafka: fraud scoring, a double-entry ledger in Postgres, and a read model rebuilt from the log.</p>
+            <ul class="tile__tags" aria-label="Stack"><li>Rust</li><li>Kafka</li><li>Postgres</li><li>Docker</li></ul>
+            <div class="tile__foot">
+              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down"><use href="#i-arrow"/></svg></span>
+              <a class="tile__gh" href="https://github.com/ewmew11/paystream">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+            </div>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="tile__surface">
+            <h3 class="tile__name"><a class="tile__link" href="#shipkit">shipkit-mcp</a></h3>
+            <p class="tile__line">Shipping tools an AI assistant can call</p>
+            <p class="tile__desc">An MCP server on Bun and Elysia with four typed tools that Claude can discover and call over HTTP or stdio.</p>
+            <ul class="tile__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>MCP</li></ul>
+            <div class="tile__foot">
+              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down"><use href="#i-arrow"/></svg></span>
+              <a class="tile__gh" href="https://github.com/ewmew11/shipkit-mcp">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ───────────── paystream ───────────── -->
     <section class="project" id="paystream" aria-labelledby="paystream-title">
       <div class="project__head">
         <h2 class="project__title" id="paystream-title">paystream</h2>
-        <p class="project__line">Payments that settle exactly once.</p>
+        <p class="project__line">Payments that settle exactly once</p>
         <p class="project__body">
           Four Rust services on Kafka. Each payment is scored for fraud, settled in a
           double-entry ledger in Postgres, and projected into a read model that rebuilds
           itself by replaying the log.
         </p>
-        <img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" />
+        <a class="badge-link" href="https://github.com/ewmew11/paystream/actions" aria-label="paystream CI runs"><img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" /></a>
       </div>
 
-      <figure class="flow" aria-labelledby="flow-cap">
-        <figcaption class="flow__label" id="flow-cap">Event flow. Every message is keyed by the paying account.</figcaption>
+      <figure class="flow" aria-labelledby="flow-cap" data-flow>
+        <figcaption class="flow__label">
+          <span id="flow-cap">Event flow. Every message is keyed by the paying account.</span>
+          <button class="replay" type="button" data-replay="flow" aria-label="Send a payment through the event flow">
+            <svg class="icon"><use href="#i-arrow"/></svg><span>Send a payment</span>
+          </button>
+        </figcaption>
         <ol class="flow__steps">
-          <li><span class="node">payment-api</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>requested</span></li>
-          <li><span class="node node--topic">payment.events</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fan-out</span></li>
-          <li><span class="node">fraud-detector</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fraud_checked</span></li>
-          <li><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>settled · declined</span></li>
-          <li><span class="node">payment-query</span><span class="edge"><svg class="icon"><use href="#i-replay"/></svg>replays from offset 0</span></li>
+          <li style="--i:0"><span class="node">payment-api</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>requested</span></li>
+          <li style="--i:1"><span class="node node--topic">payment.events</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fan-out</span></li>
+          <li style="--i:2"><span class="node">fraud-detector</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fraud_checked</span></li>
+          <li style="--i:3"><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>settled · declined</span></li>
+          <li style="--i:4"><span class="node">payment-query</span><span class="edge"><svg class="icon"><use href="#i-replay"/></svg>replays from offset 0</span></li>
         </ol>
       </figure>
 
@@ -197,19 +234,23 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
       <div class="band__inner">
         <div class="project__head">
           <h2 class="project__title" id="shipkit-title">shipkit-mcp</h2>
-          <p class="project__line">Shipping tools an AI assistant can call.</p>
+          <p class="project__line">Shipping tools an AI assistant can call</p>
           <p class="project__body">
             An MCP server on Bun and Elysia. Four typed tools (chargeable weight, carrier
             quotes, HS code search and landed cost), each returning structured JSON.
             It serves both the 2026-07-28 and 2025 protocol revisions over HTTP, plus stdio
             for desktop clients.
           </p>
-          <img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" />
+          <a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" /></a>
         </div>
 
-        <div class="exchange">
+        <div class="exchange" data-exchange>
           <figure class="term term--on-band" aria-labelledby="req-cap">
-            <figcaption class="term__label" id="req-cap"><span>POST /mcp · tools/call</span></figcaption>
+            <figcaption class="term__label" id="req-cap"><span>POST /mcp · tools/call</span>
+              <button class="replay replay--dark" type="button" data-replay="exchange" aria-label="Call the tool again">
+                <svg class="icon"><use href="#i-arrow"/></svg><span>Call the tool</span>
+              </button>
+            </figcaption>
 <pre class="term__body" tabindex="0" aria-label="Example MCP tool call request"><code>{
   <span class="key">"method"</span>: "tools/call",
   <span class="key">"params"</span>: {
@@ -221,7 +262,7 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
   }
 }</code></pre>
           </figure>
-          <figure class="term term--on-band" aria-labelledby="res-cap">
+          <figure class="term term--on-band term--response" aria-labelledby="res-cap" data-response>
             <figcaption class="term__label" id="res-cap"><span>structuredContent</span><span class="chip chip--on-band">result</span></figcaption>
 <pre class="term__body" tabindex="0" aria-label="Example MCP tool call result"><code>{
   <span class="key">"query"</span>: "leather handbag",
@@ -300,7 +341,7 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
 
     <!-- ───────────── Contact ───────────── -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="section-title" id="contact-title">Talk about a role or a project.</h2>
+      <h2 class="section-title" id="contact-title">Talk about a role or a project</h2>
       <div class="contact__email">
         <a class="contact__address" href="mailto:ewmew11@gmail.com">ewmew11@gmail.com</a>
         <button class="copy copy--light" type="button" data-copy="ewmew11@gmail.com" aria-label="Copy email address">
