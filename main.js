@@ -210,6 +210,8 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 /* ───── ⌘K command palette ───── */
 const icon = (id) => `<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#${id}"/></svg>`;
 const COMMANDS = [
+  { label: "Projects", hint: "Section", href: "#projects" },
+  { label: "Showcase: seven more projects", hint: "Section", href: "#showcase" },
   { label: "paystream", hint: "Section", href: "#paystream" },
   { label: "shipkit-mcp", hint: "Section", href: "#shipkit" },
   { label: "Work", hint: "Section", href: "#work" },
@@ -218,6 +220,13 @@ const COMMANDS = [
   { label: "Copy email address", hint: EMAIL, run: async () => announce((await copyText(EMAIL)) ? `Copied ${EMAIL}` : `Couldn't copy. Email: ${EMAIL}`) },
   { label: "paystream on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/paystream", external: true },
   { label: "shipkit-mcp on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/shipkit-mcp", external: true },
+  { label: "orderflow on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/orderflow", external: true },
+  { label: "tracksmith on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/tracksmith", external: true },
+  { label: "lineup on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/lineup", external: true },
+  { label: "tenantkit on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/tenantkit", external: true },
+  { label: "boardroom on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/boardroom", external: true },
+  { label: "evalkit on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/evalkit", external: true },
+  { label: "flagpole on GitHub", hint: "GitHub", href: "https://github.com/ewmew11/flagpole", external: true },
   { label: "All repositories", hint: "GitHub", href: "https://github.com/ewmew11?tab=repositories", external: true },
   { label: "LinkedIn profile", hint: "LinkedIn", href: "https://www.linkedin.com/in/ew-mew-11-saiaungkham/", external: true },
   { label: "Print or save as PDF", hint: "Print", run: () => window.print() },
@@ -345,3 +354,222 @@ if ("IntersectionObserver" in window && navInd) {
   window.addEventListener("resize", placeIndicator, { passive: true });
   document.fonts?.ready.then(placeIndicator);
 }
+
+/* ═════════════ Scroll-driven motion ═════════════
+ * Native scrolling is never hijacked. Each frame we read where three sections
+ * sit, derive a 0..1 progress for each, and ease the drawn value towards it
+ * (frame-rate independent damping). CSS turns the variables into transforms.
+ * Nothing runs with reduced motion; the pinned showcase only on large screens.
+ */
+(() => {
+  const html = document.documentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const pinMQ = matchMedia("(min-width: 60rem) and (min-height: 40rem)");
+  const hero = document.querySelector(".hero");
+  const band = document.querySelector("main > section.band");
+  const sc = document.querySelector("[data-showcase]");
+  const items = sc ? [...sc.querySelectorAll("[data-sc-item]")] : [];
+  const tabs = sc ? [...sc.querySelectorAll("[data-sc-tab]")] : [];
+  const count = items.length;
+  const clamp = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+  const keys = ["hero", "band", "scP", "scEnter", "scLocal"];
+  const cur = Object.fromEntries(keys.map((k) => [k, 0]));
+  const tgt = { ...cur };
+  let active = -1;
+  let raf = 0;
+  let last = 0;
+
+  function syncModes() {
+    html.classList.toggle("motion", !reduce.matches);
+    html.classList.toggle("sc-pin", !reduce.matches && pinMQ.matches);
+    if (!html.classList.contains("sc-pin")) {
+      items.forEach((el) => el.classList.remove("is-active", "is-past", "is-off"));
+      tabs.forEach((t) => t.removeAttribute("aria-current"));
+      active = -1;
+    }
+  }
+
+  function measure() {
+    const vh = innerHeight;
+    if (hero) {
+      const r = hero.getBoundingClientRect();
+      tgt.hero = clamp(-r.top / (r.height * 0.8));
+    }
+    if (band) {
+      const r = band.getBoundingClientRect();
+      const enter = clamp((r.top - vh * 0.2) / (vh * 0.65));
+      const leave = clamp((vh * 0.8 - r.bottom) / (vh * 0.65));
+      tgt.band = Math.max(enter, leave);
+    }
+    if (sc && html.classList.contains("sc-pin")) {
+      const r = sc.getBoundingClientRect();
+      const run = r.height - vh;
+      const p = run > 0 ? clamp(-r.top / run) : 0;
+      tgt.scP = p;
+      tgt.scEnter = clamp(1 - r.top / (vh * 0.9));
+      const pos = Math.min(p * count, count - 0.0001);
+      const idx = Math.floor(pos);
+      tgt.scLocal = (pos - idx - 0.5) * 2;
+      sc.classList.toggle("is-rail-in", tgt.scEnter > 0.55);
+      if (idx !== active) setActive(idx);
+    }
+  }
+
+  // Only the active panel and the one leaving are rendered; the rest are
+  // display:none so the pinned stage stays cheap to scroll.
+  // A panel that is fading out keeps rendering until its fade has finished,
+  // even if the scroll has already moved past the next one.
+  const offTimers = new Map();
+  const FADE_MS = 950;
+  function retire(el, i) {
+    if (offTimers.has(el)) return; // already fading; its timer will switch it off
+    offTimers.set(el, setTimeout(() => {
+      offTimers.delete(el);
+      if (active !== i) el.classList.add("is-off");
+    }, FADE_MS));
+  }
+  function setActive(idx) {
+    const prev = active;
+    active = idx;
+    items.forEach((el, i) => {
+      el.classList.toggle("is-past", i < idx);
+      if (i === idx) {
+        clearTimeout(offTimers.get(el));
+        offTimers.delete(el);
+        if (el.classList.contains("is-off")) {
+          el.classList.remove("is-off");
+          void el.offsetWidth; // commit the hidden start state so the entrance transitions
+        }
+        el.classList.add("is-active");
+      } else if (i === prev || offTimers.has(el)) {
+        el.classList.remove("is-active");
+        retire(el, i);
+      } else {
+        el.classList.remove("is-active");
+        el.classList.add("is-off");
+      }
+    });
+    tabs.forEach((t, i) => (i === idx ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+  }
+
+  // Each variable goes on the one element that reads it, so a frame's style
+  // invalidation stays small.
+  const win = sc?.querySelector(".showcase__window");
+  const meter = sc?.querySelector(".showcase__meter span");
+  const heroText = hero?.querySelector(".hero__text");
+  const heroTerm = hero?.querySelector(".term");
+  const localTargets = items.map((el) => [...el.querySelectorAll(".sc__shot > img")]);
+  function write() {
+    const hx = cur.hero.toFixed(4);
+    heroText?.style.setProperty("--hero-x", hx);
+    heroTerm?.style.setProperty("--hero-x", hx);
+    band?.style.setProperty("--band-k", cur.band.toFixed(4));
+    if (sc && html.classList.contains("sc-pin")) {
+      meter?.style.setProperty("--sc-p", cur.scP.toFixed(4));
+      win?.style.setProperty("--sc-enter", cur.scEnter.toFixed(4));
+      const lx = cur.scLocal.toFixed(4);
+      localTargets[active]?.forEach((img) => img.style.setProperty("--sc-local", lx));
+    }
+  }
+
+  function frame(now) {
+    const dt = Math.min(64, now - (last || now - 16.7));
+    last = now;
+    measure();
+    // ~0.14 per 60 Hz frame: settles in about 300 ms, smooth but never laggy.
+    const a = 1 - Math.pow(1 - 0.14, dt / 16.7);
+    let moving = false;
+    for (const k of keys) {
+      const d = tgt[k] - cur[k];
+      // The local parallax snaps when the active panel changes, rather than sweeping back.
+      if (k === "scLocal" && Math.abs(d) > 1) cur[k] = tgt[k];
+      else if (Math.abs(d) > 0.0005) { cur[k] += d * a; moving = true; }
+      else cur[k] = tgt[k];
+    }
+    write();
+    raf = moving ? requestAnimationFrame(frame) : 0;
+    if (!raf) last = 0;
+  }
+
+  function kick() {
+    if (reduce.matches) return;
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+
+  function jumpTo(i, smooth) {
+    const r = sc.getBoundingClientRect();
+    const run = r.height - innerHeight;
+    const top = scrollY + r.top + ((i + 0.5) / count) * run;
+    scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  }
+
+  tabs.forEach((t, i) =>
+    t.addEventListener("click", (e) => {
+      if (!html.classList.contains("sc-pin")) return; // stacked: the anchor works natively
+      e.preventDefault();
+      jumpTo(i, true);
+      history.replaceState(null, "", t.getAttribute("href"));
+      // Land keyboard and screen-reader users on the project they picked,
+      // once the smooth scroll has settled.
+      let landed = false;
+      const land = () => { if (!landed) { landed = true; items[i].focus({ preventScroll: true }); } };
+      addEventListener("scrollend", land, { once: true });
+      setTimeout(land, 1200); // no scroll needed, or no scrollend support
+    }),
+  );
+
+  function onModeChange() {
+    syncModes();
+    if (reduce.matches) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      for (const k of keys) cur[k] = tgt[k] = 0;
+      write();
+      return;
+    }
+    measure();
+    for (const k of keys) cur[k] = tgt[k];
+    write();
+  }
+
+  // Decode the showcase screenshots before the stage arrives, so a panel swap
+  // never waits on a JPEG decode mid-scroll.
+  if (sc && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      sc.querySelectorAll("img").forEach((img) => {
+        img.loading = "eager";
+        img.decode?.().catch(() => {});
+      });
+    }, { rootMargin: "150% 0px" });
+    io.observe(sc);
+  }
+
+  // Stacked mode: reveal each panel once as it scrolls into view.
+  if ("IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); reveal.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -12% 0px" });
+    items.forEach((el) => reveal.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add("is-in"));
+  }
+
+  reduce.addEventListener("change", onModeChange);
+  pinMQ.addEventListener("change", onModeChange);
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick, { passive: true });
+
+  syncModes();
+  if (!reduce.matches) {
+    // Arriving on a deep link to a showcase panel: land on its step.
+    const m = location.hash.match(/^#sc-(.+)$/);
+    const i = m ? items.findIndex((el) => el.id === `sc-${m[1]}`) : -1;
+    if (i >= 0 && html.classList.contains("sc-pin")) jumpTo(i, false);
+    measure();
+    for (const k of keys) cur[k] = tgt[k];
+    write();
+  }
+})();

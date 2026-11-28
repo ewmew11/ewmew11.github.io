@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf _site && mkdir _site
-cp -r index.html 404.html styles.css tokens.css main.js fonts \
+cp -r index.html 404.html styles.css tokens.css main.js fonts shots \
       logo.svg favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png \
       og.png site.webmanifest robots.txt sitemap.xml _site/
 

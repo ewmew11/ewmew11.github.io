@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mew · Full-stack engineer</title>
-  <meta name="description" content="Mew (ewmew11), full-stack engineer. Projects: event-driven payments in Rust on Kafka, and an MCP server on Bun and Elysia. Each one runs with a single command." />
+  <meta name="description" content="Mew (ewmew11), full-stack engineer. Nine open-source projects, including event-driven payments in Rust on Kafka, an order management system, multi-carrier shipment tracking and an MCP server. Each one runs with a single command." />
   <link rel="canonical" href="https://ewmew11.github.io/" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#fdf6eb" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://ewmew11.github.io/" />
   <meta property="og:site_name" content="ewmew11" />
   <meta property="og:title" content="Mew · Full-stack engineer" />
-  <meta property="og:description" content="Full-stack engineer working with NestJS, Elysia, React and Next.js. Personal projects include event-driven payments in Rust and an MCP server on Bun." />
+  <meta property="og:description" content="Full-stack engineer working with NestJS, Elysia, React and Next.js. Personal projects include an order management system, multi-carrier shipment tracking, event-driven payments in Rust and an MCP server on Bun." />
   <meta property="og:image" content="https://ewmew11.github.io/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -35,6 +35,12 @@
   <script>
     // Hide only the lines the hero run is about to print, before first paint.
     // Failsafe: if main.js never claims the run, show everything after 2.5s.
+    // Scroll-driven motion is opt-in: only with JS, motion allowed, and (for the
+    // pinned showcase) a screen big enough to pin a stage. Otherwise it all stacks.
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+      if (matchMedia("(min-width: 60rem) and (min-height: 40rem)").matches) document.documentElement.classList.add("sc-pin");
+    }
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("will-run");
       setTimeout(function () { if (!window.__runClaimed) document.documentElement.classList.remove("will-run"); }, 2500);
@@ -57,7 +63,7 @@
         "https://github.com/ewmew11",
         "https://www.linkedin.com/in/ew-mew-11-saiaungkham/"
       ],
-      "knowsAbout": ["NestJS", "Elysia", "React", "Next.js", "Bun", "PostgreSQL", "TypeScript", "Rust", "Kafka", "Model Context Protocol"]
+      "knowsAbout": ["NestJS", "Elysia", "React", "Next.js", "Bun", "PostgreSQL", "TypeScript", "Rust", "Kafka", "Python", "FastAPI", "Model Context Protocol"]
     }
   }
   </script>
@@ -81,6 +87,7 @@
       <a class="brand" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <nav class="nav__links" aria-label="Sections">
         <span class="nav__ind" aria-hidden="true"></span>
+        <a href="#projects">Projects</a>
         <a href="#paystream">paystream</a>
         <a href="#shipkit">shipkit-mcp</a>
         <a href="#work">Work</a>
@@ -100,11 +107,11 @@
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
       <div class="hero__text">
-        <p class="hero__who">Mew <span aria-hidden="true">·</span> Full-stack engineer <span aria-hidden="true">·</span> 7 years in web and mobile</p>
         <h1 class="hero__title">Full-stack engineer working with NestJS, Elysia and React</h1>
+        <p class="hero__who">Mew <span aria-hidden="true">·</span> 7 years in web and mobile</p>
         <p class="hero__lede">
           Web apps and APIs from the database to the browser, with payments, integrations
-          and AI tooling. Below is my work, including two personal projects you can run yourself.
+          and AI tooling. Below is my work, plus nine personal projects you can run yourself.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href="#work">See my work</a>
@@ -127,8 +134,11 @@
     </section>
 
     <!-- ───────────── Project index ───────────── -->
-    <section class="work" aria-labelledby="work-title">
-      <h2 class="work__title" id="work-title">Projects</h2>
+    <section class="work" id="projects" aria-labelledby="work-title">
+      <div class="work__head">
+        <h2 class="work__title" id="work-title">Projects</h2>
+        <p class="work__lede">Two in depth, seven more in the showcase below. Every README says what is real and what is mock data.</p>
+      </div>
       <div class="tiles">
         <article class="tile">
           <div class="tile__surface">
@@ -154,6 +164,172 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Showcase: seven more, scrubbed by scroll ───────────── -->
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title" data-showcase style="--count:7">
+      <div class="showcase__pin">
+        <div class="showcase__head">
+          <h2 class="section-title" id="showcase-title">Seven more, built the same way</h2>
+          <p class="showcase__lede">Each one has tests and CI on every push, and a README that says what is real and what is mock.</p>
+        </div>
+        <div class="showcase__stage">
+          <nav class="showcase__rail" aria-label="Projects in the showcase">
+            <ol>
+          <li><a class="sc-tab" href="#sc-orderflow" data-sc-tab style="--i:0">orderflow</a></li>
+          <li><a class="sc-tab" href="#sc-tracksmith" data-sc-tab style="--i:1">tracksmith</a></li>
+          <li><a class="sc-tab" href="#sc-boardroom" data-sc-tab style="--i:2">boardroom</a></li>
+          <li><a class="sc-tab" href="#sc-lineup" data-sc-tab style="--i:3">lineup</a></li>
+          <li><a class="sc-tab" href="#sc-tenantkit" data-sc-tab style="--i:4">tenantkit</a></li>
+          <li><a class="sc-tab" href="#sc-evalkit" data-sc-tab style="--i:5">evalkit</a></li>
+          <li><a class="sc-tab" href="#sc-flagpole" data-sc-tab style="--i:6">flagpole</a></li>
+            </ol>
+            <span class="showcase__meter" aria-hidden="true"><span></span></span>
+          </nav>
+          <div class="showcase__window">
+          <article class="sc" id="sc-orderflow" tabindex="-1" data-sc-item style="--i:0" aria-labelledby="sc-orderflow-name">
+            <div class="sc__media"><div class="sc__shot"><img src="shots/orderflow.jpg" alt="orderflow dashboard: orders table with status filters and a live feed of new orders" width="1440" height="900" loading="lazy" decoding="async" /></div></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-orderflow-name">orderflow</h3>
+              <p class="sc__line">Orders from webhook to doorstep</p>
+              <p class="sc__desc">Signed marketplace webhooks, an order state machine, and a saga that undoes payment and stock when fulfilment fails. Stock reservations can&#x27;t oversell, and events leave through a transactional outbox.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>Bun</li><li>Elysia</li><li>Postgres</li><li>React 19</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>69 tests, including 20 parallel orders racing for 5 units</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/orderflow">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/orderflow/actions" aria-label="orderflow CI runs"><img class="badge" src="https://github.com/ewmew11/orderflow/actions/workflows/ci.yml/badge.svg" alt="orderflow CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-tracksmith" tabindex="-1" data-sc-item style="--i:1" aria-labelledby="sc-tracksmith-name">
+            <div class="sc__media"><div class="sc__shot sc__shot--pair"><img src="shots/tracksmith.jpg" alt="tracksmith ops dashboard: shipments with canonical statuses and ETAs" width="1600" height="1011" loading="lazy" decoding="async" /><img class="sc__phone" src="shots/tracksmith-phone.jpg" alt="tracksmith public tracking page on a phone, showing a delivered parcel from Bangkok to Berlin" width="420" height="780" loading="lazy" decoding="async" /></div></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-tracksmith-name">tracksmith</h3>
+              <p class="sc__line">One timeline for three carriers</p>
+              <p class="sc__desc">Three mock carriers with their own formats, normalised into one status model with time-zone-correct timestamps. Merchants get signed webhooks with retries and replay.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>Bun</li><li>Hono</li><li>Postgres</li><li>React 19</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>74 tests, including property tests that event order never changes the result</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/tracksmith">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/tracksmith/actions" aria-label="tracksmith CI runs"><img class="badge" src="https://github.com/ewmew11/tracksmith/actions/workflows/ci.yml/badge.svg" alt="tracksmith CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-boardroom" tabindex="-1" data-sc-item style="--i:2" aria-labelledby="sc-boardroom-name">
+            <div class="sc__media"><div class="sc__stack"><div class="sc__shot sc__shot--strip"><img src="shots/boardroom.jpg" alt="boardroom board with four columns; one card shows that Grace Hopper is moving it" width="1280" height="320" loading="lazy" decoding="async" /></div><figure class="sc__code" aria-label="shared/protocol.ts · message shapes, example values"><figcaption>shared/protocol.ts · message shapes, example values</figcaption><pre tabindex="0"><code><span class="c">// client → server: drop a card between keys "a0" and "a1"</span>
+{ <span class="s">"t"</span>: <span class="s">"op"</span>, <span class="s">"opId"</span>: <span class="s">"op_7f3k"</span>, <span class="s">"op"</span>: { <span class="s">"type"</span>: <span class="s">"move"</span>, <span class="s">"id"</span>: <span class="s">"card_12"</span>, <span class="s">"columnId"</span>: <span class="s">"review"</span>, <span class="s">"key"</span>: <span class="s">"a0V"</span> } }
+
+<span class="c">// server → every client: accepted and versioned</span>
+{ <span class="s">"t"</span>: <span class="s">"applied"</span>, <span class="s">"version"</span>: 318, <span class="s">"opId"</span>: <span class="s">"op_7f3k"</span>, <span class="s">"clientId"</span>: <span class="s">"tab_b"</span>, <span class="s">"op"</span>: { <span class="s">"type"</span>: <span class="s">"move"</span>, <span class="s">"..."</span>: <span class="s">"..."</span> } }
+
+<span class="c">// server → sender, when someone renamed the card first</span>
+{ <span class="s">"t"</span>: <span class="s">"rejected"</span>, <span class="s">"opId"</span>: <span class="s">"op_9c1d"</span>, <span class="s">"reason"</span>: <span class="s">"conflict"</span> }</code></pre></figure></div></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-boardroom-name">boardroom</h3>
+              <p class="sc__line">A kanban board that syncs live</p>
+              <p class="sc__desc">Server-authoritative ops over WebSockets, fractional keys so concurrent moves never renumber a column, and optimistic moves that roll back when the server says no. Keyboard drag included.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>React 19</li><li>Bun</li><li>WebSockets</li><li>SQLite</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>28 tests, including two clients making 120 random moves at once and converging</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/boardroom">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/boardroom/actions" aria-label="boardroom CI runs"><img class="badge" src="https://github.com/ewmew11/boardroom/actions/workflows/ci.yml/badge.svg" alt="boardroom CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-lineup" tabindex="-1" data-sc-item style="--i:3" aria-labelledby="sc-lineup-name">
+            <div class="sc__media"><figure class="sc__code" aria-label="lineup · usage, adapted from the README"><figcaption>lineup · usage, adapted from the README</figcaption><pre tabindex="0"><code><span class="k">const</span> sendWelcome = defineJob&lt;{ userId: number; email: string }&gt;(<span class="s">"send-welcome"</span>, {
+  maxAttempts: 3,
+  backoff: { baseMs: 500 },
+});
+
+<span class="c">// Enqueue in the same transaction as the row it belongs to.</span>
+<span class="k">await</span> sql.begin(<span class="k">async</span> (tx) =&gt; {
+  <span class="k">const</span> [user] = <span class="k">await</span> tx<span class="s">`INSERT INTO users (email) VALUES (${email}) RETURNING id, email`</span>;
+  <span class="k">await</span> enqueue(tx, sendWelcome, { userId: user.id, email: user.email },
+    { uniqueKey: <span class="s">`welcome:${user.id}`</span> });
+});</code></pre></figure></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-lineup-name">lineup</h3>
+              <p class="sc__line">A job queue that lives in Postgres</p>
+              <p class="sc__desc">SKIP LOCKED claims, fenced leases that expire and get reclaimed, retries with jittered backoff, dead-lettering and LISTEN/NOTIFY wakeups. Enqueue in the same transaction as your data.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Postgres</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>28 tests; removing SKIP LOCKED makes the concurrency tests fail</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/lineup">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/lineup/actions" aria-label="lineup CI runs"><img class="badge" src="https://github.com/ewmew11/lineup/actions/workflows/ci.yml/badge.svg" alt="lineup CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-tenantkit" tabindex="-1" data-sc-item style="--i:4" aria-labelledby="sc-tenantkit-name">
+            <div class="sc__media"><figure class="sc__code" aria-label="tenantkit · migration.sql"><figcaption>tenantkit · migration.sql</figcaption><pre tabindex="0"><code><span class="k">CREATE</span> <span class="k">FUNCTION</span> app_current_tenant() <span class="k">RETURNS</span> uuid
+    <span class="k">LANGUAGE</span> sql STABLE PARALLEL SAFE
+    <span class="k">AS</span> $$ <span class="k">SELECT</span> NULLIF(current_setting(<span class="s">'app.tenant_id'</span>, true), <span class="s">''</span>)::uuid $$;
+
+<span class="c">-- USING filters reads, updates and deletes; WITH CHECK rejects writes that</span>
+<span class="c">-- would create or move a row into another tenant.</span>
+<span class="k">CREATE</span> <span class="k">POLICY</span> tenant_isolation <span class="k">ON</span> <span class="s">"projects"</span>
+    <span class="k">USING</span> (<span class="s">"tenant_id"</span> = app_current_tenant())
+    <span class="k">WITH</span> <span class="k">CHECK</span> (<span class="s">"tenant_id"</span> = app_current_tenant());</code></pre></figure></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-tenantkit-name">tenantkit</h3>
+              <p class="sc__line">Tenant isolation the database enforces</p>
+              <p class="sc__desc">A NestJS and Prisma API where Postgres row-level security keeps tenants apart, even when a query forgets its filter. Each request runs in one transaction with the tenant set locally.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>NestJS</li><li>Prisma</li><li>Postgres</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>28 tests, including unfiltered raw SQL that still only sees its own tenant</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/tenantkit">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/tenantkit/actions" aria-label="tenantkit CI runs"><img class="badge" src="https://github.com/ewmew11/tenantkit/actions/workflows/ci.yml/badge.svg" alt="tenantkit CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-evalkit" tabindex="-1" data-sc-item style="--i:5" aria-labelledby="sc-evalkit-name">
+            <div class="sc__media"><figure class="sc__code sc__code--term" aria-label="evalkit example run"><figcaption>evalkit · bun run example (columns trimmed)</figcaption><pre tabindex="0"><code><span class="k">$</span> bun run example
+<span class="c">case                     result  cached</span>
+double-charge            <span class="s">pass</span>    yes
+enterprise-outage        <span class="s">pass</span>    yes
+single-failed-request    <span class="s">pass</span>    yes
+leaked-key               <span class="s">pass</span>    yes
+chargeback-threat        <span class="s">pass</span>    yes
+spanish-feature-request  <span class="s">pass</span>    yes
+
+<span class="c">support-ticket-triage: 6/6 passed, 0 failed, 6 from cache</span></code></pre></figure></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-evalkit-name">evalkit</h3>
+              <p class="sc__line">Regression tests for LLM prompts</p>
+              <p class="sc__desc">YAML suites with schema, regex and LLM-judge assertions. A content-addressed response cache makes re-runs free and repeatable, and a report diff fails CI when a case regresses.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Anthropic SDK</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>60 tests against a fake client; the example replays handwritten fixtures</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/evalkit">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/evalkit/actions" aria-label="evalkit CI runs"><img class="badge" src="https://github.com/ewmew11/evalkit/actions/workflows/ci.yml/badge.svg" alt="evalkit CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          <article class="sc" id="sc-flagpole" tabindex="-1" data-sc-item style="--i:6" aria-labelledby="sc-flagpole-name">
+            <div class="sc__media"><figure class="sc__code" aria-label="flagpole · Python SDK"><figcaption>flagpole · Python SDK</figcaption><pre tabindex="0"><code><span class="k">from</span> flagpole <span class="k">import</span> User
+<span class="k">from</span> flagpole.client <span class="k">import</span> FlagpoleClient
+
+<span class="k">async</span> <span class="k">with</span> FlagpoleClient(<span class="s">"http://localhost:8000"</span>, sdk_key) as flags:
+    <span class="k">await</span> flags.wait_until_ready()
+
+    user = User(key=<span class="s">"user-42"</span>, attributes={<span class="s">"plan"</span>: <span class="s">"pro"</span>, <span class="s">"app_version"</span>: <span class="s">"2.5.1"</span>})
+    <span class="k">if</span> flags.is_enabled(<span class="s">"<span class="k">new</span>-checkout"</span>, user):
+        ...</code></pre></figure></div>
+            <div class="sc__info">
+              <h3 class="sc__name" id="sc-flagpole-name">flagpole</h3>
+              <p class="sc__line">Feature flags with stable rollouts</p>
+              <p class="sc__desc">Targeting rules and percentage rollouts with deterministic bucketing, so raising a rollout never drops a user who was already in. Changes are audited and pushed to SDKs over SSE.</p>
+              <ul class="sc__tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li></ul>
+              <p class="sc__fact"><svg class="icon" width="16" height="16"><use href="#i-check"/></svg>94 tests, including Hypothesis checks that rollouts only ever grow</p>
+              <div class="sc__foot">
+                <a class="link link--strong" href="https://github.com/ewmew11/flagpole">Read the code<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+                <a class="badge-link" href="https://github.com/ewmew11/flagpole/actions" aria-label="flagpole CI runs"><img class="badge" src="https://github.com/ewmew11/flagpole/actions/workflows/ci.yml/badge.svg" alt="flagpole CI status" width="96" height="20" loading="lazy" /></a>
+              </div>
+            </div>
+          </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -224,7 +400,7 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
       <div class="project__foot">
         <ul class="facts">
           <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>Rust 2024, Tokio, Axum, rdkafka, SQLx, Kafka 4 (KRaft)</li>
-          <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>18 unit tests, plus an end-to-end CI job running the full Compose stack</li>
+          <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>29 tests, including ledger tests against real Postgres, plus an end-to-end CI job running the full Compose stack</li>
           <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>3–5 MB of RAM per service, measured in Docker</li>
         </ul>
         <a class="link link--strong" href="https://github.com/ewmew11/paystream">Read the code on GitHub<svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -298,7 +474,7 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
         <div class="project__foot">
           <ul class="facts">
             <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>TypeScript, Bun, Elysia, MCP TypeScript SDK v2, zod</li>
-            <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>18 tests, including end-to-end calls through the official MCP client</li>
+            <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>26 tests, including end-to-end calls through the official MCP client</li>
             <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>Carriers and tariff rates are mock data, and the README says so</li>
           </ul>
           <a class="link link--strong" href="https://github.com/ewmew11/shipkit-mcp">Read the code on GitHub<svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></a>
@@ -381,7 +557,7 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
           <div><dt>Infrastructure</dt><dd>Docker, AWS Lightsail and ECR, Nginx, GitHub Actions</dd></div>
           <div><dt>Auth</dt><dd>JWT, Google OAuth</dd></div>
           <div><dt>AI tooling</dt><dd>Claude Code, Anthropic SDK, MCP</dd></div>
-          <div><dt>In the portfolio</dt><dd>Rust, Kafka</dd></div>
+          <div><dt>In the portfolio</dt><dd>Rust, Kafka, Python, FastAPI</dd></div>
         </dl>
       </div>
     </section>

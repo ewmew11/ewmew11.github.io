@@ -31,6 +31,7 @@
   --color-accent-on-graphite: oklch(75% 0.115 30);
   --color-accent-glow: oklch(75% 0.115 30 / 0.16);
   --color-lift-shadow: oklch(40% 0.05 35 / 0.22);
+  --color-string-on-graphite: oklch(86% 0.06 80);
 
   /* Type */
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;

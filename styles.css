@@ -109,7 +109,7 @@ p code, dd code {
   background: var(--color-paper);
   border-bottom: var(--rule-1) solid var(--color-rule);
 }
-.nav.is-scrolled { backdrop-filter: blur(8px); }
+
 .nav__inner {
   max-width: var(--page-max); margin: 0 auto;
   display: flex; align-items: center; gap: var(--space-md);
@@ -159,7 +159,7 @@ main > section { max-width: var(--page-max); margin: 0 auto; padding-inline: var
   padding-block: var(--space-2xl) var(--space-3xl);
 }
 .hero__text { display: grid; gap: var(--space-md); justify-items: start; }
-.hero__who { font: 500 var(--text-sm)/1.5 var(--font-body); color: var(--color-muted); }
+.hero__who { font: 500 var(--text-base)/1.5 var(--font-body); color: var(--color-ink-2); margin-top: calc(var(--space-2xs) * -1); }
 .hero__title { font-size: var(--text-display); max-width: 14ch; letter-spacing: -0.03em; }
 .hero__lede { font-size: var(--text-lg); max-width: 46ch; color: var(--color-ink-2); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-2xs); }
@@ -523,10 +523,7 @@ main > section.band {
 
 /* CI badges: quiet until asked */
 .badge-link { display: inline-block; margin-top: var(--space-2xs); border-radius: 4px; }
-.badge-link .badge { margin: 0; filter: grayscale(1); opacity: 0.7; transition: filter var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out); }
-.badge-link:hover .badge, .badge-link:focus-visible .badge { filter: none; opacity: 1; }
-.band .badge-link .badge { filter: grayscale(1) brightness(1.5); opacity: 0.85; }
-.band .badge-link:hover .badge, .band .badge-link:focus-visible .badge { filter: none; opacity: 1; }
+.badge-link .badge { margin: 0; }
 
 /* Project index: the two projects, front and centre */
 .work { padding-bottom: var(--space-3xl); display: grid; gap: var(--space-md); }
@@ -576,6 +573,43 @@ main > section.band {
 }
 .tile__gh:hover { color: var(--color-ink); }
 
+/* Project index head + the five smaller repos: a ruled list, not more cards */
+.work__head { display: grid; gap: var(--space-xs); max-width: var(--measure); margin-bottom: var(--space-2xs); }
+.work__lede { color: var(--color-muted); }
+.repos { display: grid; gap: var(--space-sm); margin-top: var(--space-xl); }
+.repos__title { font-size: var(--text-lg); letter-spacing: 0; }
+.repos__list { list-style: none; margin: 0; padding: 0; border-top: var(--rule-1) solid var(--color-rule-2); counter-reset: none; }
+.repo {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 13rem) 6rem;
+  gap: var(--space-lg); align-items: baseline;
+  padding: 1.25rem var(--space-sm);
+  margin-inline: calc(var(--space-sm) * -1);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+.repo::before { content: ""; position: absolute; left: var(--space-sm); right: var(--space-sm); bottom: 0; border-bottom: var(--rule-1) solid var(--color-rule); }
+.repo:hover, .repo:focus-within { background: var(--color-paper-2); }
+.repo:hover::before, .repo:focus-within::before { border-color: transparent; }
+.repo__name { font: 500 var(--text-lg)/1.2 var(--font-mono); letter-spacing: -0.01em; }
+.repo__link { display: inline-flex; align-items: center; gap: 0.35em; color: var(--color-ink); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.repo__link .icon { width: 0.8em; height: 0.8em; color: var(--color-muted); transition: transform var(--dur-base) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.repo__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-sm); }
+.repo__link:focus-visible { outline: none; }
+.repo:has(.repo__link:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.repo:hover .repo__link { color: var(--color-accent); }
+.repo:hover .repo__link .icon { color: var(--color-accent); transform: translate(2px, -2px); }
+.repo__text { display: grid; gap: var(--space-3xs); }
+.repo__line { font: 500 var(--text-base)/1.35 var(--font-display); color: var(--color-ink); }
+.repo__desc { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 58ch; }
+.repo__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3xs); align-self: center; }
+.repo__tags li {
+  font-size: var(--text-xs); line-height: 1; color: var(--color-ink-2);
+  background: var(--color-paper); border: var(--rule-1) solid var(--color-rule); border-radius: 4px;
+  padding: 0.375rem 0.5rem;
+}
+.repo__ci { position: relative; z-index: 2; margin: 0; align-self: center; justify-self: end; }
+
 /* Nav: one indicator that slides to the section in view */
 .nav__links { position: relative; }
 .nav__ind {
@@ -596,6 +630,7 @@ main > section.band {
   .tile:hover .tile__surface, .tile:focus-within .tile__surface,
   .tile:hover .icon--down { transform: none; }
   .tile:hover .icon--down { transform: rotate(90deg); }
+  .repo:hover .repo__link .icon { transform: none; }
   .nav__ind { transition: opacity var(--dur-base) linear; }
   .replay[aria-busy="true"] .icon { animation: none; }
   .flow.is-playing .node { animation-name: hop-still; animation-duration: 600ms; animation-delay: calc(var(--i) * 300ms); }
@@ -613,6 +648,9 @@ main > section.band {
   .exchange, .about { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); }
   .job__stack { grid-column: 2; }
+  .repo { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 6rem; }
+  .repo__tags { grid-column: 2; }
+  .repo__ci { grid-row: 1; grid-column: 3; }
 }
 @media (max-width: 48rem) {
   .nav__links { display: none; }
@@ -620,6 +658,9 @@ main > section.band {
   .decisions, .tiles { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
   .job__stack { grid-column: auto; }
+  .repo { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xs) var(--space-sm); }
+  .repo__text, .repo__tags { grid-column: 1 / -1; }
+  .repo__ci { grid-row: 1; grid-column: 2; }
   .tile__surface { padding: var(--space-md); }
   main > section, .band__inner { padding-inline: var(--space-sm); }
   .nav__inner { padding: var(--space-xs) var(--space-sm); gap: var(--space-xs); }
@@ -637,7 +678,7 @@ main > section.band {
 @media print {
   @page { margin: 16mm; }
   body { background: none; color: var(--color-ink); font-size: 10.5pt; }
-  .nav, .skip, .cmdk, .toast, .copy, .replay, .hero__actions, .badge-link, .work, .contact__actions .btn--primary { display: none !important; }
+  .nav, .skip, .cmdk, .toast, .copy, .replay, .hero__actions, .badge-link, .tiles, .contact__actions .btn--primary { display: none !important; }
   .term__body .ln { opacity: 1 !important; transform: none !important; }
   main > section, main > section.band { padding: 0 0 12mm; margin: 0; max-width: none; background: none; }
   .band__inner { padding: 0; max-width: none; }
@@ -652,5 +693,244 @@ main > section.band {
   .decisions div, .flow { break-inside: avoid; }
   .link, .btn--ghost { border: 0; background: none; padding: 0; }
   .btn--ghost[href^="http"]::after, .project__foot .link::after { content: " (" attr(href) ")"; font-size: 8.5pt; color: var(--color-muted); }
+  .repo { padding: 2mm 0; margin: 0; break-inside: avoid; }
+  .repo__link::after { content: " (github.com/ewmew11/" attr(data-name) ")"; position: static; font: 8.5pt var(--font-body); color: var(--color-muted); }
   .footer { padding: 0; border: 0; }
 }
+
+/* Scroll-progress variables are written every frame. Registered as
+ * non-inheriting so a write restyles only the element that reads it,
+ * not its whole subtree. */
+@property --band-k { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hero-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-p { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sc-enter { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --sc-local { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+/* ═════════════ Showcase: seven more, scrubbed by scroll ═════════════
+ * Default (no JS, small screens, reduced motion): a stacked list of panels,
+ * everything visible. html.sc-pin turns it into a pinned stage whose active
+ * panel follows scroll progress. JS only writes progress variables; CSS draws.
+ */
+.showcase { padding-bottom: var(--space-3xl); }
+.showcase__head { display: grid; gap: var(--space-xs); max-width: var(--measure); }
+.showcase__lede { color: var(--color-muted); }
+.showcase__rail { display: none; }
+.showcase__window { display: grid; margin-top: var(--space-lg); border-top: var(--rule-1) solid var(--color-rule-2); }
+
+.sc {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-xl); align-items: center;
+  padding-block: var(--space-xl); border-bottom: var(--rule-1) solid var(--color-rule);
+  scroll-margin-top: 5rem;
+}
+.sc__media { min-width: 0; }
+.sc__shot {
+  position: relative; aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md); overflow: hidden;
+  background: var(--color-paper); border: var(--rule-1) solid var(--color-rule-2);
+  box-shadow: 0 1px 2px var(--color-rule), 0 24px 48px -32px var(--color-lift-shadow);
+}
+.sc__shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.sc__shot--strip { display: grid; place-items: center; padding: var(--space-md); background: var(--color-paper-2); }
+.sc__shot--strip img {
+  height: auto; object-fit: contain; border-radius: var(--radius-sm);
+  border: var(--rule-1) solid var(--color-rule); box-shadow: 0 12px 28px -20px var(--color-lift-shadow);
+}
+.sc__shot--pair { overflow: visible; }
+.sc__shot--pair > img:first-child { border-radius: calc(var(--radius-md) - 1px); }
+.sc__phone {
+  position: absolute; right: 5%; bottom: -8%;
+  width: 24% !important; height: auto !important; aspect-ratio: 420 / 780;
+  border-radius: 14px; border: 5px solid var(--color-graphite);
+  box-shadow: 0 20px 40px -18px var(--color-lift-shadow);
+  background: var(--color-paper);
+}
+
+.sc__code {
+  margin: 0; min-width: 0;
+  background: var(--color-graphite); border: var(--rule-1) solid var(--color-graphite-rule);
+  border-radius: var(--radius-md); overflow: hidden;
+  box-shadow: 0 24px 48px -32px var(--color-lift-shadow);
+}
+.sc__code figcaption {
+  font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-on-graphite-muted);
+  padding: var(--space-xs) var(--space-sm); border-bottom: var(--rule-1) solid var(--color-graphite-rule);
+}
+.sc__code pre {
+  margin: 0; padding: var(--space-md) var(--space-sm);
+  font: 400 0.8125rem/1.75 var(--font-mono); color: var(--color-on-graphite);
+  overflow-x: auto; tab-size: 2;
+}
+.sc__code pre:focus-visible { outline-color: var(--color-accent-on-graphite); outline-offset: -2px; }
+.sc__code .k { color: var(--color-accent-on-graphite); }
+.sc__code .s { color: var(--color-string-on-graphite); }
+.sc__code .c { color: var(--color-on-graphite-muted); }
+
+.sc__info { display: grid; gap: var(--space-xs); justify-items: start; align-content: center; min-width: 0; }
+.sc__name { font: 500 var(--text-2xl)/1.1 var(--font-mono); letter-spacing: -0.03em; }
+.sc__line { font: 500 var(--text-xl)/1.3 var(--font-display); color: var(--color-ink); }
+.sc__desc { font-size: var(--text-sm); line-height: 1.65; max-width: 46ch; }
+.sc__tags { list-style: none; margin: var(--space-3xs) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3xs); }
+.sc__tags li {
+  font-size: var(--text-xs); line-height: 1; color: var(--color-ink-2);
+  background: var(--color-paper); border: var(--rule-1) solid var(--color-rule); border-radius: 4px;
+  padding: 0.375rem 0.5rem;
+}
+.sc__fact { display: flex; gap: var(--space-2xs); align-items: baseline; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.sc__fact .icon { color: var(--color-accent); transform: translateY(0.15em); }
+.sc__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-2xs); }
+.sc__foot .badge-link { margin: 0; }
+
+@media (max-width: 60rem) {
+  .sc { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .sc__phone { bottom: -4%; }
+}
+
+/* ───── Pinned mode ───── */
+html.sc-pin .showcase {
+  height: calc(100vh + var(--count) * 64vh);
+  padding-bottom: 0;
+}
+html.sc-pin .showcase__pin {
+  position: sticky; top: 0; height: 100vh; will-change: transform;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-lg);
+  padding: calc(4.25rem + var(--space-md)) 0 var(--space-xl);
+}
+html.sc-pin .showcase__stage {
+  display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: var(--space-2xl); min-height: 0;
+}
+html.sc-pin .showcase__rail { display: flex; gap: var(--space-sm); align-self: start; grid-column: 1; grid-row: 1; }
+.showcase__rail ol { list-style: none; margin: 0; padding: 0 2.75ch 0 0; display: grid; gap: var(--space-3xs); }
+.sc-tab {
+  display: inline-block; padding: 0.3rem 0;
+  font: 500 var(--text-base)/1.3 var(--font-mono); color: var(--color-muted);
+  text-decoration: none; transform-origin: 0 50%;
+  opacity: 0; transform: translateX(-14px);
+  transition: color var(--dur-base) var(--ease-out), opacity 480ms var(--ease-out), transform 520ms var(--ease-out);
+}
+.showcase.is-rail-in .sc-tab { opacity: 1; transform: none; transition-delay: 0s, calc(var(--i) * 70ms), calc(var(--i) * 70ms); }
+.showcase.is-rail-in .sc-tab[aria-current="true"] { color: var(--color-ink); transform: scale(1.22); transition-delay: 0s; }
+.sc-tab:hover { color: var(--color-accent); }
+.showcase__meter { width: 2px; border-radius: 2px; background: var(--color-rule); overflow: hidden; align-self: stretch; }
+.showcase__meter span {
+  display: block; height: 100%; background: var(--color-accent);
+  transform-origin: 50% 0; transform: scaleY(var(--sc-p, 0));
+}
+
+html.sc-pin .showcase__window {
+  grid-column: 2; grid-row: 1;
+  position: relative; margin: 0; border: var(--rule-1) solid var(--color-rule);
+  border-radius: 28px; background: var(--color-paper-2);
+  transform: translateY(calc((1 - var(--sc-enter, 1)) * 6vh)) scale(calc(0.94 + var(--sc-enter, 1) * 0.06));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+html.sc-pin .sc {
+  position: absolute; inset: var(--space-lg);
+  display: block; padding: 0; border: 0;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(32px) scale(0.985);
+  transition: opacity 560ms var(--ease-out), transform 900ms var(--ease-out), visibility 0s linear 900ms;
+}
+html.sc-pin .sc.is-past { transform: translateY(-32px) scale(0.985); }
+html.sc-pin .sc.is-off { display: none; }
+/* At most two panels render, so promoting them up front is cheap and saves
+ * creating a layer mid-swap (the source of the remaining dropped frames). */
+html.sc-pin .sc:not(.is-off) { will-change: opacity, transform; }
+html.sc-pin .sc:focus { outline: none; }
+html.sc-pin .sc:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; border-radius: var(--radius-md); }
+html.sc-pin .sc.is-active {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: none;
+  transition: opacity 640ms var(--ease-out) 80ms, transform 900ms var(--ease-out), visibility 0s;
+}
+/* Inside the active panel the screenshot drifts slightly against the scroll */
+html.sc-pin .sc__shot:not(.sc__shot--strip) > img:first-child { height: calc(100% + 24px); translate: 0 calc((var(--sc-local, 0) + 1) * -12px); }
+html.sc-pin .sc.is-active .sc__shot > img:first-child, html.sc-pin .sc.is-active .sc__phone { will-change: translate; }
+html.sc-pin .sc__phone { translate: 0 calc(var(--sc-local, 0) * -18px); }
+/* Pinned: the frame is all media; the words move out to the left column,
+ * under the rail (the rail already names the project, so the h3 goes
+ * visually hidden but stays for screen readers). */
+html.sc-pin .sc__media { height: 100%; }
+html.sc-pin .sc__shot { aspect-ratio: auto; height: 100%; }
+html.sc-pin .sc__shot--pair { margin-right: 9%; height: 94%; }
+html.sc-pin .sc__phone { right: -9%; bottom: -6%; width: 26% !important; }
+html.sc-pin .sc__code { height: 100%; display: flex; flex-direction: column; }
+html.sc-pin .sc__code pre {
+  flex: 1;
+  padding: var(--space-lg); font-size: clamp(0.8125rem, 0.55rem + 0.42vw, 0.96875rem);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+html.sc-pin .sc__info {
+  position: absolute; bottom: calc(var(--space-lg) * -1);
+  right: calc(100% + var(--space-lg) + var(--space-2xl)); width: 20rem;
+  gap: var(--space-2xs);
+}
+html.sc-pin .sc__name {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+html.sc-pin .sc__line { font-size: var(--text-lg); }
+
+/* ───── The dark band rounds into a card as it enters and leaves ───── */
+html.motion main > section.band {
+  /* Radius stays fixed: animating it repaints the whole band every frame.
+   * Only the scale is scrubbed, which the compositor does for free. */
+  border-radius: 28px;
+  transform: scale(calc(1 - var(--band-k, 0) * 0.045));
+  will-change: transform;
+}
+
+/* ───── Hero exit: copy softens and lifts, the run drifts faster ───── */
+html.motion .hero__text {
+  opacity: calc(1 - var(--hero-x, 0) * 0.85);
+  transform: translateY(calc(var(--hero-x, 0) * -32px));
+  will-change: opacity, transform;
+}
+html.motion .hero .term {
+  transform: translateY(calc(var(--hero-x, 0) * -64px)) scale(calc(1 - var(--hero-x, 0) * 0.04));
+  will-change: transform;
+}
+
+@media print {
+  html.sc-pin .showcase { height: auto; }
+  html.sc-pin .showcase__pin { position: static; height: auto; padding: 0; }
+  .showcase__rail { display: none !important; }
+  html.sc-pin .sc { position: static; opacity: 1; visibility: visible; transform: none; filter: none; }
+  html.motion .hero__text, html.motion .hero .term, html.motion main > section.band { transform: none; filter: none; opacity: 1; }
+}
+
+/* boardroom: the board strip over the messages that keep it in sync */
+.sc__stack { display: grid; gap: var(--space-sm); min-width: 0; }
+.sc__stack .sc__shot--strip { aspect-ratio: auto; padding: var(--space-sm); }
+.sc__stack .sc__code pre { font-size: 0.75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+html.sc-pin .sc__stack { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+html.sc-pin .sc__stack .sc__shot--strip { height: auto; }
+html.sc-pin .sc__stack .sc__code pre { font-size: 0.8125rem; }
+
+/* Short laptop screens: the left column holds the rail and the panel text,
+ * so trim what is supporting rather than let them collide. */
+@media (max-height: 52rem) {
+  html.sc-pin .showcase__lede, html.sc-pin .sc__tags { display: none; }
+  html.sc-pin .showcase__pin { gap: var(--space-md); padding-bottom: var(--space-md); }
+  html.sc-pin .sc__line { font-size: var(--text-base); }
+}
+@media (max-height: 46rem) {
+  html.sc-pin .sc-tab { padding: 0.0625rem 0; font-size: var(--text-sm); }
+  html.sc-pin .showcase__pin { padding-top: calc(4.25rem + var(--space-xs)); }
+  html.sc-pin .showcase__head .section-title { font-size: var(--text-xl); }
+  html.sc-pin .sc { inset: var(--space-md); }
+}
+
+/* Stacked showcase (phones, tablets): code wraps instead of scrolling sideways,
+ * and each panel rises in once as it enters. Visible by default; only hidden
+ * once JS has confirmed motion is allowed (html.motion). */
+.sc__code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+html.motion:not(.sc-pin) .sc {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out);
+}
+html.motion:not(.sc-pin) .sc.is-in { opacity: 1; transform: none; }
+@media print { html.motion:not(.sc-pin) .sc { opacity: 1; transform: none; } }
