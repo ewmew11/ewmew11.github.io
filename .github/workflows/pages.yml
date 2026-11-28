@@ -24,6 +24,8 @@ jobs:
         with:
           bun-version: 1.3.14
       - run: bun test
+      - name: Build and check versioned assets
+        run: ./scripts/build.sh && grep -q 'styles.css?v=' _site/index.html && grep -q '/styles.css?v=' _site/404.html
       - name: Check external links
         uses: lycheeverse/lychee-action@v2
         with:
@@ -40,12 +42,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect the public files
-        run: |
-          mkdir _site
-          cp -r index.html 404.html styles.css tokens.css main.js fonts \
-                logo.svg favicon.svg favicon-32.png apple-touch-icon.png icon-192.png icon-512.png \
-                og.png site.webmanifest robots.txt sitemap.xml _site/
+      - name: Build the site with versioned assets
+        run: ./scripts/build.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

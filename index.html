@@ -78,7 +78,7 @@
 
   <header class="nav" data-nav>
     <div class="nav__inner">
-      <a class="brand" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
+      <a class="brand" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <nav class="nav__links" aria-label="Sections">
         <span class="nav__ind" aria-hidden="true"></span>
         <a href="#paystream">paystream</a>
@@ -118,7 +118,7 @@
           <span class="term__tools">
             <span class="chip">real output</span>
             <button class="replay replay--dark" type="button" data-replay="hero" aria-label="Replay the demo run">
-              <svg class="icon"><use href="#i-replay"/></svg><span>Replay</span>
+              <svg class="icon" width="16" height="16"><use href="#i-replay"/></svg><span>Replay</span>
             </button>
           </span>
         </figcaption>
@@ -137,8 +137,8 @@
             <p class="tile__desc">Four Rust services on Kafka: fraud scoring, a double-entry ledger in Postgres, and a read model rebuilt from the log.</p>
             <ul class="tile__tags" aria-label="Stack"><li>Rust</li><li>Kafka</li><li>Postgres</li><li>Docker</li></ul>
             <div class="tile__foot">
-              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down"><use href="#i-arrow"/></svg></span>
-              <a class="tile__gh" href="https://github.com/ewmew11/paystream">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down" width="16" height="16"><use href="#i-arrow"/></svg></span>
+              <a class="tile__gh" href="https://github.com/ewmew11/paystream">GitHub<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
             </div>
           </div>
         </article>
@@ -149,8 +149,8 @@
             <p class="tile__desc">An MCP server on Bun and Elysia with four typed tools that Claude can discover and call over HTTP or stdio.</p>
             <ul class="tile__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>MCP</li></ul>
             <div class="tile__foot">
-              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down"><use href="#i-arrow"/></svg></span>
-              <a class="tile__gh" href="https://github.com/ewmew11/shipkit-mcp">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+              <span class="tile__cta" aria-hidden="true">See how it works<svg class="icon icon--down" width="16" height="16"><use href="#i-arrow"/></svg></span>
+              <a class="tile__gh" href="https://github.com/ewmew11/shipkit-mcp">GitHub<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
             </div>
           </div>
         </article>
@@ -174,15 +174,15 @@
         <figcaption class="flow__label">
           <span id="flow-cap">Event flow. Every message is keyed by the paying account.</span>
           <button class="replay" type="button" data-replay="flow" aria-label="Send a payment through the event flow">
-            <svg class="icon"><use href="#i-arrow"/></svg><span>Send a payment</span>
+            <svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg><span>Send a payment</span>
           </button>
         </figcaption>
         <ol class="flow__steps">
-          <li style="--i:0"><span class="node">payment-api</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>requested</span></li>
-          <li style="--i:1"><span class="node node--topic">payment.events</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fan-out</span></li>
-          <li style="--i:2"><span class="node">fraud-detector</span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>fraud_checked</span></li>
-          <li style="--i:3"><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge"><svg class="icon"><use href="#i-arrow"/></svg>settled · declined</span></li>
-          <li style="--i:4"><span class="node">payment-query</span><span class="edge"><svg class="icon"><use href="#i-replay"/></svg>replays from offset 0</span></li>
+          <li style="--i:0"><span class="node">payment-api</span><span class="edge"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg>requested</span></li>
+          <li style="--i:1"><span class="node node--topic">payment.events</span><span class="edge"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg>fan-out</span></li>
+          <li style="--i:2"><span class="node">fraud-detector</span><span class="edge"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg>fraud_checked</span></li>
+          <li style="--i:3"><span class="node">ledger-service <small>+ Postgres</small></span><span class="edge"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg>settled · declined</span></li>
+          <li style="--i:4"><span class="node">payment-query</span><span class="edge"><svg class="icon" width="16" height="16"><use href="#i-replay"/></svg>replays from offset 0</span></li>
         </ol>
       </figure>
 
@@ -211,8 +211,8 @@
         <div class="cmd" data-cmd>
           <div class="cmd__bar"><span>Terminal</span>
             <button class="copy" type="button" data-copy aria-label="Copy the paystream commands">
-              <svg class="icon copy__idle"><use href="#i-copy"/></svg>
-              <svg class="icon copy__done"><use href="#i-check"/></svg>
+              <svg class="icon copy__idle" width="16" height="16"><use href="#i-copy"/></svg>
+              <svg class="icon copy__done" width="16" height="16"><use href="#i-check"/></svg>
               <span class="copy__text" data-copy-label>Copy</span>
             </button>
           </div>
@@ -223,11 +223,11 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
 
       <div class="project__foot">
         <ul class="facts">
-          <li><svg class="icon"><use href="#i-dash"/></svg>Rust 2024, Tokio, Axum, rdkafka, SQLx, Kafka 4 (KRaft)</li>
-          <li><svg class="icon"><use href="#i-dash"/></svg>18 unit tests, plus an end-to-end CI job running the full Compose stack</li>
-          <li><svg class="icon"><use href="#i-dash"/></svg>3–5 MB of RAM per service, measured in Docker</li>
+          <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>Rust 2024, Tokio, Axum, rdkafka, SQLx, Kafka 4 (KRaft)</li>
+          <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>18 unit tests, plus an end-to-end CI job running the full Compose stack</li>
+          <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>3–5 MB of RAM per service, measured in Docker</li>
         </ul>
-        <a class="link link--strong" href="https://github.com/ewmew11/paystream">Read the code on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="link link--strong" href="https://github.com/ewmew11/paystream">Read the code on GitHub<svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
@@ -250,7 +250,7 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
           <figure class="term term--on-band" aria-labelledby="req-cap">
             <figcaption class="term__label" id="req-cap"><span>POST /mcp · tools/call</span>
               <button class="replay replay--dark" type="button" data-replay="exchange" aria-label="Call the tool again">
-                <svg class="icon"><use href="#i-arrow"/></svg><span>Call the tool</span>
+                <svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg><span>Call the tool</span>
               </button>
             </figcaption>
 <pre class="term__body" tabindex="0" aria-label="Example MCP tool call request"><code>{
@@ -285,8 +285,8 @@ docker compose up -d --build && ./scripts/demo.sh</code></pre>
           <div class="cmd" data-cmd>
             <div class="cmd__bar"><span>Terminal</span>
               <button class="copy" type="button" data-copy aria-label="Copy the shipkit-mcp commands">
-                <svg class="icon copy__idle"><use href="#i-copy"/></svg>
-                <svg class="icon copy__done"><use href="#i-check"/></svg>
+                <svg class="icon copy__idle" width="16" height="16"><use href="#i-copy"/></svg>
+                <svg class="icon copy__done" width="16" height="16"><use href="#i-check"/></svg>
                 <span class="copy__text" data-copy-label>Copy</span>
               </button>
             </div>
@@ -298,11 +298,11 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
 
         <div class="project__foot">
           <ul class="facts">
-            <li><svg class="icon"><use href="#i-dash"/></svg>TypeScript, Bun, Elysia, MCP TypeScript SDK v2, zod</li>
-            <li><svg class="icon"><use href="#i-dash"/></svg>18 tests, including end-to-end calls through the official MCP client</li>
-            <li><svg class="icon"><use href="#i-dash"/></svg>Carriers and tariff rates are mock data, and the README says so</li>
+            <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>TypeScript, Bun, Elysia, MCP TypeScript SDK v2, zod</li>
+            <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>18 tests, including end-to-end calls through the official MCP client</li>
+            <li><svg class="icon" width="16" height="16"><use href="#i-dash"/></svg>Carriers and tariff rates are mock data, and the README says so</li>
           </ul>
-          <a class="link link--strong" href="https://github.com/ewmew11/shipkit-mcp">Read the code on GitHub<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="link link--strong" href="https://github.com/ewmew11/shipkit-mcp">Read the code on GitHub<svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -393,22 +393,22 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
       <div class="contact__email">
         <a class="contact__address" href="mailto:ewmew11@gmail.com">ewmew11@gmail.com</a>
         <button class="copy copy--light" type="button" data-copy="ewmew11@gmail.com" aria-label="Copy email address">
-          <svg class="icon copy__idle"><use href="#i-copy"/></svg>
-          <svg class="icon copy__done"><use href="#i-check"/></svg>
+          <svg class="icon copy__idle" width="16" height="16"><use href="#i-copy"/></svg>
+          <svg class="icon copy__done" width="16" height="16"><use href="#i-check"/></svg>
           <span class="copy__text" data-copy-label>Copy</span>
         </button>
       </div>
       <div class="contact__actions">
         <a class="btn btn--primary" href="mailto:ewmew11@gmail.com">Email me</a>
-        <a class="btn btn--ghost" href="https://www.linkedin.com/in/ew-mew-11-saiaungkham/">LinkedIn<svg class="icon"><use href="#i-external"/></svg></a>
-        <a class="btn btn--ghost" href="https://github.com/ewmew11">GitHub<svg class="icon"><use href="#i-external"/></svg></a>
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/ew-mew-11-saiaungkham/">LinkedIn<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
+        <a class="btn btn--ghost" href="https://github.com/ewmew11">GitHub<svg class="icon" width="16" height="16"><use href="#i-external"/></svg></a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <p>
-      <a class="brand brand--sm" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
+      <a class="brand brand--sm" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <span aria-hidden="true">·</span>
       <span>Plain HTML and CSS on GitHub Pages. No cookies, no tracking.</span>
       <span aria-hidden="true">·</span>

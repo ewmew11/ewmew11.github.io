@@ -88,6 +88,25 @@ describe("index.html", () => {
   });
 });
 
+describe("resilience", () => {
+  test("every inline svg has an explicit size, so it can't balloon without CSS", () => {
+    for (const page of pages) {
+      const svgs = [...read(page).matchAll(/<svg\b[^>]*>/g)].map((m) => m[0]);
+      const unsized = svgs.filter((t) => !/\swidth="/.test(t) && !/style="[^"]*position:absolute/.test(t) && !/width="0"/.test(t));
+      expect(unsized).toEqual([]);
+    }
+  });
+
+  test("the build stamps CSS and JS with content hashes", () => {
+    const out = Bun.spawnSync(["./scripts/build.sh"], { cwd: root });
+    expect(out.exitCode).toBe(0);
+    const built = readFileSync(join(root, "_site/index.html"), "utf8");
+    for (const f of ["tokens.css", "styles.css", "main.js", "fonts/fonts.css"]) {
+      expect(built).toMatch(new RegExp(`"${f.replace(".", "\\.")}\\?v=[0-9a-f]{10}"`));
+    }
+  });
+});
+
 describe("brand", () => {
   test("the logo symbol exists and the nav and footer use it", () => {
     const html = read("index.html");

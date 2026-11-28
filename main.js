@@ -208,7 +208,7 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 });
 
 /* ───── ⌘K command palette ───── */
-const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#${id}"/></svg>`;
+const icon = (id) => `<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#${id}"/></svg>`;
 const COMMANDS = [
   { label: "paystream", hint: "Section", href: "#paystream" },
   { label: "shipkit-mcp", hint: "Section", href: "#shipkit" },
