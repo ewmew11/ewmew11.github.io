@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Mew · Full-stack engineer</title>
-  <meta name="description" content="Mew (ewmew11), full-stack engineer. Nine open-source projects, including event-driven payments in Rust on Kafka, an order management system, multi-carrier shipment tracking and an MCP server. Each one runs with a single command." />
+  <meta name="description" content="Mew (ewmew11), full-stack engineer with 7 years in web and mobile: NestJS, Elysia, React and PostgreSQL, plus payments, third-party integrations and AI tooling. Nine open-source projects back each skill up." />
   <link rel="canonical" href="https://ewmew11.github.io/" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#f5f5f3" />
@@ -93,9 +93,9 @@
     <div class="nav__bar">
       <a class="brand" href="#top" aria-label="Mew, back to top"><svg class="brand__mark" width="28" height="28" aria-hidden="true"><use href="#logo"/></svg><span class="brand__name">Mew</span></a>
       <nav class="nav__links" aria-label="Sections">
-        <a href="#projects">Projects</a>
-        <a href="#depth">In depth</a>
+        <a href="#skills">Skills</a>
         <a href="#work">Work</a>
+        <a href="#depth">Projects</a>
         <a href="#about">About</a>
       </nav>
       <div class="nav__actions">
@@ -109,11 +109,11 @@
   </header>
 
   <main id="main">
-    <!-- ───────────── 1 · Hero: the nine projects orbit the headline ───────────── -->
+    <!-- ───────────── 1 · Hero: skills, each shown in a project, orbit the headline ───────────── -->
     <div class="hero-track" data-hero-track>
     <section class="hero" id="top">
       <div class="orbit" aria-hidden="true" data-orbit>
-        <a class="oc oc--l" href="#p-paystream" tabindex="-1" data-oc style="--l:-1.5%;--pf:0.45;--t:7%;--rot:-3.5deg;--sx:-46vw;--sy:-24vh;--i:0">
+        <a class="oc oc--l" href="#s-payments" tabindex="-1" data-oc style="--l:-1.5%;--pf:0.45;--t:7%;--rot:-3.5deg;--sx:-46vw;--sy:-24vh;--i:0">
           <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code"><span class="k">$</span> ./scripts/demo.sh
 <span class="c">Waiting for services... ready.</span>
 
@@ -124,12 +124,12 @@
 <span class="c">rejected</span>  self: self-transfer
 <span class="s">settled</span>   burst 4: velocity: 5 payments in 60s
 
-<span class="c">Ledger check:</span></pre></span><span class="oc__foot"><span class="av av--xs" style="--h:26" aria-hidden="true">ps</span><span class="oc__who"><span class="oc__name">paystream</span><span class="oc__line">Payments · Rust</span></span></span></span>
+<span class="c">Ledger check:</span></pre></span><span class="oc__foot"><span class="av av--xs" style="--h:60" aria-hidden="true">$</span><span class="oc__who"><span class="oc__name">Payments</span><span class="oc__line">in paystream</span></span></span></span>
         </a>
-        <a class="oc oc--l" href="#p-orderflow" tabindex="-1" data-oc style="--l:10.5%;--pf:1;--t:-6%;--rot:4deg;--sx:-34vw;--sy:-40vh;--i:1">
-          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/orderflow.jpg" alt="orderflow orders table" width="1440" height="900" decoding="async" style="object-position:0 0" /></span><span class="oc__foot"><span class="av av--xs" style="--h:60" aria-hidden="true">of</span><span class="oc__who"><span class="oc__name">orderflow</span><span class="oc__line">Orders · Bun</span></span></span></span>
+        <a class="oc oc--l" href="#s-frontend" tabindex="-1" data-oc style="--l:10.5%;--pf:1;--t:-6%;--rot:4deg;--sx:-34vw;--sy:-40vh;--i:1">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/orderflow.jpg" alt="orderflow orders table" width="1440" height="900" decoding="async" style="object-position:0 0" /></span><span class="oc__foot"><span class="av av--xs" style="--h:250" aria-hidden="true">UI</span><span class="oc__who"><span class="oc__name">React</span><span class="oc__line">in orderflow</span></span></span></span>
         </a>
-        <a class="oc oc--l" href="#p-lineup" tabindex="-1" data-oc style="--l:13.5%;--pf:1;--t:34%;--rot:2.5deg;--sx:-40vw;--sy:-2vh;--i:2">
+        <a class="oc oc--l" href="#s-data" tabindex="-1" data-oc style="--l:13.5%;--pf:1;--t:34%;--rot:2.5deg;--sx:-40vw;--sy:-2vh;--i:2">
           <span class="oc__card"><span class="oc__media oc__media--code-light"><pre class="oc__code"><span class="k">const</span> sendWelcome = defineJob(<span class="s">"send-welcome"</span>, {
   maxAttempts: 3,
   backoff: { baseMs: 500 },
@@ -140,9 +140,9 @@
   <span class="k">const</span> [user] = <span class="k">await</span> tx`INSERT INTO users …`;
   <span class="k">await</span> enqueue(tx, sendWelcome, { userId: user.id },
     { uniqueKey: `welcome:${user.id}` });
-});</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:135" aria-hidden="true">lu</span><span class="oc__who"><span class="oc__name">lineup</span><span class="oc__line">Job queues · TypeScript</span></span></span></span>
+});</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:205" aria-hidden="true">DB</span><span class="oc__who"><span class="oc__name">PostgreSQL</span><span class="oc__line">in lineup</span></span></span></span>
         </a>
-        <a class="oc oc--l" href="#p-tenantkit" tabindex="-1" data-oc style="--l:0.5%;--pf:0.45;--t:49%;--rot:-4deg;--sx:-52vw;--sy:10vh;--i:3">
+        <a class="oc oc--l" href="#s-backend" tabindex="-1" data-oc style="--l:0.5%;--pf:0.45;--t:49%;--rot:-4deg;--sx:-52vw;--sy:10vh;--i:3">
           <span class="oc__card"><span class="oc__media oc__media--code-light"><pre class="oc__code"><span class="k">CREATE FUNCTION</span> app_current_tenant() <span class="k">RETURNS</span> uuid
     <span class="k">LANGUAGE</span> sql STABLE PARALLEL SAFE
     <span class="k">AS</span> $$ <span class="k">SELECT</span> NULLIF(current_setting(<span class="s">&#x27;app.tenant_id&#x27;</span>, true), <span class="s">&#x27;&#x27;</span>)::uuid $$;
@@ -151,12 +151,12 @@
 <span class="c">-- writes that would move a row into another tenant.</span>
 <span class="k">CREATE POLICY</span> tenant_isolation <span class="k">ON</span> "projects"
     <span class="k">USING</span> ("tenant_id" = app_current_tenant())
-    <span class="k">WITH CHECK</span> ("tenant_id" = app_current_tenant());</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:205" aria-hidden="true">tk</span><span class="oc__who"><span class="oc__name">tenantkit</span><span class="oc__line">Multi-tenancy · NestJS</span></span></span></span>
+    <span class="k">WITH CHECK</span> ("tenant_id" = app_current_tenant());</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:26" aria-hidden="true">API</span><span class="oc__who"><span class="oc__name">NestJS</span><span class="oc__line">in tenantkit</span></span></span></span>
         </a>
-        <a class="oc oc--l" href="#p-tracksmith" tabindex="-1" data-oc style="--l:11%;--pf:1;--t:73%;--rot:3deg;--sx:-36vw;--sy:34vh;--i:4">
-          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/tracksmith-phone.jpg" alt="tracksmith tracking page on a phone" width="420" height="780" decoding="async" style="object-position:50% 12%" /></span><span class="oc__foot"><span class="av av--xs" style="--h:165" aria-hidden="true">ts</span><span class="oc__who"><span class="oc__name">tracksmith</span><span class="oc__line">Tracking · Bun</span></span></span></span>
+        <a class="oc oc--l" href="#s-integrations" tabindex="-1" data-oc style="--l:11%;--pf:1;--t:73%;--rot:3deg;--sx:-36vw;--sy:34vh;--i:4">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/tracksmith-phone.jpg" alt="tracksmith tracking page on a phone" width="420" height="780" decoding="async" style="object-position:50% 12%" /></span><span class="oc__foot"><span class="av av--xs" style="--h:165" aria-hidden="true">IO</span><span class="oc__who"><span class="oc__name">Integrations</span><span class="oc__line">in tracksmith</span></span></span></span>
         </a>
-        <a class="oc oc--r" href="#p-shipkit-mcp" tabindex="-1" data-oc style="--r:8.5%;--pf:1;--t:7%;--rot:4deg;--sx:36vw;--sy:-40vh;--i:5">
+        <a class="oc oc--r" href="#s-backend" tabindex="-1" data-oc style="--r:8.5%;--pf:1;--t:7%;--rot:4deg;--sx:36vw;--sy:-40vh;--i:5">
           <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code">{
   "method": <span class="s">"tools/call"</span>,
   "params": {
@@ -166,12 +166,12 @@
       "limit": 2
     }
   }
-}</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:250" aria-hidden="true">sk</span><span class="oc__who"><span class="oc__name">shipkit-mcp</span><span class="oc__line">AI tools · TypeScript</span></span></span></span>
+}</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:26" aria-hidden="true">API</span><span class="oc__who"><span class="oc__name">Elysia and MCP</span><span class="oc__line">in shipkit-mcp</span></span></span></span>
         </a>
-        <a class="oc oc--r" href="#p-boardroom" tabindex="-1" data-oc style="--r:-1%;--pf:0.45;--t:21%;--rot:-3deg;--sx:50vw;--sy:-14vh;--i:6">
-          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/boardroom.jpg" alt="boardroom In progress column" width="1280" height="320" decoding="async" style="object-position:33% 0" /></span><span class="oc__foot"><span class="av av--xs" style="--h:300" aria-hidden="true">br</span><span class="oc__who"><span class="oc__name">boardroom</span><span class="oc__line">Realtime · React 19</span></span></span></span>
+        <a class="oc oc--r" href="#s-realtime" tabindex="-1" data-oc style="--r:-1%;--pf:0.45;--t:21%;--rot:-3deg;--sx:50vw;--sy:-14vh;--i:6">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/boardroom.jpg" alt="boardroom In progress column" width="1280" height="320" decoding="async" style="object-position:33% 0" /></span><span class="oc__foot"><span class="av av--xs" style="--h:300" aria-hidden="true">RT</span><span class="oc__who"><span class="oc__name">WebSockets</span><span class="oc__line">in boardroom</span></span></span></span>
         </a>
-        <a class="oc oc--r" href="#p-evalkit" tabindex="-1" data-oc style="--r:12%;--pf:1;--t:45%;--rot:-2.5deg;--sx:40vw;--sy:6vh;--i:7">
+        <a class="oc oc--r" href="#s-ai" tabindex="-1" data-oc style="--r:12%;--pf:1;--t:45%;--rot:-2.5deg;--sx:40vw;--sy:6vh;--i:7">
           <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code"><span class="k">$</span> bun run example
 <span class="c">case                     result  cached</span>
 double-charge            <span class="s">pass</span>    yes
@@ -181,9 +181,9 @@ leaked-key               <span class="s">pass</span>    yes
 chargeback-threat        <span class="s">pass</span>    yes
 spanish-feature-request  <span class="s">pass</span>    yes
 
-<span class="c">support-ticket-triage: 6/6 passed, 0 failed, 6 from cache</span></pre></span><span class="oc__foot"><span class="av av--xs" style="--h:340" aria-hidden="true">ek</span><span class="oc__who"><span class="oc__name">evalkit</span><span class="oc__line">LLM evals · TypeScript</span></span></span></span>
+<span class="c">support-ticket-triage: 6/6 passed, 0 failed, 6 from cache</span></pre></span><span class="oc__foot"><span class="av av--xs" style="--h:340" aria-hidden="true">AI</span><span class="oc__who"><span class="oc__name">LLM evals</span><span class="oc__line">in evalkit</span></span></span></span>
         </a>
-        <a class="oc oc--r" href="#p-flagpole" tabindex="-1" data-oc style="--r:0%;--pf:0.45;--t:70%;--rot:4deg;--sx:48vw;--sy:32vh;--i:8">
+        <a class="oc oc--r" href="#s-python" tabindex="-1" data-oc style="--r:0%;--pf:0.45;--t:70%;--rot:4deg;--sx:48vw;--sy:32vh;--i:8">
           <span class="oc__card"><span class="oc__media oc__media--code-light"><pre class="oc__code"><span class="k">from</span> flagpole <span class="k">import</span> User
 <span class="k">from</span> flagpole.client <span class="k">import</span> FlagpoleClient
 
@@ -192,11 +192,11 @@ spanish-feature-request  <span class="s">pass</span>    yes
 
     user = User(key=<span class="s">"user-42"</span>, attributes={<span class="s">"plan"</span>: <span class="s">"pro"</span>})
     <span class="k">if</span> flags.is_enabled(<span class="s">"new-checkout"</span>, user):
-        ...</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:85" aria-hidden="true">fp</span><span class="oc__who"><span class="oc__name">flagpole</span><span class="oc__line">Feature flags · Python</span></span></span></span>
+        ...</pre></span><span class="oc__foot"><span class="av av--xs" style="--h:85" aria-hidden="true">Py</span><span class="oc__who"><span class="oc__name">Python</span><span class="oc__line">in flagpole</span></span></span></span>
         </a>
       </div>
       <div class="hero__text">
-        <h1 class="hero__title">Full-stack engineer working with <span class="hero__mark">NestJS, Elysia and React<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2 13.5C34 6 120 0.5 136 3c13 2-61 8.5-58 14.5 2.5 5 85-14 120-9" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2.4 13.2C34.5 5.6 119.6 0.8 136.3 2.6c12.6 2.5-60.6 8.8-57.7 14.2 2.8 4.6 85.3-13.6 120-8.7" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M1.7 13.8C33.6 6.4 120.4 0.2 135.7 3.4c13.3 1.6-61.3 8.2-58.3 14.8 2.3 5.3 84.6-14.3 120.3-9.3" pathLength="1"/></svg></span></span></h1>
+        <h1 class="hero__title">Full-stack engineer working with <span class="hero__mark">NestJS, Elysia and React<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.5C48 8.2 110 6.4 197 9.6" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.2C47 8.6 111 6.1 197 9.9" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.8C49 7.9 109 6.7 197 9.3" pathLength="1"/></svg></span></span></h1>
         <p class="hero__who">Mew <span aria-hidden="true">·</span> 7 years in web and mobile</p>
         <p class="hero__lede">
           Web apps and APIs from the database to the browser, with payments, integrations
@@ -206,57 +206,146 @@ spanish-feature-request  <span class="s">pass</span>    yes
           <a class="pill pill--dark pill--lg" href="#work">See my work</a>
           <a class="pill pill--light pill--lg" href="https://github.com/ewmew11">GitHub profile</a>
         </div>
-        <button class="hero__chip" type="button" data-cmdk-open><kbd data-mod-key>⌘K</kbd><span>Jump to any project or section</span></button>
+        <button class="hero__chip" type="button" data-cmdk-open><kbd data-mod-key>⌘K</kbd><span>Jump to any skill, project or section</span></button>
       </div>
-      <a class="scroll-cue" href="#projects" data-scroll-cue><span>Scroll down</span><svg class="icon icon--down" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="scroll-cue" href="#skills" data-scroll-cue><span>Scroll down</span><svg class="icon icon--down" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </section>
     </div>
 
-    <!-- ───────────── 2 · Projects: a profile card per project ───────────── -->
-    <section class="projects deck" id="projects" aria-labelledby="projects-title" data-projects>
+    <!-- ───────────── 2 · Stack and skills: a profile card per skill ───────────── -->
+    <section class="projects deck" id="skills" aria-labelledby="skills-title" data-projects>
       <div class="deck__card projects__card" data-deck="exit">
         <header class="sec-head projects__head">
-          <h2 class="sec-title" id="projects-title">Nine pr<span class="morph" data-morph><span class="morph__o">o</span><span class="morph__faces" aria-hidden="true"><span class="av av--face" style="--h:26" aria-hidden="true">ps</span><span class="av av--face" style="--h:250" aria-hidden="true">sk</span><span class="av av--face" style="--h:60" aria-hidden="true">of</span><span class="av av--face" style="--h:165" aria-hidden="true">ts</span><span class="av av--face" style="--h:300" aria-hidden="true">br</span><span class="av av--face" style="--h:135" aria-hidden="true">lu</span></span></span>jects you can run yourself</h2>
-          <p class="sec-lede">Each one has tests and CI on every push, and a README that says what is real and what is mock.</p>
+          <h2 class="sec-title" id="skills-title">Stack and skills</h2>
+          <p class="sec-lede">For each one: where I use it at work, and a project you can open and run.</p>
         </header>
 
         <div class="pf" data-pf style="--count:9">
           <div class="pf__sticky">
             <div class="pf__chrome" data-pf-chrome>
-              <nav class="pf__rail" aria-label="Projects by area">
+              <nav class="pf__rail" aria-label="Skills">
                 <ol>
-                  <li><a class="pf__tab" href="#p-paystream" data-pf-tab style="--i:0">Payments</a></li>
-                  <li><a class="pf__tab" href="#p-shipkit-mcp" data-pf-tab style="--i:1">AI tools</a></li>
-                  <li><a class="pf__tab" href="#p-orderflow" data-pf-tab style="--i:2">Orders</a></li>
-                  <li><a class="pf__tab" href="#p-tracksmith" data-pf-tab style="--i:3">Tracking</a></li>
-                  <li><a class="pf__tab" href="#p-boardroom" data-pf-tab style="--i:4">Realtime</a></li>
-                  <li><a class="pf__tab" href="#p-lineup" data-pf-tab style="--i:5">Job queues</a></li>
-                  <li><a class="pf__tab" href="#p-tenantkit" data-pf-tab style="--i:6">Multi-tenancy</a></li>
-                  <li><a class="pf__tab" href="#p-evalkit" data-pf-tab style="--i:7">LLM evals</a></li>
-                  <li><a class="pf__tab" href="#p-flagpole" data-pf-tab style="--i:8">Feature flags</a></li>
+                  <li><a class="pf__tab" href="#s-backend" data-pf-tab style="--i:0">Backend</a></li>
+                  <li><a class="pf__tab" href="#s-frontend" data-pf-tab style="--i:1">Frontend</a></li>
+                  <li><a class="pf__tab" href="#s-data" data-pf-tab style="--i:2">Databases</a></li>
+                  <li><a class="pf__tab" href="#s-payments" data-pf-tab style="--i:3">Payments</a></li>
+                  <li><a class="pf__tab" href="#s-integrations" data-pf-tab style="--i:4">Integrations</a></li>
+                  <li><a class="pf__tab" href="#s-realtime" data-pf-tab style="--i:5">Realtime</a></li>
+                  <li><a class="pf__tab" href="#s-ai" data-pf-tab style="--i:6">AI tooling</a></li>
+                  <li><a class="pf__tab" href="#s-devops" data-pf-tab style="--i:7">DevOps &amp; CI</a></li>
+                  <li><a class="pf__tab" href="#s-python" data-pf-tab style="--i:8">Python</a></li>
                 </ol>
               </nav>
               <div class="pf__shell" data-pf-shell>
-            <article class="pf__panel" id="p-paystream" tabindex="-1" data-pf-item style="--i:0;--h:26" aria-labelledby="p-paystream-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>paystream</b></p>
+            <article class="pf__panel" id="s-backend" tabindex="-1" data-pf-item style="--i:0;--h:26" aria-labelledby="s-backend-name">
+              <p class="pf__crumb">Stack and skills / <b>Backend</b></p>
               <div class="pf__hero">
                 <div class="pf__identity">
-                  <span class="av av--lg" style="--h:26" aria-hidden="true">ps</span>
+                  <span class="av av--lg" style="--h:26" aria-hidden="true">API</span>
                   <div class="pf__meta">
-                    <h3 class="pf__name" id="p-paystream-name">paystream</h3>
-                    <p class="pf__line">Event-driven payments in Rust</p>
-                    <p class="pf__bio">Four Rust services on Kafka: fraud scoring, a double-entry ledger in Postgres, and a read model rebuilt from the log.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>29</dd></div><div><dt>Language</dt><dd>Rust</dd></div><div><dt>Events</dt><dd>Kafka</dd></div><div><dt>Ledger</dt><dd>Postgres</dd></div></dl>
+                    <h3 class="pf__name" id="s-backend-name">Backend APIs</h3>
+                    <p class="pf__line">REST and GraphQL APIs in TypeScript</p>
+                    <p class="pf__bio">NestJS with Prisma at work, and Elysia on Bun for SuperSix. Typed end to end, with JWT and Google OAuth for auth.</p>
+                    <dl class="pf__stats"><div><dt>At work</dt><dd>NestJS</dd></div><div><dt>SuperSix</dt><dd>Elysia</dd></div><div><dt>Auth</dt><dd>JWT</dd></div><div><dt>Projects</dt><dd>4</dd></div></dl>
                   </div>
                 </div>
                 <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Payments</span><span class="pf__cover-repo">ewmew11/paystream</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>Rust</li><li>Kafka</li><li>Postgres</li><li>Docker</li></ul><a class="badge-link" href="https://github.com/ewmew11/paystream/actions" aria-label="paystream CI runs"><img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" /></a></div>
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">NestJS · Elysia</span><span class="pf__cover-repo">Mew · Backend</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>NestJS</li><li>Elysia</li><li>Bun</li><li>Node.js</li><li>GraphQL</li><li>REST</li><li>TypeScript</li></ul>
                 </div>
               </div>
-              <nav class="pf__tabs" aria-label="paystream on GitHub">
-                <a href="https://github.com/ewmew11/paystream#readme">README</a><a href="https://github.com/ewmew11/paystream">Code</a><a href="https://github.com/ewmew11/paystream/actions">CI runs</a><a href="https://github.com/ewmew11/paystream/commits">Commits</a>
-              </nav>
+              <div class="pf__body">
+                <div class="pf__media"><figure class="code"><figcaption>POST /mcp · tools/call</figcaption><pre tabindex="0" aria-label="POST /mcp · tools/call"><code>{
+  "method": <span class="s">"tools/call"</span>,
+  "params": {
+    "name": <span class="s">"search_hs_codes"</span>,
+    "arguments": {
+      "query": <span class="s">"leather handbag"</span>,
+      "limit": 2
+    }
+  }
+}</code></pre></figure></div>
+                <div class="pf__inside">
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind pf__kind--work">Work</span><span><b>Connex</b><span>Checkout, payments and orders on NestJS and Prisma</span></span></li><li><span class="pf__kind pf__kind--work">Work</span><span><b>SuperSix</b><span>An Elysia API on Bun, typed to the client with Eden Query</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/shipkit-mcp"><b>shipkit-mcp</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Elysia server with four typed tools</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/tenantkit"><b>tenantkit</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>NestJS API with Postgres row-level security</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/orderflow"><b>orderflow</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Elysia API with signed webhooks and a saga</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/elysiaJS-blank"><b>elysiaJS-blank</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>REST starter with JWT and Swagger docs</span></span></li></ul>
+                </div>
+              </div>
+            </article>
+            <article class="pf__panel" id="s-frontend" tabindex="-1" data-pf-item style="--i:1;--h:250" aria-labelledby="s-frontend-name">
+              <p class="pf__crumb">Stack and skills / <b>Frontend</b></p>
+              <div class="pf__hero">
+                <div class="pf__identity">
+                  <span class="av av--lg" style="--h:250" aria-hidden="true">UI</span>
+                  <div class="pf__meta">
+                    <h3 class="pf__name" id="s-frontend-name">Frontend</h3>
+                    <p class="pf__line">React apps and dashboards</p>
+                    <p class="pf__bio">React 19 with Vite or Astro, styled with Tailwind or MUI, with state in Zustand and React Query.</p>
+                    <dl class="pf__stats"><div><dt>At work</dt><dd>Vite</dd></div><div><dt>SuperSix</dt><dd>React 19</dd></div><div><dt>Storefront</dt><dd>Astro</dd></div><div><dt>Projects</dt><dd>3</dd></div></dl>
+                  </div>
+                </div>
+                <div class="pf__cover-block">
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">React 19 · Vite</span><span class="pf__cover-repo">Mew · Frontend</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>React 19</li><li>Vite</li><li>Astro</li><li>Tailwind</li><li>MUI</li><li>Zustand</li><li>React Query</li></ul>
+                </div>
+              </div>
+              <div class="pf__body">
+                <div class="pf__media"><div class="shot"><img src="shots/orderflow.jpg" alt="orderflow dashboard: orders table with status filters and a live feed of new orders" width="1440" height="900" loading="lazy" decoding="async" /></div></div>
+                <div class="pf__inside">
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind pf__kind--work">Work</span><span><b>Connex</b><span>The order management app's frontend, on Vite</span></span></li><li><span class="pf__kind pf__kind--work">Work</span><span><b>SuperSix</b><span>A reseller portal in React 19 and a storefront in Astro</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/orderflow"><b>orderflow</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Orders dashboard with a live feed</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/tracksmith"><b>tracksmith</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Ops dashboard and a public tracking page</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/boardroom"><b>boardroom</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>A kanban board with keyboard drag</span></span></li></ul>
+                </div>
+              </div>
+            </article>
+            <article class="pf__panel" id="s-data" tabindex="-1" data-pf-item style="--i:2;--h:205" aria-labelledby="s-data-name">
+              <p class="pf__crumb">Stack and skills / <b>Databases</b></p>
+              <div class="pf__hero">
+                <div class="pf__identity">
+                  <span class="av av--lg" style="--h:205" aria-hidden="true">DB</span>
+                  <div class="pf__meta">
+                    <h3 class="pf__name" id="s-data-name">Databases</h3>
+                    <p class="pf__line">Schemas, queries and transactions</p>
+                    <p class="pf__bio">PostgreSQL first, plus MySQL, MariaDB and Redis. Prisma at work, and plain SQL when the database should enforce the rule.</p>
+                    <dl class="pf__stats"><div><dt>At work</dt><dd>PostgreSQL</dd></div><div><dt>ORM</dt><dd>Prisma</dd></div><div><dt>Also</dt><dd>MySQL</dd></div><div><dt>Projects</dt><dd>4</dd></div></dl>
+                  </div>
+                </div>
+                <div class="pf__cover-block">
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">PostgreSQL · MySQL</span><span class="pf__cover-repo">Mew · Databases</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Redis</li><li>Prisma</li><li>SQL</li></ul>
+                </div>
+              </div>
+              <div class="pf__body">
+                <div class="pf__media"><figure class="code"><figcaption>tenantkit · migration.sql</figcaption><pre tabindex="0" aria-label="tenantkit · migration.sql"><code><span class="k">CREATE FUNCTION</span> app_current_tenant() <span class="k">RETURNS</span> uuid
+    <span class="k">LANGUAGE</span> sql STABLE PARALLEL SAFE
+    <span class="k">AS</span> $$ <span class="k">SELECT</span> NULLIF(current_setting(<span class="s">&#x27;app.tenant_id&#x27;</span>, true), <span class="s">&#x27;&#x27;</span>)::uuid $$;
+
+<span class="c">-- USING filters reads, updates and deletes; WITH CHECK rejects</span>
+<span class="c">-- writes that would move a row into another tenant.</span>
+<span class="k">CREATE POLICY</span> tenant_isolation <span class="k">ON</span> "projects"
+    <span class="k">USING</span> ("tenant_id" = app_current_tenant())
+    <span class="k">WITH CHECK</span> ("tenant_id" = app_current_tenant());</code></pre></figure></div>
+                <div class="pf__inside">
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind pf__kind--work">Work</span><span><b>Connex</b><span>PostgreSQL through Prisma for a multi-tenant app</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/tenantkit"><b>tenantkit</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Row-level security keeps tenants apart</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/lineup"><b>lineup</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>A job queue built on SKIP LOCKED</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/paystream"><b>paystream</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>A double-entry ledger, one transaction per payment</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/orderflow"><b>orderflow</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Stock reservations that can't oversell</span></span></li></ul>
+                </div>
+              </div>
+            </article>
+            <article class="pf__panel" id="s-payments" tabindex="-1" data-pf-item style="--i:3;--h:60" aria-labelledby="s-payments-name">
+              <p class="pf__crumb">Stack and skills / <b>Payments</b></p>
+              <div class="pf__hero">
+                <div class="pf__identity">
+                  <span class="av av--lg" style="--h:60" aria-hidden="true">$</span>
+                  <div class="pf__meta">
+                    <h3 class="pf__name" id="s-payments-name">Payments</h3>
+                    <p class="pf__line">Checkout and ledgers that add up</p>
+                    <p class="pf__bio">Checkout and payments at work. In paystream, money is integers, every hop is idempotent and the ledger always balances.</p>
+                    <dl class="pf__stats"><div><dt>At work</dt><dd>Checkout</dd></div><div><dt>Money</dt><dd>i64</dd></div><div><dt>Events</dt><dd>Kafka</dd></div><div><dt>Projects</dt><dd>2</dd></div></dl>
+                  </div>
+                </div>
+                <div class="pf__cover-block">
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Checkout · Idempotency</span><span class="pf__cover-repo">Mew · Payments</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>Checkout</li><li>Idempotency</li><li>Double-entry ledger</li><li>Sagas</li><li>Kafka</li></ul>
+                </div>
+              </div>
               <div class="pf__body">
                 <div class="pf__media"><figure class="code code--term"><figcaption>paystream · scripts/demo.sh (real output)</figcaption><pre tabindex="0" aria-label="paystream · scripts/demo.sh (real output)"><code><span class="k">$</span> ./scripts/demo.sh
 <span class="c">Waiting for services... ready.</span>
@@ -271,132 +360,53 @@ spanish-feature-request  <span class="s">pass</span>    yes
 <span class="c">Ledger check:</span>
 {"balanced":<span class="s">true</span>,"entries":12,"net_minor":0}</code></pre></figure></div>
                 <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/paystream">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Fraud scoring</b><span>Amount and velocity rules on every payment</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Double-entry ledger</b><span>A debit and a credit that sum to zero</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Replayable read model</b><span>Rebuilt from offset 0 of the log</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>29 tests, including ledger tests against real Postgres</p>
-                  <a class="link link--strong" href="#paystream">See it in depth<svg class="icon icon--down" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind pf__kind--work">Work</span><span><b>Connex</b><span>Checkout and payments in an order management app</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/paystream"><b>paystream</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Fraud scoring and a double-entry ledger on Kafka</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/orderflow"><b>orderflow</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>A saga that undoes payment and stock on failure</span></span></li></ul>
                 </div>
               </div>
             </article>
-            <article class="pf__panel" id="p-shipkit-mcp" tabindex="-1" data-pf-item style="--i:1;--h:250" aria-labelledby="p-shipkit-mcp-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>shipkit-mcp</b></p>
+            <article class="pf__panel" id="s-integrations" tabindex="-1" data-pf-item style="--i:4;--h:165" aria-labelledby="s-integrations-name">
+              <p class="pf__crumb">Stack and skills / <b>Integrations</b></p>
               <div class="pf__hero">
                 <div class="pf__identity">
-                  <span class="av av--lg" style="--h:250" aria-hidden="true">sk</span>
+                  <span class="av av--lg" style="--h:165" aria-hidden="true">IO</span>
                   <div class="pf__meta">
-                    <h3 class="pf__name" id="p-shipkit-mcp-name">shipkit-mcp</h3>
-                    <p class="pf__line">An MCP server for AI assistants</p>
-                    <p class="pf__bio">An MCP server on Bun and Elysia with four typed tools that Claude can discover and call over HTTP or stdio.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>26</dd></div><div><dt>Runtime</dt><dd>Bun</dd></div><div><dt>Server</dt><dd>Elysia</dd></div><div><dt>Tools</dt><dd>4</dd></div></dl>
+                    <h3 class="pf__name" id="s-integrations-name">Integrations</h3>
+                    <p class="pf__line">Third-party APIs and webhooks</p>
+                    <p class="pf__bio">Shopify, eBay and carrier APIs at work. In the projects: signed webhooks, retries and replay, and one model over many formats.</p>
+                    <dl class="pf__stats"><div><dt>At work</dt><dd>Shopify</dd></div><div><dt>At work</dt><dd>eBay</dd></div><div><dt>At work</dt><dd>Carriers</dd></div><div><dt>Projects</dt><dd>2</dd></div></dl>
                   </div>
                 </div>
                 <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">AI tools</span><span class="pf__cover-repo">ewmew11/shipkit-mcp</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Elysia</li><li>MCP</li></ul><a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" /></a></div>
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Shopify · eBay</span><span class="pf__cover-repo">Mew · Integrations</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>Shopify</li><li>eBay</li><li>Carrier APIs</li><li>Webhooks</li><li>REST</li></ul>
                 </div>
               </div>
-              <nav class="pf__tabs" aria-label="shipkit-mcp on GitHub">
-                <a href="https://github.com/ewmew11/shipkit-mcp#readme">README</a><a href="https://github.com/ewmew11/shipkit-mcp">Code</a><a href="https://github.com/ewmew11/shipkit-mcp/actions">CI runs</a><a href="https://github.com/ewmew11/shipkit-mcp/commits">Commits</a>
-              </nav>
-              <div class="pf__body">
-                <div class="pf__media"><figure class="code"><figcaption>POST /mcp · tools/call</figcaption><pre tabindex="0" aria-label="POST /mcp · tools/call"><code>{
-  "method": <span class="s">"tools/call"</span>,
-  "params": {
-    "name": <span class="s">"search_hs_codes"</span>,
-    "arguments": {
-      "query": <span class="s">"leather handbag"</span>,
-      "limit": 2
-    }
-  }
-}</code></pre></figure></div>
-                <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/shipkit-mcp">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Four typed tools</b><span>Each returns structured JSON</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Two transports</b><span>HTTP, plus stdio for desktop clients</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Two protocol revisions</b><span>2026-07-28 and 2025</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>26 tests, including end-to-end calls through the official MCP client</p>
-                  <a class="link link--strong" href="#shipkit">See it in depth<svg class="icon icon--down" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                </div>
-              </div>
-            </article>
-            <article class="pf__panel" id="p-orderflow" tabindex="-1" data-pf-item style="--i:2;--h:60" aria-labelledby="p-orderflow-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>orderflow</b></p>
-              <div class="pf__hero">
-                <div class="pf__identity">
-                  <span class="av av--lg" style="--h:60" aria-hidden="true">of</span>
-                  <div class="pf__meta">
-                    <h3 class="pf__name" id="p-orderflow-name">orderflow</h3>
-                    <p class="pf__line">Orders from webhook to doorstep</p>
-                    <p class="pf__bio">Signed marketplace webhooks, an order state machine, and a saga that undoes payment and stock when fulfilment fails.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>69</dd></div><div><dt>Runtime</dt><dd>Bun</dd></div><div><dt>Data</dt><dd>Postgres</dd></div><div><dt>Dashboard</dt><dd>React 19</dd></div></dl>
-                  </div>
-                </div>
-                <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Orders</span><span class="pf__cover-repo">ewmew11/orderflow</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>Bun</li><li>Elysia</li><li>Postgres</li><li>React 19</li></ul><a class="badge-link" href="https://github.com/ewmew11/orderflow/actions" aria-label="orderflow CI runs"><img class="badge" src="https://github.com/ewmew11/orderflow/actions/workflows/ci.yml/badge.svg" alt="orderflow CI status" width="96" height="20" loading="lazy" /></a></div>
-                </div>
-              </div>
-              <nav class="pf__tabs" aria-label="orderflow on GitHub">
-                <a href="https://github.com/ewmew11/orderflow#readme">README</a><a href="https://github.com/ewmew11/orderflow">Code</a><a href="https://github.com/ewmew11/orderflow/actions">CI runs</a><a href="https://github.com/ewmew11/orderflow/commits">Commits</a>
-              </nav>
-              <div class="pf__body">
-                <div class="pf__media"><div class="shot"><img src="shots/orderflow.jpg" alt="orderflow dashboard: orders table with status filters and a live feed of new orders" width="1440" height="900" loading="lazy" decoding="async" /></div></div>
-                <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/orderflow">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Signed webhooks</b><span>Marketplace events verified on arrival</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Fulfilment saga</b><span>Undoes payment and stock on failure</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Transactional outbox</b><span>Stock reservations can't oversell</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>69 tests, including 20 parallel orders racing for 5 units</p>
-                  
-                </div>
-              </div>
-            </article>
-            <article class="pf__panel" id="p-tracksmith" tabindex="-1" data-pf-item style="--i:3;--h:165" aria-labelledby="p-tracksmith-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>tracksmith</b></p>
-              <div class="pf__hero">
-                <div class="pf__identity">
-                  <span class="av av--lg" style="--h:165" aria-hidden="true">ts</span>
-                  <div class="pf__meta">
-                    <h3 class="pf__name" id="p-tracksmith-name">tracksmith</h3>
-                    <p class="pf__line">One timeline for three carriers</p>
-                    <p class="pf__bio">Three mock carriers with their own formats, normalised into one status model with time-zone-correct timestamps.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>74</dd></div><div><dt>Runtime</dt><dd>Bun</dd></div><div><dt>Server</dt><dd>Hono</dd></div><div><dt>Carriers</dt><dd>3</dd></div></dl>
-                  </div>
-                </div>
-                <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Tracking</span><span class="pf__cover-repo">ewmew11/tracksmith</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>Bun</li><li>Hono</li><li>Postgres</li><li>React 19</li></ul><a class="badge-link" href="https://github.com/ewmew11/tracksmith/actions" aria-label="tracksmith CI runs"><img class="badge" src="https://github.com/ewmew11/tracksmith/actions/workflows/ci.yml/badge.svg" alt="tracksmith CI status" width="96" height="20" loading="lazy" /></a></div>
-                </div>
-              </div>
-              <nav class="pf__tabs" aria-label="tracksmith on GitHub">
-                <a href="https://github.com/ewmew11/tracksmith#readme">README</a><a href="https://github.com/ewmew11/tracksmith">Code</a><a href="https://github.com/ewmew11/tracksmith/actions">CI runs</a><a href="https://github.com/ewmew11/tracksmith/commits">Commits</a>
-              </nav>
               <div class="pf__body">
                 <div class="pf__media"><div class="shot shot--pair"><img src="shots/tracksmith.jpg" alt="tracksmith ops dashboard: shipments with canonical statuses and ETAs" width="1600" height="1011" loading="lazy" decoding="async" /><img class="shot__phone" src="shots/tracksmith-phone.jpg" alt="tracksmith public tracking page on a phone, showing a delivered parcel from Bangkok to Berlin" width="420" height="780" loading="lazy" decoding="async" /></div></div>
                 <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/tracksmith">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>One status model</b><span>Three carrier formats, normalised</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Correct timestamps</b><span>Time zones kept, never guessed</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Merchant webhooks</b><span>Signed, with retries and replay</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>74 tests, including property tests that event order never changes the result</p>
-                  
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind pf__kind--work">Work</span><span><b>Connex</b><span>Integrations with Shopify, eBay and carrier APIs</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/tracksmith"><b>tracksmith</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Three carrier formats in one status model</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/orderflow"><b>orderflow</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Signed marketplace webhooks</span></span></li></ul>
                 </div>
               </div>
             </article>
-            <article class="pf__panel" id="p-boardroom" tabindex="-1" data-pf-item style="--i:4;--h:300" aria-labelledby="p-boardroom-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>boardroom</b></p>
+            <article class="pf__panel" id="s-realtime" tabindex="-1" data-pf-item style="--i:5;--h:300" aria-labelledby="s-realtime-name">
+              <p class="pf__crumb">Stack and skills / <b>Realtime</b></p>
               <div class="pf__hero">
                 <div class="pf__identity">
-                  <span class="av av--lg" style="--h:300" aria-hidden="true">br</span>
+                  <span class="av av--lg" style="--h:300" aria-hidden="true">RT</span>
                   <div class="pf__meta">
-                    <h3 class="pf__name" id="p-boardroom-name">boardroom</h3>
-                    <p class="pf__line">A kanban board that syncs live</p>
-                    <p class="pf__bio">Server-authoritative ops over WebSockets, fractional keys so concurrent moves never renumber a column, and optimistic moves that roll back.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>28</dd></div><div><dt>UI</dt><dd>React 19</dd></div><div><dt>Server</dt><dd>Bun</dd></div><div><dt>Data</dt><dd>SQLite</dd></div></dl>
+                    <h3 class="pf__name" id="s-realtime-name">Realtime</h3>
+                    <p class="pf__line">Live updates that stay consistent</p>
+                    <p class="pf__bio">WebSockets with a server that decides, server-sent events for live config, and LISTEN/NOTIFY to wake workers.</p>
+                    <dl class="pf__stats"><div><dt>boardroom</dt><dd>WebSockets</dd></div><div><dt>flagpole</dt><dd>SSE</dd></div><div><dt>lineup</dt><dd>NOTIFY</dd></div><div><dt>Projects</dt><dd>3</dd></div></dl>
                   </div>
                 </div>
                 <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Realtime</span><span class="pf__cover-repo">ewmew11/boardroom</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>React 19</li><li>Bun</li><li>WebSockets</li><li>SQLite</li></ul><a class="badge-link" href="https://github.com/ewmew11/boardroom/actions" aria-label="boardroom CI runs"><img class="badge" src="https://github.com/ewmew11/boardroom/actions/workflows/ci.yml/badge.svg" alt="boardroom CI status" width="96" height="20" loading="lazy" /></a></div>
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">WebSockets · SSE</span><span class="pf__cover-repo">Mew · Realtime</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>WebSockets</li><li>SSE</li><li>LISTEN/NOTIFY</li><li>Optimistic UI</li></ul>
                 </div>
               </div>
-              <nav class="pf__tabs" aria-label="boardroom on GitHub">
-                <a href="https://github.com/ewmew11/boardroom#readme">README</a><a href="https://github.com/ewmew11/boardroom">Code</a><a href="https://github.com/ewmew11/boardroom/actions">CI runs</a><a href="https://github.com/ewmew11/boardroom/commits">Commits</a>
-              </nav>
               <div class="pf__body">
                 <div class="pf__media"><div class="shot shot--strip"><img src="shots/boardroom.jpg" alt="boardroom board with four columns; one card shows that Grace Hopper is moving it" width="1280" height="320" loading="lazy" decoding="async" /></div><figure class="code"><figcaption>shared/protocol.ts · message shapes, example values</figcaption><pre tabindex="0" aria-label="shared/protocol.ts · message shapes, example values"><code><span class="c">// client → server: drop a card between keys "a0" and "a1"</span>
 { "t": <span class="s">"op"</span>, "op": { "type": <span class="s">"move"</span>, "id": <span class="s">"card_12"</span>, "key": <span class="s">"a0V"</span> } }
@@ -407,111 +417,28 @@ spanish-feature-request  <span class="s">pass</span>    yes
 <span class="c">// server → sender, when someone renamed the card first</span>
 { "t": <span class="s">"rejected"</span>, "reason": <span class="s">"conflict"</span> }</code></pre></figure></div>
                 <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/boardroom">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Server-authoritative</b><span>Every op versioned by the server</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Fractional keys</b><span>Concurrent moves never renumber a column</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Optimistic moves</b><span>Rolled back when the server says no</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>28 tests, including two clients making 120 random moves at once and converging</p>
-                  
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/boardroom"><b>boardroom</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Two clients, 120 random moves, one result</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/flagpole"><b>flagpole</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Flag changes pushed to SDKs over SSE</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/lineup"><b>lineup</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Workers woken by LISTEN/NOTIFY</span></span></li></ul>
                 </div>
               </div>
             </article>
-            <article class="pf__panel" id="p-lineup" tabindex="-1" data-pf-item style="--i:5;--h:135" aria-labelledby="p-lineup-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>lineup</b></p>
+            <article class="pf__panel" id="s-ai" tabindex="-1" data-pf-item style="--i:6;--h:340" aria-labelledby="s-ai-name">
+              <p class="pf__crumb">Stack and skills / <b>AI tooling</b></p>
               <div class="pf__hero">
                 <div class="pf__identity">
-                  <span class="av av--lg" style="--h:135" aria-hidden="true">lu</span>
+                  <span class="av av--lg" style="--h:340" aria-hidden="true">AI</span>
                   <div class="pf__meta">
-                    <h3 class="pf__name" id="p-lineup-name">lineup</h3>
-                    <p class="pf__line">A job queue that lives in Postgres</p>
-                    <p class="pf__bio">SKIP LOCKED claims, fenced leases that expire and get reclaimed, retries with jittered backoff, and LISTEN/NOTIFY wakeups.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>28</dd></div><div><dt>Language</dt><dd>TypeScript</dd></div><div><dt>Runtime</dt><dd>Bun</dd></div><div><dt>Queue</dt><dd>Postgres</dd></div></dl>
+                    <h3 class="pf__name" id="s-ai-name">AI tooling</h3>
+                    <p class="pf__line">LLM features with tests around them</p>
+                    <p class="pf__bio">Claude Code and the Anthropic SDK, MCP servers that give assistants typed tools, and regression tests for prompts.</p>
+                    <dl class="pf__stats"><div><dt>shipkit-mcp</dt><dd>MCP</dd></div><div><dt>evalkit</dt><dd>Evals</dd></div><div><dt>Model</dt><dd>Claude</dd></div><div><dt>Projects</dt><dd>2</dd></div></dl>
                   </div>
                 </div>
                 <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Job queues</span><span class="pf__cover-repo">ewmew11/lineup</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Postgres</li></ul><a class="badge-link" href="https://github.com/ewmew11/lineup/actions" aria-label="lineup CI runs"><img class="badge" src="https://github.com/ewmew11/lineup/actions/workflows/ci.yml/badge.svg" alt="lineup CI status" width="96" height="20" loading="lazy" /></a></div>
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Claude Code · Anthropic SDK</span><span class="pf__cover-repo">Mew · AI tooling</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>Claude Code</li><li>Anthropic SDK</li><li>MCP</li><li>zod</li></ul>
                 </div>
               </div>
-              <nav class="pf__tabs" aria-label="lineup on GitHub">
-                <a href="https://github.com/ewmew11/lineup#readme">README</a><a href="https://github.com/ewmew11/lineup">Code</a><a href="https://github.com/ewmew11/lineup/actions">CI runs</a><a href="https://github.com/ewmew11/lineup/commits">Commits</a>
-              </nav>
-              <div class="pf__body">
-                <div class="pf__media"><figure class="code"><figcaption>lineup · usage, adapted from the README</figcaption><pre tabindex="0" aria-label="lineup · usage, adapted from the README"><code><span class="k">const</span> sendWelcome = defineJob(<span class="s">"send-welcome"</span>, {
-  maxAttempts: 3,
-  backoff: { baseMs: 500 },
-});
-
-<span class="c">// Enqueue in the same transaction as the row it belongs to.</span>
-<span class="k">await</span> sql.begin(<span class="k">async</span> (tx) =&gt; {
-  <span class="k">const</span> [user] = <span class="k">await</span> tx`INSERT INTO users …`;
-  <span class="k">await</span> enqueue(tx, sendWelcome, { userId: user.id },
-    { uniqueKey: `welcome:${user.id}` });
-});</code></pre></figure></div>
-                <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/lineup">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>SKIP LOCKED claims</b><span>Workers never take the same job</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Fenced leases</b><span>Expire and get reclaimed</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Same transaction</b><span>Enqueue alongside your own data</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>28 tests; removing SKIP LOCKED makes the concurrency tests fail</p>
-                  
-                </div>
-              </div>
-            </article>
-            <article class="pf__panel" id="p-tenantkit" tabindex="-1" data-pf-item style="--i:6;--h:205" aria-labelledby="p-tenantkit-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>tenantkit</b></p>
-              <div class="pf__hero">
-                <div class="pf__identity">
-                  <span class="av av--lg" style="--h:205" aria-hidden="true">tk</span>
-                  <div class="pf__meta">
-                    <h3 class="pf__name" id="p-tenantkit-name">tenantkit</h3>
-                    <p class="pf__line">Tenant isolation the database enforces</p>
-                    <p class="pf__bio">A NestJS and Prisma API where Postgres row-level security keeps tenants apart, even when a query forgets its filter.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>28</dd></div><div><dt>Framework</dt><dd>NestJS</dd></div><div><dt>ORM</dt><dd>Prisma</dd></div><div><dt>Isolation</dt><dd>RLS</dd></div></dl>
-                  </div>
-                </div>
-                <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Multi-tenancy</span><span class="pf__cover-repo">ewmew11/tenantkit</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>NestJS</li><li>Prisma</li><li>Postgres</li></ul><a class="badge-link" href="https://github.com/ewmew11/tenantkit/actions" aria-label="tenantkit CI runs"><img class="badge" src="https://github.com/ewmew11/tenantkit/actions/workflows/ci.yml/badge.svg" alt="tenantkit CI status" width="96" height="20" loading="lazy" /></a></div>
-                </div>
-              </div>
-              <nav class="pf__tabs" aria-label="tenantkit on GitHub">
-                <a href="https://github.com/ewmew11/tenantkit#readme">README</a><a href="https://github.com/ewmew11/tenantkit">Code</a><a href="https://github.com/ewmew11/tenantkit/actions">CI runs</a><a href="https://github.com/ewmew11/tenantkit/commits">Commits</a>
-              </nav>
-              <div class="pf__body">
-                <div class="pf__media"><figure class="code"><figcaption>tenantkit · migration.sql</figcaption><pre tabindex="0" aria-label="tenantkit · migration.sql"><code><span class="k">CREATE FUNCTION</span> app_current_tenant() <span class="k">RETURNS</span> uuid
-    <span class="k">LANGUAGE</span> sql STABLE PARALLEL SAFE
-    <span class="k">AS</span> $$ <span class="k">SELECT</span> NULLIF(current_setting(<span class="s">&#x27;app.tenant_id&#x27;</span>, true), <span class="s">&#x27;&#x27;</span>)::uuid $$;
-
-<span class="c">-- USING filters reads, updates and deletes; WITH CHECK rejects</span>
-<span class="c">-- writes that would move a row into another tenant.</span>
-<span class="k">CREATE POLICY</span> tenant_isolation <span class="k">ON</span> "projects"
-    <span class="k">USING</span> ("tenant_id" = app_current_tenant())
-    <span class="k">WITH CHECK</span> ("tenant_id" = app_current_tenant());</code></pre></figure></div>
-                <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/tenantkit">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Row-level security</b><span>Postgres keeps tenants apart</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>One transaction per request</b><span>With the tenant set locally</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Forgotten filters</b><span>Raw SQL still sees one tenant</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>28 tests, including unfiltered raw SQL that still only sees its own tenant</p>
-                  
-                </div>
-              </div>
-            </article>
-            <article class="pf__panel" id="p-evalkit" tabindex="-1" data-pf-item style="--i:7;--h:340" aria-labelledby="p-evalkit-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>evalkit</b></p>
-              <div class="pf__hero">
-                <div class="pf__identity">
-                  <span class="av av--lg" style="--h:340" aria-hidden="true">ek</span>
-                  <div class="pf__meta">
-                    <h3 class="pf__name" id="p-evalkit-name">evalkit</h3>
-                    <p class="pf__line">Regression tests for LLM prompts</p>
-                    <p class="pf__bio">YAML suites with schema, regex and LLM-judge assertions. A response cache makes re-runs free, and a report diff fails CI on regressions.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>60</dd></div><div><dt>Language</dt><dd>TypeScript</dd></div><div><dt>Runtime</dt><dd>Bun</dd></div><div><dt>Model</dt><dd>Claude</dd></div></dl>
-                  </div>
-                </div>
-                <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">LLM evals</span><span class="pf__cover-repo">ewmew11/evalkit</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>TypeScript</li><li>Bun</li><li>Anthropic SDK</li></ul><a class="badge-link" href="https://github.com/ewmew11/evalkit/actions" aria-label="evalkit CI runs"><img class="badge" src="https://github.com/ewmew11/evalkit/actions/workflows/ci.yml/badge.svg" alt="evalkit CI status" width="96" height="20" loading="lazy" /></a></div>
-                </div>
-              </div>
-              <nav class="pf__tabs" aria-label="evalkit on GitHub">
-                <a href="https://github.com/ewmew11/evalkit#readme">README</a><a href="https://github.com/ewmew11/evalkit">Code</a><a href="https://github.com/ewmew11/evalkit/actions">CI runs</a><a href="https://github.com/ewmew11/evalkit/commits">Commits</a>
-              </nav>
               <div class="pf__body">
                 <div class="pf__media"><figure class="code code--term"><figcaption>evalkit · bun run example (columns trimmed)</figcaption><pre tabindex="0" aria-label="evalkit · bun run example (columns trimmed)"><code><span class="k">$</span> bun run example
 <span class="c">case                     result  cached</span>
@@ -524,33 +451,54 @@ spanish-feature-request  <span class="s">pass</span>    yes
 
 <span class="c">support-ticket-triage: 6/6 passed, 0 failed, 6 from cache</span></code></pre></figure></div>
                 <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/evalkit">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>YAML suites</b><span>Schema, regex and LLM-judge assertions</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Response cache</b><span>Content-addressed, so re-runs are free</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Report diff</b><span>Fails CI when a case regresses</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>60 tests against a fake client; the example replays handwritten fixtures</p>
-                  
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/shipkit-mcp"><b>shipkit-mcp</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>An MCP server with four typed tools</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/evalkit"><b>evalkit</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>YAML eval suites with a response cache</span></span></li></ul>
                 </div>
               </div>
             </article>
-            <article class="pf__panel" id="p-flagpole" tabindex="-1" data-pf-item style="--i:8;--h:85" aria-labelledby="p-flagpole-name">
-              <p class="pf__crumb">github.com/ewmew11/<b>flagpole</b></p>
+            <article class="pf__panel" id="s-devops" tabindex="-1" data-pf-item style="--i:7;--h:135" aria-labelledby="s-devops-name">
+              <p class="pf__crumb">Stack and skills / <b>DevOps &amp; CI</b></p>
               <div class="pf__hero">
                 <div class="pf__identity">
-                  <span class="av av--lg" style="--h:85" aria-hidden="true">fp</span>
+                  <span class="av av--lg" style="--h:135" aria-hidden="true">CI</span>
                   <div class="pf__meta">
-                    <h3 class="pf__name" id="p-flagpole-name">flagpole</h3>
-                    <p class="pf__line">Feature flags with stable rollouts</p>
-                    <p class="pf__bio">Targeting rules and percentage rollouts with deterministic bucketing. Changes are audited and pushed to SDKs over SSE.</p>
-                    <dl class="pf__stats"><div><dt>Tests</dt><dd>94</dd></div><div><dt>Language</dt><dd>Python</dd></div><div><dt>Server</dt><dd>FastAPI</dd></div><div><dt>Updates</dt><dd>SSE</dd></div></dl>
+                    <h3 class="pf__name" id="s-devops-name">DevOps and CI</h3>
+                    <p class="pf__line">Containers, deploys and pipelines</p>
+                    <p class="pf__bio">Docker, AWS Lightsail and ECR, Nginx and GitHub Actions. Every repo here runs its tests in CI on every push.</p>
+                    <dl class="pf__stats"><div><dt>Stack</dt><dd>Docker</dd></div><div><dt>Lightsail, ECR</dt><dd>AWS</dd></div><div><dt>CI</dt><dd>Actions</dd></div><div><dt>Repos with CI</dt><dd>9</dd></div></dl>
                   </div>
                 </div>
                 <div class="pf__cover-block">
-                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Feature flags</span><span class="pf__cover-repo">ewmew11/flagpole</span></div>
-                  <div class="pf__cover-meta"><ul class="pf__tags" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li></ul><a class="badge-link" href="https://github.com/ewmew11/flagpole/actions" aria-label="flagpole CI runs"><img class="badge" src="https://github.com/ewmew11/flagpole/actions/workflows/ci.yml/badge.svg" alt="flagpole CI status" width="96" height="20" loading="lazy" /></a></div>
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Docker · AWS Lightsail</span><span class="pf__cover-repo">Mew · DevOps &amp; CI</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>Docker</li><li>AWS Lightsail</li><li>AWS ECR</li><li>Nginx</li><li>GitHub Actions</li></ul>
                 </div>
               </div>
-              <nav class="pf__tabs" aria-label="flagpole on GitHub">
-                <a href="https://github.com/ewmew11/flagpole#readme">README</a><a href="https://github.com/ewmew11/flagpole">Code</a><a href="https://github.com/ewmew11/flagpole/actions">CI runs</a><a href="https://github.com/ewmew11/flagpole/commits">Commits</a>
-              </nav>
+              <div class="pf__body">
+                <div class="pf__media"><div class="cigrid"><p class="cigrid__cap">Live CI status of every repo</p><div class="cigrid__list"><a class="badge-link" href="https://github.com/ewmew11/paystream/actions" aria-label="paystream CI runs"><span>paystream</span><img class="badge" src="https://github.com/ewmew11/paystream/actions/workflows/ci.yml/badge.svg" alt="paystream CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/shipkit-mcp/actions" aria-label="shipkit-mcp CI runs"><span>shipkit-mcp</span><img class="badge" src="https://github.com/ewmew11/shipkit-mcp/actions/workflows/ci.yml/badge.svg" alt="shipkit-mcp CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/orderflow/actions" aria-label="orderflow CI runs"><span>orderflow</span><img class="badge" src="https://github.com/ewmew11/orderflow/actions/workflows/ci.yml/badge.svg" alt="orderflow CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/tracksmith/actions" aria-label="tracksmith CI runs"><span>tracksmith</span><img class="badge" src="https://github.com/ewmew11/tracksmith/actions/workflows/ci.yml/badge.svg" alt="tracksmith CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/boardroom/actions" aria-label="boardroom CI runs"><span>boardroom</span><img class="badge" src="https://github.com/ewmew11/boardroom/actions/workflows/ci.yml/badge.svg" alt="boardroom CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/lineup/actions" aria-label="lineup CI runs"><span>lineup</span><img class="badge" src="https://github.com/ewmew11/lineup/actions/workflows/ci.yml/badge.svg" alt="lineup CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/tenantkit/actions" aria-label="tenantkit CI runs"><span>tenantkit</span><img class="badge" src="https://github.com/ewmew11/tenantkit/actions/workflows/ci.yml/badge.svg" alt="tenantkit CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/evalkit/actions" aria-label="evalkit CI runs"><span>evalkit</span><img class="badge" src="https://github.com/ewmew11/evalkit/actions/workflows/ci.yml/badge.svg" alt="evalkit CI status" width="96" height="20" loading="lazy" /></a><a class="badge-link" href="https://github.com/ewmew11/flagpole/actions" aria-label="flagpole CI runs"><span>flagpole</span><img class="badge" src="https://github.com/ewmew11/flagpole/actions/workflows/ci.yml/badge.svg" alt="flagpole CI status" width="96" height="20" loading="lazy" /></a></div></div><figure class="code code--term"><figcaption>paystream · one command brings up the whole stack</figcaption><pre tabindex="0" aria-label="paystream · one command brings up the whole stack"><code><span class="k">$</span> git clone https://github.com/ewmew11/paystream &amp;&amp; cd paystream
+<span class="k">$</span> docker compose up -d --build &amp;&amp; ./scripts/demo.sh</code></pre></figure></div>
+                <div class="pf__inside">
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/paystream"><b>paystream</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>An end-to-end CI job runs the whole Compose stack</span></span></li><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/ewmew11.github.io"><b>ewmew11.github.io</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>This site: tested and deployed by GitHub Actions</span></span></li></ul>
+                </div>
+              </div>
+            </article>
+            <article class="pf__panel" id="s-python" tabindex="-1" data-pf-item style="--i:8;--h:85" aria-labelledby="s-python-name">
+              <p class="pf__crumb">Stack and skills / <b>Python</b></p>
+              <div class="pf__hero">
+                <div class="pf__identity">
+                  <span class="av av--lg" style="--h:85" aria-hidden="true">Py</span>
+                  <div class="pf__meta">
+                    <h3 class="pf__name" id="s-python-name">Python</h3>
+                    <p class="pf__line">Currently learning, already shipping</p>
+                    <p class="pf__bio">I'm experimenting with Python and FastAPI. flagpole is the result: a feature-flag service with an async SDK.</p>
+                    <dl class="pf__stats"><div><dt>Server</dt><dd>FastAPI</dd></div><div><dt>Tests</dt><dd>94</dd></div><div><dt>SDK</dt><dd>Async</dd></div><div><dt>Project</dt><dd>1</dd></div></dl>
+                  </div>
+                </div>
+                <div class="pf__cover-block">
+                  <div class="pf__cover" aria-hidden="true"><span class="pf__cover-area">Python · FastAPI</span><span class="pf__cover-repo">Mew · Python</span></div>
+                  <ul class="pf__tags" aria-label="Tools"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Hypothesis</li></ul>
+                </div>
+              </div>
               <div class="pf__body">
                 <div class="pf__media"><figure class="code"><figcaption>flagpole · Python SDK</figcaption><pre tabindex="0" aria-label="flagpole · Python SDK"><code><span class="k">from</span> flagpole <span class="k">import</span> User
 <span class="k">from</span> flagpole.client <span class="k">import</span> FlagpoleClient
@@ -562,10 +510,8 @@ spanish-feature-request  <span class="s">pass</span>    yes
     <span class="k">if</span> flags.is_enabled(<span class="s">"new-checkout"</span>, user):
         ...</code></pre></figure></div>
                 <div class="pf__inside">
-                  <div class="pf__inside-head"><h4>Inside</h4><a href="https://github.com/ewmew11/flagpole">Read the code<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a></div>
-                  <ul class="pf__list"><li><span class="pf__num" aria-hidden="true">01</span><span><b>Stable bucketing</b><span>Raising a rollout never drops a user</span></span></li><li><span class="pf__num" aria-hidden="true">02</span><span><b>Audited changes</b><span>Every flag change is recorded</span></span></li><li><span class="pf__num" aria-hidden="true">03</span><span><b>Live updates</b><span>Pushed to SDKs over SSE</span></span></li></ul>
-                  <p class="pf__fact"><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>94 tests, including Hypothesis checks that rollouts only ever grow</p>
-                  
+                  <div class="pf__inside-head"><h4>Where I've used it</h4></div>
+                  <ul class="pf__list pf__list--where"><li><span class="pf__kind">Project</span><span><a href="https://github.com/ewmew11/flagpole"><b>flagpole</b><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-external"/></svg></a><span>Targeting rules and stable percentage rollouts</span></span></li></ul>
                 </div>
               </div>
             </article>
@@ -574,7 +520,7 @@ spanish-feature-request  <span class="s">pass</span>    yes
           </div>
         </div>
 
-        <p class="community"><span class="community__faces" aria-hidden="true"><span class="av av--face" style="--h:26" aria-hidden="true">ps</span><span class="av av--face" style="--h:250" aria-hidden="true">sk</span><span class="av av--face" style="--h:60" aria-hidden="true">of</span><span class="av av--face" style="--h:165" aria-hidden="true">ts</span></span><span>All nine are public on GitHub</span><a class="pill pill--dark pill--sm" href="https://github.com/ewmew11?tab=repositories">Browse repos</a></p>
+        <p class="community"><span class="community__faces" aria-hidden="true"><span class="av av--face" style="--h:26" aria-hidden="true">API</span><span class="av av--face" style="--h:250" aria-hidden="true">UI</span><span class="av av--face" style="--h:205" aria-hidden="true">DB</span><span class="av av--face" style="--h:60" aria-hidden="true">$</span></span><span>Nine open-source projects back these up</span><a class="pill pill--dark pill--sm" href="https://github.com/ewmew11?tab=repositories">Browse repos</a></p>
       </div>
     </section>
 
@@ -584,30 +530,87 @@ spanish-feature-request  <span class="s">pass</span>    yes
         <div class="pain__inner">
           <div class="pain__copy">
             <h2 class="sec-title" id="pain-title">Production is hard enough…</h2>
-            <p class="sec-lede">Each project here started from one of these problems.</p>
+            <p class="sec-lede">Problems I know how to handle. Each one has a project on GitHub that solves it.</p>
           </div>
-          <ul class="pain__notes" aria-label="Problems, and the project that handles each">
-          <li class="note" style="--bg:#b3efbd;--r:-4deg;--x:3%;--y:4%;--i:0" data-note><a href="#p-orderflow"><span class="note__text">Two buyers, one unit left.</span><span class="note__by">orderflow</span></a></li>
-          <li class="note" style="--bg:#ffafa3;--r:-2deg;--x:36%;--y:0%;--i:1" data-note><a href="#p-paystream"><span class="note__text">The same payment arrived twice.</span><span class="note__by">paystream</span></a></li>
-          <li class="note" style="--bg:#d3bdff;--r:4deg;--x:68%;--y:3%;--i:2" data-note><a href="#p-tenantkit"><span class="note__text">A query forgot its tenant filter.</span><span class="note__by">tenantkit</span></a></li>
-          <li class="note" style="--bg:#b3f4ef;--r:-3deg;--x:12%;--y:30%;--i:3" data-note><a href="#p-tracksmith"><span class="note__text">Three carriers, three time formats.</span><span class="note__by">tracksmith</span></a></li>
-          <li class="note" style="--bg:#ffe299;--r:4deg;--x:45%;--y:25%;--i:4" data-note><a href="#p-boardroom"><span class="note__text">Who moved the card first?</span><span class="note__by">boardroom</span></a></li>
-          <li class="note" style="--bg:#ffc9a3;--r:-5deg;--x:76%;--y:31%;--i:5" data-note><a href="#p-lineup"><span class="note__text">The worker died halfway through a job.</span><span class="note__by">lineup</span></a></li>
-          <li class="note" style="--bg:#c9e3ff;--r:3deg;--x:0%;--y:55%;--i:6" data-note><a href="#p-evalkit"><span class="note__text">Did that prompt change break anything?</span><span class="note__by">evalkit</span></a></li>
-          <li class="note" style="--bg:#f9c7e6;--r:-3deg;--x:34%;--y:52%;--i:7" data-note><a href="#p-flagpole"><span class="note__text">Raising the rollout kicked people out.</span><span class="note__by">flagpole</span></a></li>
-          <li class="note" style="--bg:#dff3a6;--r:5deg;--x:66%;--y:57%;--i:8" data-note><a href="#p-shipkit-mcp"><span class="note__text">How does an AI assistant call my API?</span><span class="note__by">shipkit-mcp</span></a></li>
+          <ul class="pain__notes" aria-label="Problems, and the GitHub project that solves each">
+          <li class="note" style="--bg:#b3efbd;--r:-4deg;--x:3%;--y:4%;--i:0" data-note><a href="https://github.com/ewmew11/orderflow"><span class="note__text">Two buyers, one unit left.</span><span class="note__by">orderflow</span></a></li>
+          <li class="note" style="--bg:#ffafa3;--r:-2deg;--x:36%;--y:0%;--i:1" data-note><a href="https://github.com/ewmew11/paystream"><span class="note__text">The same payment arrived twice.</span><span class="note__by">paystream</span></a></li>
+          <li class="note" style="--bg:#d3bdff;--r:4deg;--x:68%;--y:3%;--i:2" data-note><a href="https://github.com/ewmew11/tenantkit"><span class="note__text">A query forgot its tenant filter.</span><span class="note__by">tenantkit</span></a></li>
+          <li class="note" style="--bg:#b3f4ef;--r:-3deg;--x:12%;--y:30%;--i:3" data-note><a href="https://github.com/ewmew11/tracksmith"><span class="note__text">Three carriers, three time formats.</span><span class="note__by">tracksmith</span></a></li>
+          <li class="note" style="--bg:#ffe299;--r:4deg;--x:45%;--y:25%;--i:4" data-note><a href="https://github.com/ewmew11/boardroom"><span class="note__text">Who moved the card first?</span><span class="note__by">boardroom</span></a></li>
+          <li class="note" style="--bg:#ffc9a3;--r:-5deg;--x:76%;--y:31%;--i:5" data-note><a href="https://github.com/ewmew11/lineup"><span class="note__text">The worker died halfway through a job.</span><span class="note__by">lineup</span></a></li>
+          <li class="note" style="--bg:#c9e3ff;--r:3deg;--x:0%;--y:55%;--i:6" data-note><a href="https://github.com/ewmew11/evalkit"><span class="note__text">Did that prompt change break anything?</span><span class="note__by">evalkit</span></a></li>
+          <li class="note" style="--bg:#f9c7e6;--r:-3deg;--x:34%;--y:52%;--i:7" data-note><a href="https://github.com/ewmew11/flagpole"><span class="note__text">Raising the rollout kicked people out.</span><span class="note__by">flagpole</span></a></li>
+          <li class="note" style="--bg:#dff3a6;--r:5deg;--x:66%;--y:57%;--i:8" data-note><a href="https://github.com/ewmew11/shipkit-mcp"><span class="note__text">How does an AI assistant call my API?</span><span class="note__by">shipkit-mcp</span></a></li>
           </ul>
         </div>
       </div>
       <div class="pain__hold" aria-hidden="true"></div>
     </section>
 
-    <!-- ───────────── 4 · Two in depth: a white card rises over the notes ───────────── -->
+    <!-- ───────────── 4 · Work: a white card rises over the notes ───────────── -->
+    <section class="work deck" id="work" aria-labelledby="work-title">
+      <div class="deck__card work__card" data-deck="both">
+        <header class="sec-head">
+          <p class="kicker">Experience</p>
+          <h2 class="sec-title" id="work-title">Seven years of web and mobile</h2>
+          <p class="sec-lede">Most of that work is private, so here is what each system does and what it runs on.</p>
+        </header>
+        <div class="zz">
+          <article class="zz__row">
+            <div class="zz__stage zz__stage--rose" aria-hidden="true">
+              <div class="hub">
+                <svg class="hub__lines" viewBox="0 0 400 300" preserveAspectRatio="none" width="400" height="300" aria-hidden="true"><path d="M200 150 L82 62 M200 150 L318 62 M200 150 L60 150 M200 150 L340 150 M200 150 L82 238 M200 150 L318 238"/></svg>
+                <span class="hub__core"><svg width="20" height="20" aria-hidden="true"><use href="#logo"/></svg>Connex</span>
+                <span class="hub__chip" style="--x:20%;--y:20%">Shopify</span><span class="hub__chip" style="--x:80%;--y:20%">eBay</span>
+                <span class="hub__chip" style="--x:15%;--y:50%">Checkout</span><span class="hub__chip" style="--x:85%;--y:50%">Carrier APIs</span>
+                <span class="hub__chip" style="--x:20%;--y:80%">Payments</span><span class="hub__chip" style="--x:80%;--y:80%">Orders</span>
+              </div>
+            </div>
+            <div class="zz__copy">
+              <h3 class="zz__title"><b class="grad">Connex</b> order management</h3>
+              <p class="zz__where">CloudCommerce · FastShip</p>
+              <p>A multi-tenant order management app. I work across checkout, payments, orders and the integrations with Shopify, eBay and carrier APIs.</p>
+              <ul class="zz__chips" aria-label="Stack"><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Vite</li></ul>
+            </div>
+          </article>
+          <article class="zz__row zz__row--flip">
+            <div class="zz__stage zz__stage--lilac" aria-hidden="true">
+              <div class="flowmini">
+                <span class="mini"><b>Reseller portal</b><small>React 19 · Eden Query</small></span>
+                <span class="mini"><b>Storefront</b><small>Astro</small></span>
+                <span class="flowmini__arrow" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></span>
+                <span class="mini mini--core"><b>API</b><small>Elysia on Bun</small></span>
+              </div>
+            </div>
+            <div class="zz__copy">
+              <h3 class="zz__title"><b class="grad">SuperSix</b> game credit top-ups</h3>
+              <p class="zz__where">Personal project</p>
+              <p>A reseller portal and a customer storefront for game credit top-ups.</p>
+              <ul class="zz__chips" aria-label="Stack"><li>Bun</li><li>Elysia</li><li>Eden Query</li><li>React 19</li><li>Astro</li></ul>
+            </div>
+          </article>
+          <article class="zz__row">
+            <div class="zz__stage zz__stage--mint" aria-hidden="true">
+              <div class="repogrid"><span class="repochip"><span class="av av--xs" style="--h:26">ps</span>paystream</span><span class="repochip"><span class="av av--xs" style="--h:250">sk</span>shipkit-mcp</span><span class="repochip"><span class="av av--xs" style="--h:60">of</span>orderflow</span><span class="repochip"><span class="av av--xs" style="--h:165">ts</span>tracksmith</span><span class="repochip"><span class="av av--xs" style="--h:300">br</span>boardroom</span><span class="repochip"><span class="av av--xs" style="--h:135">lu</span>lineup</span><span class="repochip"><span class="av av--xs" style="--h:205">tk</span>tenantkit</span><span class="repochip"><span class="av av--xs" style="--h:340">ek</span>evalkit</span><span class="repochip"><span class="av av--xs" style="--h:85">fp</span>flagpole</span></div>
+            </div>
+            <div class="zz__copy">
+              <h3 class="zz__title"><b class="grad">Open source</b> nine projects</h3>
+              <p class="zz__where">On GitHub</p>
+              <p>Each one runs with a single command and has tests and CI on every push. The README says what is real and what is mock.</p>
+              <ul class="zz__chips" aria-label="Stack"><li>TypeScript</li><li>Rust</li><li>Python</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── 5 · Projects: two in depth ───────────── -->
     <section class="depth deck" id="depth" aria-labelledby="depth-title">
       <div class="deck__card depth__card" data-deck="both">
         <header class="sec-head">
-          <p class="kicker">Two in depth</p>
-          <h2 class="sec-title sec-title--two" id="depth-title"><span class="sec-title__muted">Nine projects is a lot to skim.</span> <span class="sec-title__accent">Two, all the way down<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2 13.5C34 6 120 0.5 136 3c13 2-61 8.5-58 14.5 2.5 5 85-14 120-9" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2.4 13.2C34.5 5.6 119.6 0.8 136.3 2.6c12.6 2.5-60.6 8.8-57.7 14.2 2.8 4.6 85.3-13.6 120-8.7" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M1.7 13.8C33.6 6.4 120.4 0.2 135.7 3.4c13.3 1.6-61.3 8.2-58.3 14.8 2.3 5.3 84.6-14.3 120.3-9.3" pathLength="1"/></svg></span></span></h2>
+          <p class="kicker">Projects</p>
+          <h2 class="sec-title sec-title--two" id="depth-title"><span class="sec-title__muted">Nine projects is a lot to skim.</span> <span class="sec-title__accent">Two, all the way down<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.5C48 8.2 110 6.4 197 9.6" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.2C47 8.6 111 6.1 197 9.9" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.8C49 7.9 109 6.7 197 9.3" pathLength="1"/></svg></span></span></h2>
         </header>
 
         <div class="rows">
@@ -751,86 +754,10 @@ claude mcp add --transport http shipkit http://localhost:3000/mcp</code></pre>
       </div>
     </section>
 
-    <!-- ───────────── 5 · Work: dark card, zig-zag ───────────── -->
-    <section class="work deck deck--dark" id="work" aria-labelledby="work-title">
-      <div class="deck__card work__card" data-deck="both">
-        <header class="sec-head">
-          <p class="kicker">Work</p>
-          <h2 class="sec-title" id="work-title">Seven years of web and mobile</h2>
-          <p class="sec-lede">Most of that work is private, so here is what each system does and what it runs on.</p>
-        </header>
-        <div class="zz">
-          <article class="zz__row">
-            <div class="zz__stage zz__stage--rose" aria-hidden="true">
-              <div class="hub">
-                <svg class="hub__lines" viewBox="0 0 400 300" preserveAspectRatio="none" width="400" height="300" aria-hidden="true"><path d="M200 150 L82 62 M200 150 L318 62 M200 150 L60 150 M200 150 L340 150 M200 150 L82 238 M200 150 L318 238"/></svg>
-                <span class="hub__core"><svg width="20" height="20" aria-hidden="true"><use href="#logo"/></svg>Connex</span>
-                <span class="hub__chip" style="--x:20%;--y:20%">Shopify</span><span class="hub__chip" style="--x:80%;--y:20%">eBay</span>
-                <span class="hub__chip" style="--x:15%;--y:50%">Checkout</span><span class="hub__chip" style="--x:85%;--y:50%">Carrier APIs</span>
-                <span class="hub__chip" style="--x:20%;--y:80%">Payments</span><span class="hub__chip" style="--x:80%;--y:80%">Orders</span>
-              </div>
-            </div>
-            <div class="zz__copy">
-              <h3 class="zz__title"><b class="grad">Connex</b> order management</h3>
-              <p class="zz__where">CloudCommerce · FastShip</p>
-              <p>A multi-tenant order management app. I work across checkout, payments, orders and the integrations with Shopify, eBay and carrier APIs.</p>
-              <ul class="zz__chips" aria-label="Stack"><li>NestJS</li><li>Prisma</li><li>PostgreSQL</li><li>Vite</li></ul>
-            </div>
-          </article>
-          <article class="zz__row zz__row--flip">
-            <div class="zz__stage zz__stage--lilac" aria-hidden="true">
-              <div class="flowmini">
-                <span class="mini"><b>Reseller portal</b><small>React 19 · Eden Query</small></span>
-                <span class="mini"><b>Storefront</b><small>Astro</small></span>
-                <span class="flowmini__arrow" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="#i-arrow"/></svg></span>
-                <span class="mini mini--core"><b>API</b><small>Elysia on Bun</small></span>
-              </div>
-            </div>
-            <div class="zz__copy">
-              <h3 class="zz__title"><b class="grad">SuperSix</b> game credit top-ups</h3>
-              <p class="zz__where">Personal project</p>
-              <p>A reseller portal and a customer storefront for game credit top-ups.</p>
-              <ul class="zz__chips" aria-label="Stack"><li>Bun</li><li>Elysia</li><li>Eden Query</li><li>React 19</li><li>Astro</li></ul>
-            </div>
-          </article>
-          <article class="zz__row">
-            <div class="zz__stage zz__stage--mint" aria-hidden="true">
-              <div class="layers">
-                <span class="layer" style="--i:0"><b>Frontend</b><small>React 19 · Vite · Astro</small></span>
-                <span class="layer" style="--i:1"><b>Backend</b><small>NestJS · Elysia · Bun</small></span>
-                <span class="layer" style="--i:2"><b>Data</b><small>PostgreSQL · Redis · Prisma</small></span>
-                <span class="layer" style="--i:3"><b>Infrastructure</b><small>Docker · AWS · Nginx</small></span>
-              </div>
-            </div>
-            <div class="zz__copy">
-              <h3 class="zz__title"><b class="grad">Stack</b> from database to browser</h3>
-              <p class="zz__where">What I reach for</p>
-              <p>Backend: NestJS, Elysia, Bun, Node.js, GraphQL, REST, TypeScript. Frontend: React 19, Vite, Astro, Tailwind, MUI, Zustand, React Query. Data: PostgreSQL, MySQL, MariaDB, Redis, Prisma. Infrastructure: Docker, AWS Lightsail and ECR, Nginx, GitHub Actions. Auth: JWT, Google OAuth.</p>
-              <ul class="zz__chips" aria-label="Stack"><li>In the portfolio: Rust</li><li>Kafka</li><li>Python</li><li>FastAPI</li></ul>
-            </div>
-          </article>
-          <article class="zz__row zz__row--flip">
-            <div class="zz__stage zz__stage--peach" aria-hidden="true">
-              <div class="tools">
-                <span class="mini mini--core"><b>Claude Code</b><small>Daily driver</small></span>
-                <span class="tools__row"><span class="mini"><b>MCP</b><small>shipkit-mcp</small></span><span class="mini"><b>Anthropic SDK</b><small>evalkit</small></span></span>
-              </div>
-            </div>
-            <div class="zz__copy">
-              <h3 class="zz__title"><b class="grad">AI tooling</b> in daily work</h3>
-              <p class="zz__where">Claude Code, Anthropic SDK, MCP</p>
-              <p>Two of the projects above are AI tooling: shipkit-mcp serves typed tools to assistants, and evalkit regression-tests prompts.</p>
-              <ul class="zz__chips" aria-label="Stack"><li>Claude Code</li><li>Anthropic SDK</li><li>MCP</li></ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ───────────── 6 · Contact: the ticket ───────────── -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <header class="sec-head">
-        <h2 class="sec-title sec-title--two" id="contact-title"><span class="sec-title__muted">Open to new opportunities and collaborations.</span> <span class="sec-title__accent">Let's talk<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2 13.5C34 6 120 0.5 136 3c13 2-61 8.5-58 14.5 2.5 5 85-14 120-9" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M2.4 13.2C34.5 5.6 119.6 0.8 136.3 2.6c12.6 2.5-60.6 8.8-57.7 14.2 2.8 4.6 85.3-13.6 120-8.7" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M1.7 13.8C33.6 6.4 120.4 0.2 135.7 3.4c13.3 1.6-61.3 8.2-58.3 14.8 2.3 5.3 84.6-14.3 120.3-9.3" pathLength="1"/></svg></span></span></h2>
+        <h2 class="sec-title sec-title--two" id="contact-title"><span class="sec-title__muted">Open to new opportunities and collaborations.</span> <span class="sec-title__accent">Let's talk<span class="scribble" aria-hidden="true" data-scribble><svg class="scribble__f scribble__f0" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.5C48 8.2 110 6.4 197 9.6" pathLength="1"/></svg><svg class="scribble__f scribble__f1" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.2C47 8.6 111 6.1 197 9.9" pathLength="1"/></svg><svg class="scribble__f scribble__f2" viewBox="0 0 200 20" preserveAspectRatio="none" width="200" height="20" aria-hidden="true"><path d="M3 12.8C49 7.9 109 6.7 197 9.3" pathLength="1"/></svg></span></span></h2>
       </header>
       <div class="ticket">
         <div class="ticket__main" id="about">

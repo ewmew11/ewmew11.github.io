@@ -181,7 +181,7 @@ kbd {
 /* Hand-drawn underline: drawn once, then it "boils" between three frames. */
 .scribble { position: absolute; left: -2%; bottom: 0; width: 104%; height: 0.36em; pointer-events: none; }
 .scribble svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.scribble path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.scribble path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
 .scribble__f1, .scribble__f2 { opacity: 0; }
 html.motion .scribble path { stroke-dashoffset: 1; }
 html.motion .scribble.is-drawn .scribble__f0 path { animation: draw 720ms cubic-bezier(0.4, 0, 0.2, 1) 120ms forwards; }
@@ -218,7 +218,7 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
 .hero__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-md); text-align: center; max-width: 46rem; }
 .hero__title { font-size: clamp(2.5rem, 1.5rem + 2.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 17ch; }
 .hero__mark { position: relative; display: inline-block; padding-bottom: 0.12em; }
-.hero__mark .scribble { color: var(--color-accent); height: 0.3em; bottom: -0.08em; }
+.hero__mark .scribble { color: var(--color-accent); height: 0.22em; bottom: -0.04em; left: 1%; width: 98%; }
 .hero__who { font-weight: 500; color: var(--color-ink-2); }
 .hero__lede { font-size: var(--text-lg); line-height: 1.55; color: var(--color-muted); max-width: 44ch; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: var(--space-2xs); }
@@ -272,18 +272,6 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
 .projects { margin-top: 0.75rem; }
 .projects__card { display: grid; gap: var(--space-xl); }
 
-/* "pr·o·jects": the o opens into the projects' faces */
-.morph { display: inline-grid; vertical-align: baseline; position: relative; grid-template-columns: minmax(0, 0.62em); transition: grid-template-columns 0.92s var(--ease-soft); }
-.morph__o { grid-area: 1 / 1; transition: opacity 0.4s var(--ease-soft), scale 0.5s var(--ease-soft); }
-.morph__faces { grid-area: 1 / 1; display: flex; align-items: center; align-self: center; opacity: 0; font-size: 0.92em; }
-.morph__faces .av { margin-right: -0.18em; opacity: 0; scale: 0.4; box-shadow: 0 0 0 0.06em var(--color-paper); font-size: 0.3em; width: 3.1em; height: 3.1em; transition: opacity 0.4s var(--ease-soft), scale 0.6s var(--ease-soft); }
-.morph.is-open { grid-template-columns: minmax(0, 4.7em); }
-.morph.is-open .morph__o { opacity: 0; scale: 1.6; }
-.morph.is-open .morph__faces { opacity: 1; }
-.morph.is-open .av { opacity: 1; scale: 1; transition-delay: calc(var(--n, 0) * 90ms + 200ms); }
-.morph .av:nth-child(1) { --n: 0; } .morph .av:nth-child(2) { --n: 1; } .morph .av:nth-child(3) { --n: 2; }
-.morph .av:nth-child(4) { --n: 3; } .morph .av:nth-child(5) { --n: 4; } .morph .av:nth-child(6) { --n: 5; }
-
 /* Profile showcase. Stacked: every panel in a column. */
 .pf__rail { display: none; }
 .pf__shell { display: grid; gap: var(--space-md); }
@@ -320,7 +308,7 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
     radial-gradient(90% 120% at 0% 100%, oklch(90% 0.07 calc(var(--h) - 20)) 0%, transparent 70%),
     oklch(95% 0.03 var(--h));
 }
-.pf__cover-area { position: relative; z-index: 1; font: 600 clamp(1.5rem, 1rem + 1.6vw, 2.25rem)/1 var(--font-display); letter-spacing: -0.035em; color: oklch(30% 0.09 var(--h)); }
+.pf__cover-area { position: relative; z-index: 1; font: 600 clamp(1.25rem, 0.9rem + 1.1vw, 1.75rem)/1.1 var(--font-display); letter-spacing: -0.035em; color: oklch(30% 0.09 var(--h)); }
 .pf__cover-repo { position: relative; z-index: 1; font: 400 var(--text-xs)/1 var(--font-mono); color: oklch(38% 0.08 var(--h)); }
 .pf__cover-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 .pf__tags { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; margin: 0; padding: 0; }
@@ -344,6 +332,22 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
 .pf__list li > span:last-child { display: grid; gap: 0.125rem; min-width: 0; }
 .pf__list b { font-weight: 500; font-size: var(--text-sm); color: var(--color-ink); }
 .pf__list li > span:last-child > span { font-size: 0.8125rem; color: var(--color-muted); }
+.pf__kind {
+  flex: none; align-self: flex-start; min-width: 4.25rem; text-align: center;
+  font: 500 0.6875rem/1 var(--font-body); color: var(--color-ink-2);
+  padding: 0.375rem 0.5rem; border-radius: 999px; background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule);
+}
+.pf__kind--work { color: oklch(38% 0.11 var(--h)); background: oklch(95% 0.03 var(--h)); box-shadow: none; }
+.pf__list--where li { align-items: flex-start; gap: 0.75rem; }
+.pf__list--where a { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--color-ink); text-decoration: none; }
+.pf__list--where a .icon { width: 0.8em; height: 0.8em; color: var(--color-muted); }
+.pf__list--where a:hover, .pf__list--where a:hover .icon { color: var(--color-accent); }
+.pf__list--where a b { font-family: var(--font-mono); font-size: 0.8125rem; }
+.cigrid { border-radius: var(--radius-md); background: var(--color-paper-2); padding: 1rem; display: grid; gap: 0.75rem; }
+.cigrid__cap { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.cigrid__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.375rem 1rem; }
+.cigrid .badge-link { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.375rem 0; border-bottom: 1px solid var(--color-rule); text-decoration: none; }
+.cigrid .badge-link span { font: 500 0.75rem/1 var(--font-mono); color: var(--color-ink-2); }
 .pf__num {
   display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 10px;
   font: 500 var(--text-sm)/1 var(--font-mono); color: oklch(38% 0.11 var(--h));
@@ -514,8 +518,8 @@ html.motion .row.is-in .row__title strong { animation: shimmer 2.4s var(--ease-s
 /* ═════════════ 5 · Work (dark) ═════════════ */
 .work { margin-top: 0.75rem; }
 .work__card { display: grid; gap: var(--space-2xl); }
-.work .sec-title { color: var(--color-on-dark); }
-.work .kicker, .work .sec-lede { color: var(--color-on-dark-muted); }
+.deck--dark .sec-title { color: var(--color-on-dark); }
+.deck--dark .kicker, .deck--dark .sec-lede { color: var(--color-on-dark-muted); }
 .zz { display: grid; gap: var(--space-xl); max-width: 80rem; margin: 0 auto; width: 100%; }
 .zz__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
 .zz__row--flip .zz__stage { order: 2; }
@@ -528,16 +532,23 @@ html.motion .row.is-in .row__title strong { animation: shimmer 2.4s var(--ease-s
 .zz__stage--mint { background: radial-gradient(90% 90% at 15% 15%, oklch(94% 0.05 165), transparent 70%), radial-gradient(80% 90% at 90% 95%, oklch(93% 0.04 220), transparent 70%), oklch(96% 0.02 190); }
 .zz__stage--peach { background: radial-gradient(90% 90% at 85% 15%, oklch(93% 0.06 70), transparent 70%), radial-gradient(80% 90% at 10% 95%, oklch(93% 0.05 30), transparent 70%), oklch(96% 0.025 55); }
 .zz__copy { display: grid; gap: 1rem; padding: clamp(1.5rem, 4vw, 3rem); align-content: center; }
-.zz__title { font: 400 2.25rem/1.2 var(--font-display); letter-spacing: -0.025em; color: var(--color-on-dark); }
+.zz__title { font: 400 2.25rem/1.2 var(--font-display); letter-spacing: -0.025em; color: var(--color-ink); }
 .grad {
   font-weight: 600;
-  background: linear-gradient(95deg, oklch(80% 0.11 30), oklch(86% 0.1 70) 55%, oklch(76% 0.13 15));
+  background: linear-gradient(95deg, var(--color-accent), oklch(56% 0.14 48) 55%, oklch(46% 0.15 14));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.zz__where { font: 400 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-on-dark-muted); }
-.zz__copy > p:not(.zz__where) { color: var(--color-on-dark-muted); max-width: 46ch; }
+.zz__where { font: 400 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-muted); }
+.zz__copy > p:not(.zz__where) { color: var(--color-ink-2); max-width: 46ch; }
 .zz__chips { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; margin: 0.25rem 0 0; padding: 0; }
-.zz__chips li { font-size: var(--text-xs); line-height: 1; color: var(--color-on-dark); padding: 0.5rem 0.75rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-dark-rule); }
+.zz__chips li { font-size: var(--text-xs); line-height: 1; color: var(--color-ink); padding: 0.5rem 0.75rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-rule-2); }
+.deck--dark .zz__title { color: var(--color-on-dark); }
+.deck--dark .zz__where, .deck--dark .zz__copy > p:not(.zz__where) { color: var(--color-on-dark-muted); }
+.deck--dark .zz__chips li { color: var(--color-on-dark); box-shadow: 0 0 0 1px var(--color-dark-rule); }
+
+/* Open source: the nine repos as chips */
+.repogrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; max-width: 26rem; }
+.repochip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem 0.375rem 0.375rem; border-radius: 999px; background: var(--color-paper); font: 500 var(--text-sm)/1 var(--font-mono); color: var(--color-ink); box-shadow: 0 8px 20px -12px oklch(30% 0.05 190 / 0.4), 0 0 0 1px oklch(20% 0.01 40 / 0.05); }
 
 /* Stage illustrations: built from the real names and stacks, nothing invented */
 .hub { position: relative; width: 100%; height: 100%; }
@@ -668,6 +679,7 @@ html.motion .row.is-in .row__title strong { animation: shimmer 2.4s var(--ease-s
   .oc { width: 7.75rem; margin-inline: -0.5rem; }
   .oc:nth-child(n+4) { display: none; }
   .hero__chip { display: none; }
+  .hero__mark .scribble { display: none; }
 }
 
 /* ═════════════ Pinned stages (html.pin) ═════════════
@@ -802,10 +814,10 @@ html.motion.pin .note.is-on { animation: stick 0.56s cubic-bezier(0.33, 1, 0.68,
 @keyframes stick { from { opacity: 0; scale: 1.14; } 60% { opacity: 1; } to { opacity: 1; scale: 1; } }
 
 /* Two in depth: rises over the notes while they are still pinned */
-html.pin .depth { margin-top: -100svh; }
+html.pin .work { margin-top: -100svh; }
 html.pin .depth__card { padding: 6.5rem 3.5rem 7rem; }
 html.pin .work__card { padding: 6.5rem 3.5rem 7rem; }
-html.pin .work { margin-top: 0; }
+html.pin .depth { margin-top: 0.75rem; }
 
 /* Reveal-on-enter for rows (motion only; visible by default) */
 html.motion .row, html.motion .zz__row { opacity: 0; translate: 0 32px; transition: opacity 0.8s var(--ease-out), translate 1s var(--ease-out); }

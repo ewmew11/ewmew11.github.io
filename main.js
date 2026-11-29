@@ -205,12 +205,20 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
 /* ───── ⌘K command palette ───── */
 const icon = (id) => `<svg class="icon" width="16" height="16" aria-hidden="true"><use href="#${id}"/></svg>`;
 const COMMANDS = [
-  { label: "Projects", hint: "Section", href: "#projects" },
-  { label: "Problems the projects solve", hint: "Section", href: "#problems" },
-  { label: "Two in depth: paystream and shipkit-mcp", hint: "Section", href: "#depth" },
-  { label: "paystream in depth", hint: "Section", href: "#paystream" },
-  { label: "shipkit-mcp in depth", hint: "Section", href: "#shipkit" },
-  { label: "Work", hint: "Section", href: "#work" },
+  { label: "Stack and skills", hint: "Section", href: "#skills" },
+  { label: "Backend APIs", hint: "Skill", href: "#s-backend" },
+  { label: "Frontend", hint: "Skill", href: "#s-frontend" },
+  { label: "Databases", hint: "Skill", href: "#s-data" },
+  { label: "Payments", hint: "Skill", href: "#s-payments" },
+  { label: "Integrations", hint: "Skill", href: "#s-integrations" },
+  { label: "Realtime", hint: "Skill", href: "#s-realtime" },
+  { label: "AI tooling", hint: "Skill", href: "#s-ai" },
+  { label: "DevOps and CI", hint: "Skill", href: "#s-devops" },
+  { label: "Python", hint: "Skill", href: "#s-python" },
+  { label: "Work experience", hint: "Section", href: "#work" },
+  { label: "Projects in depth", hint: "Section", href: "#depth" },
+  { label: "paystream in depth", hint: "Project", href: "#paystream" },
+  { label: "shipkit-mcp in depth", hint: "Project", href: "#shipkit" },
   { label: "About", hint: "Section", href: "#about" },
   { label: "Contact", hint: "Section", href: "#contact" },
   { label: "Copy email address", hint: EMAIL, run: async () => announce((await copyText(EMAIL)) ? `Copied ${EMAIL}` : `Couldn't copy. Email: ${EMAIL}`) },
@@ -329,7 +337,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
     },
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  [["top", ""], ["projects", "projects"], ["problems", "projects"], ["depth", "depth"], ["work", "work"], ["contact", "about"]].forEach(([id, spyId]) => {
+  [["top", ""], ["skills", "skills"], ["problems", "skills"], ["work", "work"], ["depth", "depth"], ["contact", "about"]].forEach(([id, spyId]) => {
     const el = document.getElementById(id);
     if (el) { el.dataset.spy = spyId; spy.observe(el); }
   });
@@ -363,7 +371,6 @@ if ("IntersectionObserver" in window && navLinks.length) {
   const items = [...document.querySelectorAll("[data-pf-item]")];
   const tabs = [...document.querySelectorAll("[data-pf-tab]")];
   const count = items.length;
-  const morph = document.querySelector("[data-morph]");
 
   const pain = document.querySelector("[data-pain]");
   const notes = [...document.querySelectorAll("[data-note]")];
@@ -544,9 +551,9 @@ if ("IntersectionObserver" in window && navLinks.length) {
     landOn(i);
     return true;
   };
-  // Rail tabs, hero cards and sticky notes all lead to a project panel.
+  // Rail tabs and hero cards lead to a skill panel.
   document.addEventListener("click", (e) => {
-    const a = e.target.closest?.('a[href^="#p-"]');
+    const a = e.target.closest?.('a[href^="#s-"]');
     if (!a || !pinned()) return;
     if (window.__jumpToHash(a.getAttribute("href"))) e.preventDefault();
   });
@@ -598,7 +605,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
     }, 520);
   }
 
-  // One-shot reveals: rows rise in, underlines draw, the "o" opens into faces.
+  // One-shot reveals: rows rise in, underlines draw.
   if ("IntersectionObserver" in window) {
     const reveal = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -611,15 +618,12 @@ if ("IntersectionObserver" in window && navLinks.length) {
             el.classList.add("is-drawn");
             setTimeout(() => { el.classList.remove("is-drawn"); el.classList.add("is-idle"); }, 900);
           }, delay);
-        } else if (el === morph) {
-          setTimeout(() => morph.classList.add("is-open"), 350);
         } else {
           el.classList.add("is-in");
         }
       }
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".row, .zz__row, [data-scribble]").forEach((el) => reveal.observe(el));
-    if (morph) reveal.observe(morph);
 
     // Decode the showcase screenshots before the stage arrives.
     if (pf) {
@@ -632,7 +636,6 @@ if ("IntersectionObserver" in window && navLinks.length) {
     }
   } else {
     document.querySelectorAll(".row, .zz__row").forEach((el) => el.classList.add("is-in"));
-    morph?.classList.add("is-open");
   }
 
   reduce.addEventListener("change", onModeChange);
@@ -643,7 +646,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
 
   syncModes();
   if (!reduce.matches) {
-    const m = location.hash.match(/^#p-.+$/);
+    const m = location.hash.match(/^#s-.+$/);
     if (m) window.__jumpToHash(m[0]);
     measure();
     for (const k of keys) cur[k] = tgt[k];

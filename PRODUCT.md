@@ -16,7 +16,7 @@ A personal portfolio for Mew (GitHub: ewmew11), a full-stack engineer with 7 yea
 Every project on the page can be run, read and tested: real command output, CI badges and honest labels (mock data is called mock data). There are no screenshots-only claims and no invented metrics.
 
 ## Operating Context
-Visitors arrive from a CV, LinkedIn or a GitHub profile, on desktop or on a phone. All nine projects get a profile card in a pinned showcase (one per area: payments, AI tools, orders, tracking, realtime, job queues, multi-tenancy, LLM evals, feature flags). paystream (Rust/Kafka payments) and shipkit-mcp (MCP server) also get deep dives.
+Visitors arrive from a CV, LinkedIn or a GitHub profile, on desktop or on a phone. The page leads with stack and skills, at the user's request (2026-11-29): a pinned profile card per skill (backend, frontend, databases, payments, integrations, realtime, AI tooling, DevOps and CI, Python), each naming where it is used at work and which projects prove it. Work experience follows, then the projects. paystream (Rust/Kafka payments) and shipkit-mcp (MCP server) also get deep dives.
 
 ## Capabilities and Constraints
 - Static HTML, CSS and a small amount of JS on GitHub Pages. No framework, cookies or tracking. Fonts are self-hosted.
