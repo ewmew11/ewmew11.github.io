@@ -216,7 +216,7 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
   overflow: clip;
 }
 .hero__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-md); text-align: center; max-width: 46rem; }
-.hero__title { font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 17ch; }
+.hero__title { font-size: clamp(2.5rem, 1.5rem + 2.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 17ch; }
 .hero__mark { position: relative; display: inline-block; padding-bottom: 0.12em; }
 .hero__mark .scribble { color: var(--color-accent); height: 0.3em; bottom: -0.08em; }
 .hero__who { font-weight: 500; color: var(--color-ink-2); }
