@@ -1,52 +1,64 @@
-/* Hallmark · genre: modern-minimal · macrostructure: Workbench · theme: Rosewood (custom: smooth red on cream) · enrichment: none (real captured output) · nav: N13 · footer: Ft2
- * tone: technical · anchor hue: rosewood 26
- * audience: hiring engineers + tech recruiters · use: open the two project repos, then make contact
+/* Rosewood, clean edition: white cards on a warm off-white page, one rosewood
+ * accent, and a warm near-black for the dark chapters. Layout and motion follow
+ * a card-deck scroll: sections are cards that settle in and lift away.
  */
 :root {
-  /* Rosewood: smooth red on cream. Inspired by warm editorial palettes, but its
-   * own values: a deeper, redder accent (hue 26) on a peachier cream (hue 78). */
+  /* Page and surfaces */
+  --color-page: oklch(96.9% 0.003 85);
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(97.2% 0.003 85);
+  --color-paper-3: oklch(94.6% 0.004 85);
 
-  /* Paper + ink (warm, never #fff / #000) */
-  --color-paper: oklch(97.6% 0.016 78);
-  --color-paper-2: oklch(95.4% 0.022 74);
-  --color-ink: oklch(24% 0.022 32);
-  --color-ink-2: oklch(35% 0.022 36);
-  --color-muted: oklch(48% 0.022 42);
-  --color-rule: oklch(89.5% 0.016 70);
-  --color-rule-2: oklch(83.5% 0.02 64);
+  /* Ink */
+  --color-ink: oklch(25% 0.012 45);
+  --color-ink-2: oklch(36% 0.01 45);
+  --color-muted: oklch(49% 0.009 50);
+  --color-faint: oklch(62% 0.007 55);
+  --color-rule: oklch(92.6% 0.004 80);
+  --color-rule-2: oklch(88% 0.005 80);
 
   /* The one signal: rosewood red */
   --color-accent: oklch(50% 0.165 26);
   --color-accent-hover: oklch(44% 0.155 25);
-  --color-accent-ink: oklch(98% 0.014 78);
-  --color-accent-soft: oklch(93.5% 0.035 30);
+  --color-accent-ink: oklch(98.5% 0.008 78);
+  --color-accent-soft: oklch(94.5% 0.03 28);
   --color-focus: oklch(50% 0.165 26);
 
-  /* Warm ink panels (code + the one dark band) */
-  --color-graphite: oklch(21.5% 0.016 34);
-  --color-graphite-2: oklch(25.5% 0.018 34);
-  --color-graphite-rule: oklch(34% 0.02 36);
-  --color-on-graphite: oklch(94% 0.014 78);
-  --color-on-graphite-muted: oklch(75% 0.02 64);
+  /* Dark chapters */
+  --color-dark: oklch(19.5% 0.01 45);
+  --color-dark-2: oklch(24% 0.011 45);
+  --color-dark-rule: oklch(32% 0.012 45);
+  --color-on-dark: oklch(97% 0.004 80);
+  --color-on-dark-muted: oklch(76% 0.008 70);
+
+  /* Code panels */
+  --color-graphite: oklch(21.5% 0.014 38);
+  --color-graphite-2: oklch(25.5% 0.016 38);
+  --color-graphite-rule: oklch(34% 0.018 38);
+  --color-on-graphite: oklch(94% 0.01 78);
+  --color-on-graphite-muted: oklch(75% 0.016 64);
   --color-accent-on-graphite: oklch(75% 0.115 30);
   --color-accent-glow: oklch(75% 0.115 30 / 0.16);
-  --color-lift-shadow: oklch(40% 0.05 35 / 0.22);
   --color-string-on-graphite: oklch(86% 0.06 80);
 
+  --color-lift-shadow: oklch(30% 0.02 40 / 0.14);
+  --shadow-card: 0 0 0 1px oklch(92% 0.004 80), 0 2px 8px oklch(20% 0.01 40 / 0.06);
+  --shadow-float: 0 1px 2px oklch(20% 0.01 40 / 0.06), 0 18px 40px -18px oklch(20% 0.02 40 / 0.22);
+
   /* Type */
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-hand: "Playpen Sans", "Comic Sans MS", cursive;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem);
-  --text-display: clamp(2.375rem, 1.4rem + 4.2vw, 4.25rem);
+  --text-2xl: 2rem;
+  --text-title: clamp(2.25rem, 1.4rem + 2.2vw, 3rem);
 
-  /* 4pt spacing scale */
   --space-3xs: 0.25rem;
   --space-2xs: 0.5rem;
   --space-xs: 0.75rem;
@@ -54,21 +66,24 @@
   --space-md: 1.5rem;
   --space-lg: 2rem;
   --space-xl: 3rem;
-  --space-2xl: 4.5rem;
-  --space-3xl: 7rem;
+  --space-2xl: 5rem;
+  --space-3xl: 8rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
   --rule-1: 1px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 150ms;
   --dur-base: 240ms;
-  --dur-reveal: 600ms;
-  --dur-slow: 420ms;
+  --dur-slow: 480ms;
 
   --measure: 62ch;
-  --page-max: 72rem;
+  --page-max: 83rem;
+  --nav-h: 6rem; /* fixed pill plus its offset: what content keeps clear of */
 }

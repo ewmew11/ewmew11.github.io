@@ -16,16 +16,18 @@ A personal portfolio for Mew (GitHub: ewmew11), a full-stack engineer with 7 yea
 Every project on the page can be run, read and tested: real command output, CI badges and honest labels (mock data is called mock data). There are no screenshots-only claims and no invented metrics.
 
 ## Operating Context
-Visitors arrive from a CV, LinkedIn or a GitHub profile, on desktop or on a phone. Deep dives exist for two flagship projects, paystream (Rust/Kafka payments) and shipkit-mcp (MCP server). The other projects (lineup, tenantkit, boardroom, evalkit, flagpole) appear in a compact grid with stack, a one-line description and CI status.
+Visitors arrive from a CV, LinkedIn or a GitHub profile, on desktop or on a phone. All nine projects get a profile card in a pinned showcase (one per area: payments, AI tools, orders, tracking, realtime, job queues, multi-tenancy, LLM evals, feature flags). paystream (Rust/Kafka payments) and shipkit-mcp (MCP server) also get deep dives.
 
 ## Capabilities and Constraints
 - Static HTML, CSS and a small amount of JS on GitHub Pages. No framework, cookies or tracking. Fonts are self-hosted.
 - `scripts/build.sh` produces content-hashed asset URLs. `bun test` checks site integrity before deploy.
-- Features to keep: the ⌘K jump palette, the hero terminal replay, the event-flow animation, the MCP request/response exchange and the copy buttons.
+- Features to keep: the ⌘K jump palette, the paystream terminal replay, the event-flow animation, the MCP request/response exchange and the copy buttons.
+- Scroll motion stays compositor-only (transforms and opacity on non-inheriting @property variables) and must hold 60 fps.
 
 ## Brand Commitments
 - Name "Mew", handle ewmew11, and the cat-ear "M" logo.
-- Keep the existing identity (rosewood red and cream). The user chose refinement over a redesign.
+- Layout and motion follow fastwork.com/selling, at the user's request (2026-11-29): a floating glass pill nav, an orbit hero, section cards that settle in and lift away on scroll, sticky notes, a dark zig-zag, pill buttons, hand-drawn underlines and gradient keywords.
+- Clean shadcn-style surfaces (the user asked for that look without a framework): Geist, white cards on a warm off-white page, 1px ring borders, soft shadows. Rosewood red stays the one accent.
 - Voice: plain, specific and factual. No marketing fluff and no emoji.
 
 ## Evidence on Hand

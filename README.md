@@ -30,7 +30,7 @@ Every push to `main` runs `.github/workflows/pages.yml`:
 | `styles.css` | Layout, components and the print stylesheet |
 | `main.js` | Hero type-in, copy buttons and the ⌘K command palette |
 | `404.html` | Not-found page |
-| `fonts/` | Self-hosted Space Grotesk, Inter and JetBrains Mono |
+| `fonts/` | Self-hosted Geist, JetBrains Mono and Playpen Sans (sticky notes), all OFL |
 | `og.png`, icons, `site.webmanifest` | Share preview and app icons |
 | `.assets-src/` | HTML sources the share image and icons were rendered from |
 
