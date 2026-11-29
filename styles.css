@@ -150,19 +150,92 @@ kbd {
 /* ───── Layout shell ───── */
 main > section { max-width: var(--page-max); margin: 0 auto; padding-inline: var(--space-md); }
 
-/* ───── Hero ───── */
+/* ───── Hero: headline in the middle, the nine projects orbit it ─────
+ * Default (phones, no JS): text, then a small fanned deck of cards.
+ * Wide screens: cards sit around the headline. With motion allowed the hero
+ * pins, opens with the cards spinning out of a ring, and scatters on scroll. */
+.hero-track { --nav-h: 4.25rem; position: relative; }
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  position: relative;
+  display: grid; justify-items: center; align-content: center;
   gap: var(--space-xl);
-  align-items: center;
-  padding-block: var(--space-2xl) var(--space-3xl);
+  padding: var(--space-2xl) var(--space-md) var(--space-xl);
+  overflow: clip;
 }
-.hero__text { display: grid; gap: var(--space-md); justify-items: start; }
+.hero__text { position: relative; z-index: 2; display: grid; gap: var(--space-md); justify-items: center; text-align: center; max-width: 44rem; }
 .hero__who { font: 500 var(--text-base)/1.5 var(--font-body); color: var(--color-ink-2); margin-top: calc(var(--space-2xs) * -1); }
-.hero__title { font-size: clamp(2.125rem, 1.35rem + 2.7vw, 3.375rem); max-width: 20ch; letter-spacing: -0.025em; line-height: 1.08; }
-.hero__lede { font-size: var(--text-lg); max-width: 46ch; color: var(--color-ink-2); }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-2xs); }
+.hero__title { font-size: clamp(2.125rem, 1.35rem + 2.7vw, 3.375rem); max-width: 19ch; letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
+.hero__lede { font-size: var(--text-lg); max-width: 46ch; color: var(--color-ink-2); text-wrap: pretty; }
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-md); margin-top: var(--space-2xs); }
+.scroll-cue { display: none; }
+
+/* Cards */
+.orbit { order: 2; display: flex; justify-content: center; padding-block: var(--space-xs); }
+.oc { flex: none; width: 9.5rem; margin-inline: -0.9rem; container-type: inline-size; color: inherit; text-decoration: none; }
+.oc:nth-child(n+6) { display: none; }
+.oc__card {
+  display: block; rotate: var(--rot);
+  background: oklch(99.3% 0.005 80);
+  border: var(--rule-1) solid var(--color-rule);
+  border-radius: 6cqw; padding: 4.5cqw;
+  box-shadow: 0 1px 2px var(--color-rule-2), 0 22px 40px -22px var(--color-lift-shadow);
+}
+.oc__media { display: block; aspect-ratio: 4 / 4.7; border-radius: 3.5cqw; overflow: hidden; background: var(--color-graphite); }
+.oc__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.oc__media--img { background: var(--color-paper-2); }
+.oc__code {
+  margin: 0; height: 100%; padding: 7cqw 6.5cqw; overflow: hidden;
+  font: 400 4.85cqw/1.55 var(--font-mono); white-space: pre;
+  color: var(--color-on-graphite);
+}
+.oc__media--code .k { color: var(--color-accent-on-graphite); }
+.oc__media--code .s { color: var(--color-string-on-graphite); }
+.oc__media--code .c { color: var(--color-on-graphite-muted); }
+.oc__media--code-light { background: var(--color-paper-2); }
+.oc__media--code-light .oc__code { color: var(--color-ink-2); }
+.oc__media--code-light .k { color: var(--color-accent); font-weight: 500; }
+.oc__media--code-light .s { color: var(--color-ink); }
+.oc__media--code-light .c { color: var(--color-muted); }
+.oc__foot { display: grid; gap: 1.2cqw; padding: 5.5cqw 2cqw 1.5cqw; }
+.oc__name { font: 500 7.4cqw/1.2 var(--font-mono); letter-spacing: -0.02em; color: var(--color-ink); }
+.oc__line { font: 400 5.7cqw/1.35 var(--font-body); color: var(--color-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 36rem) {
+  .oc { width: 8rem; margin-inline: -0.6rem; }
+  .oc:nth-child(n+4) { display: none; }
+}
+
+/* The run rises over the hero as a card */
+.lead-run {
+  position: relative; z-index: 3;
+  display: grid; gap: var(--space-lg); justify-items: center;
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+.lead-run__head { display: grid; gap: var(--space-xs); text-align: center; justify-items: center; max-width: var(--measure); }
+.lead-run__note { color: var(--color-muted); text-wrap: pretty; }
+.lead-run .term { width: min(100%, 52rem); }
+
+@media (min-width: 60rem) and (min-height: 40rem) {
+  .hero { min-height: calc(100svh - var(--nav-h)); padding-block: var(--space-xl); }
+  .hero__text { max-width: min(44rem, 64vw); }
+  .orbit {
+    position: absolute; inset: 0; z-index: 1; display: block; padding: 0;
+    pointer-events: none;
+    /* Narrower screens push the cards outwards rather than over the text. */
+    --push: max(0px, (90rem - 100vw) * 0.26);
+  }
+  .oc { position: absolute; top: var(--t); width: clamp(7.5rem, min(21vh, 13vw), 12.25rem); margin: 0; pointer-events: auto; }
+  .oc:nth-child(n) { display: block; }
+  .oc--l { left: calc(var(--l) - var(--push) * var(--pf, 1)); }
+  .oc--r { right: calc(var(--r) - var(--push) * var(--pf, 1)); }
+  .lead-run {
+    max-width: min(var(--page-max), 64rem);
+    background: var(--color-paper);
+    border: var(--rule-1) solid var(--color-rule);
+    border-radius: 28px;
+    box-shadow: 0 -1px 0 var(--color-rule), 0 -30px 60px -40px var(--color-lift-shadow);
+    padding-inline: var(--space-xl);
+  }
+}
 
 /* ───── Terminal / code figure (typographic frame, no fake window chrome) ───── */
 .term {
@@ -642,7 +715,6 @@ main > section.band {
 
 /* ───── Responsive ───── */
 @media (max-width: 60rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); padding-top: var(--space-xl); }
   .flow__steps { grid-template-columns: minmax(0, 1fr); }
   .flow__steps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .exchange, .about { grid-template-columns: minmax(0, 1fr); }
@@ -684,7 +756,9 @@ main > section.band {
   .band__inner { padding: 0; max-width: none; }
   .band .project__title, .band .project__line, .band .run__title, .band .link { color: var(--color-ink); }
   .band .project__body, .band .run__note, .band .facts { color: var(--color-ink-2); }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 6mm; }
+  .hero { padding: 0 0 6mm; min-height: 0; }
+  .orbit, .scroll-cue { display: none !important; }
+  .lead-run { margin: 0; border: 0; box-shadow: none; padding: 0 0 12mm; }
   .cmd__bar { display: none; }
   .term, .cmd, .term--on-band, .band .cmd { background: none; border-color: var(--color-rule-2); box-shadow: none; break-inside: avoid; }
   .term__label, .term .dim, .term .bad { color: var(--color-muted); }
@@ -702,7 +776,7 @@ main > section.band {
  * non-inheriting so a write restyles only the element that reads it,
  * not its whole subtree. */
 @property --band-k { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --hero-x { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hx { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --sc-p { syntax: "<number>"; inherits: false; initial-value: 0; }
 @property --sc-enter { syntax: "<number>"; inherits: false; initial-value: 1; }
 @property --sc-local { syntax: "<number>"; inherits: false; initial-value: 0; }
@@ -883,23 +957,14 @@ html.motion main > section.band {
   will-change: transform;
 }
 
-/* ───── Hero exit: copy softens and lifts, the run drifts faster ───── */
-html.motion .hero__text {
-  opacity: calc(1 - var(--hero-x, 0) * 0.85);
-  transform: translateY(calc(var(--hero-x, 0) * -32px));
-  will-change: opacity, transform;
-}
-html.motion .hero .term {
-  transform: translateY(calc(var(--hero-x, 0) * -64px)) scale(calc(1 - var(--hero-x, 0) * 0.04));
-  will-change: transform;
-}
-
 @media print {
   html.sc-pin .showcase { height: auto; }
   html.sc-pin .showcase__pin { position: static; height: auto; padding: 0; }
   .showcase__rail { display: none !important; }
   html.sc-pin .sc { position: static; opacity: 1; visibility: visible; transform: none; filter: none; }
-  html.motion .hero__text, html.motion .hero .term, html.motion main > section.band { transform: none; filter: none; opacity: 1; }
+  html.motion .hero__text, html.motion main > section.band { transform: none; filter: none; opacity: 1; }
+  html.sc-pin .hero-track { height: auto; }
+  html.sc-pin .hero { position: static; height: auto; }
 }
 
 /* boardroom: the board strip over the messages that keep it in sync */
@@ -934,3 +999,55 @@ html.motion:not(.sc-pin) .sc {
 }
 html.motion:not(.sc-pin) .sc.is-in { opacity: 1; transform: none; }
 @media print { html.motion:not(.sc-pin) .sc { opacity: 1; transform: none; } }
+
+/* ═════════════ Hero motion (html.sc-pin: motion allowed, big screen) ═════════════
+ * Pinned for a short run while the cards scatter outwards and the copy
+ * blurs away; the run card rises over it. --hx (0..1) is written by JS on
+ * each element that reads it. */
+html.sc-pin .hero-track { height: calc(100svh - var(--nav-h) + 70vh); }
+html.sc-pin .hero { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); min-height: 0; }
+html.sc-pin .lead-run { margin-top: -56vh; }
+html.sc-pin .oc {
+  transform: translate3d(calc(var(--sx) * var(--hx)), calc(var(--sy) * var(--hx)), 0);
+  opacity: calc(1 - var(--hx) * 0.4);
+  will-change: transform;
+}
+html.sc-pin .hero__text {
+  opacity: calc(1 - var(--hx) * 1.25);
+  filter: blur(calc(var(--hx) * 14px));
+  transform: translateY(calc(var(--hx) * -28px)) scale(calc(1 - var(--hx) * 0.05));
+  will-change: opacity, transform;
+}
+html.sc-pin .scroll-cue {
+  position: absolute; left: 50%; bottom: var(--space-md); z-index: 2;
+  display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2xs);
+  font: 400 var(--text-xs)/1 var(--font-body); color: var(--color-muted); text-decoration: none;
+  translate: -50% 0;
+  opacity: calc(1 - var(--hx) * 2.5);
+}
+html.sc-pin .scroll-cue .icon { animation: cue-bob 2.2s ease-in-out infinite; }
+@keyframes cue-bob { 50% { translate: 0 4px; } }
+html.sc-pin .scroll-cue:hover { color: var(--color-ink); }
+
+/* Card hover once the intro is over: straighten and lift. */
+html.sc-pin .oc__card { transition: rotate 450ms var(--ease-out), translate 450ms var(--ease-out), box-shadow 450ms var(--ease-out); }
+html.sc-pin .oc:hover .oc__card { rotate: 0deg; translate: 0 -6px; box-shadow: 0 1px 2px var(--color-rule-2), 0 30px 50px -24px var(--color-lift-shadow); }
+
+/* Intro: the cards start small in a ring around the headline (offsets set
+ * by JS), the orbit spins, then each card flies out to its place. The copy
+ * blurs in once they have left the middle. */
+html.hero-intro .oc__card { translate: var(--rx, 0) var(--ry, 0); rotate: var(--rr, var(--rot)); scale: 0.36; opacity: 0; transition: none; }
+html.hero-intro.hero-ring .oc__card { opacity: 1; transition: opacity 320ms linear calc(var(--i) * 25ms); }
+html.hero-fly .oc__card {
+  transition:
+    translate 1150ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 35ms),
+    rotate 1150ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 35ms),
+    scale 1150ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 35ms),
+    opacity 200ms linear;
+}
+.hero__text > * { transition: opacity 700ms var(--ease-out), filter 700ms var(--ease-out), translate 800ms var(--ease-out); }
+html.hero-intro .hero__text > * { opacity: 0; filter: blur(14px); translate: 0 14px; transition: none; }
+html.hero-fly .hero__text > * { transition-delay: calc(380ms + var(--d, 0ms)); }
+.hero__text > :nth-child(2) { --d: 60ms; }
+.hero__text > :nth-child(3) { --d: 120ms; }
+.hero__text > :nth-child(4) { --d: 180ms; }

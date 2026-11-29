@@ -39,7 +39,14 @@
     // pinned showcase) a screen big enough to pin a stage. Otherwise it all stacks.
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("motion");
-      if (matchMedia("(min-width: 60rem) and (min-height: 40rem)").matches) document.documentElement.classList.add("sc-pin");
+      if (matchMedia("(min-width: 60rem) and (min-height: 40rem)").matches) {
+        document.documentElement.classList.add("sc-pin");
+        // The hero intro plays only on a fresh visit to the top of the page.
+        if (!location.hash) {
+          document.documentElement.classList.add("hero-intro");
+          setTimeout(function () { if (!window.__heroIntro) document.documentElement.classList.remove("hero-intro"); }, 2500);
+        }
+      }
     }
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("will-run");
@@ -104,8 +111,99 @@
   </header>
 
   <main id="main">
-    <!-- ───────────── Hero ───────────── -->
+    <!-- ───────────── Hero: the nine projects orbit the headline ───────────── -->
+    <div class="hero-track" data-hero-track>
     <section class="hero" id="top">
+      <div class="orbit" aria-hidden="true" data-orbit>
+        <a class="oc oc--l" href="#paystream" tabindex="-1" data-oc style="--l:-1.2%;--pf:0.45;--t:6%;--rot:-3.5deg;--sx:-46vw;--sy:-24vh;--i:0">
+          <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code"><span class="k">$</span> ./scripts/demo.sh
+<span class="s">settled</span>  coffee
+<span class="c">rejected</span> invoice 42
+<span class="c">declined</span> rent
+<span class="s">settled</span>  burst 4
+
+<span class="c">Ledger check:</span>
+{"balanced":<span class="s">true</span>,
+ "entries":12,
+ "net_minor":0}</pre></span><span class="oc__foot"><span class="oc__name">paystream</span><span class="oc__line">Rust · Kafka · Postgres</span></span></span>
+        </a>
+        <a class="oc oc--l" href="#sc-orderflow" tabindex="-1" data-oc style="--l:10.5%;--pf:1;--t:-7%;--rot:4deg;--sx:-34vw;--sy:-40vh;--i:1">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/orderflow.jpg" alt="orderflow orders table" width="1440" height="900" decoding="async" style="object-position:0 0" /></span><span class="oc__foot"><span class="oc__name">orderflow</span><span class="oc__line">Bun · Elysia · React 19</span></span></span>
+        </a>
+        <a class="oc oc--l" href="#sc-lineup" tabindex="-1" data-oc style="--l:13.5%;--pf:1;--t:33%;--rot:2.5deg;--sx:-40vw;--sy:-2vh;--i:2">
+          <span class="oc__card"><span class="oc__media oc__media--code-light"><pre class="oc__code"><span class="k">const</span> job = defineJob(
+  <span class="s">"send-welcome"</span>,
+  { maxAttempts: 3 }
+);
+
+<span class="c">// same transaction</span>
+<span class="k">await</span> sql.begin(
+  <span class="k">async</span> (tx) =&gt; {
+  <span class="k">await</span> enqueue(tx, job,
+    { userId })
+});</pre></span><span class="oc__foot"><span class="oc__name">lineup</span><span class="oc__line">TypeScript · Postgres</span></span></span>
+        </a>
+        <a class="oc oc--l" href="#sc-tenantkit" tabindex="-1" data-oc style="--l:0.5%;--pf:0.45;--t:47%;--rot:-4deg;--sx:-52vw;--sy:10vh;--i:3">
+          <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code"><span class="k">CREATE POLICY</span>
+  tenant_isolation
+  <span class="k">ON</span> "projects"
+  <span class="k">USING</span> (
+    "tenant_id" =
+    app_current_tenant()
+  )
+  <span class="k">WITH CHECK</span> (
+    "tenant_id" =
+    app_current_tenant()
+  );</pre></span><span class="oc__foot"><span class="oc__name">tenantkit</span><span class="oc__line">NestJS · Prisma</span></span></span>
+        </a>
+        <a class="oc oc--l" href="#sc-tracksmith" tabindex="-1" data-oc style="--l:11%;--pf:1;--t:72%;--rot:3deg;--sx:-36vw;--sy:34vh;--i:4">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/tracksmith-phone.jpg" alt="tracksmith tracking page on a phone" width="420" height="780" decoding="async" style="object-position:50% 12%" /></span><span class="oc__foot"><span class="oc__name">tracksmith</span><span class="oc__line">Bun · Hono · React 19</span></span></span>
+        </a>
+        <a class="oc oc--r" href="#shipkit" tabindex="-1" data-oc style="--r:8.5%;--pf:1;--t:-5%;--rot:4deg;--sx:36vw;--sy:-40vh;--i:5">
+          <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code">{
+  "method":
+    <span class="s">"tools/call"</span>,
+  "params": {
+    "name":
+      <span class="s">"search_hs_codes"</span>,
+    "arguments": {
+      "query":
+      <span class="s">"leather handbag"</span>
+    }
+  }
+}</pre></span><span class="oc__foot"><span class="oc__name">shipkit-mcp</span><span class="oc__line">Bun · Elysia · MCP</span></span></span>
+        </a>
+        <a class="oc oc--r" href="#sc-boardroom" tabindex="-1" data-oc style="--r:-1%;--pf:0.45;--t:19%;--rot:-3deg;--sx:50vw;--sy:-14vh;--i:6">
+          <span class="oc__card"><span class="oc__media oc__media--img"><img src="shots/boardroom.jpg" alt="boardroom In progress column" width="1280" height="320" decoding="async" style="object-position:33% 0" /></span><span class="oc__foot"><span class="oc__name">boardroom</span><span class="oc__line">React 19 · WebSockets</span></span></span>
+        </a>
+        <a class="oc oc--r" href="#sc-evalkit" tabindex="-1" data-oc style="--r:12%;--pf:1;--t:43%;--rot:-2.5deg;--sx:40vw;--sy:6vh;--i:7">
+          <span class="oc__card"><span class="oc__media oc__media--code"><pre class="oc__code"><span class="k">$</span> bun run example
+
+double-charge   <span class="s">pass</span>
+outage          <span class="s">pass</span>
+failed-request  <span class="s">pass</span>
+leaked-key      <span class="s">pass</span>
+chargeback      <span class="s">pass</span>
+feature-request <span class="s">pass</span>
+
+<span class="c">6/6 passed,</span>
+<span class="c">6 from cache</span></pre></span><span class="oc__foot"><span class="oc__name">evalkit</span><span class="oc__line">TypeScript · Anthropic SDK</span></span></span>
+        </a>
+        <a class="oc oc--r" href="#sc-flagpole" tabindex="-1" data-oc style="--r:0%;--pf:0.45;--t:69%;--rot:4deg;--sx:48vw;--sy:32vh;--i:8">
+          <span class="oc__card"><span class="oc__media oc__media--code-light"><pre class="oc__code"><span class="k">from</span> flagpole <span class="k">import</span> User
+
+user = User(
+  key=<span class="s">"user-42"</span>,
+  attributes={
+    "plan": <span class="s">"pro"</span>
+  }
+)
+<span class="k">if</span> flags.is_enabled(
+  <span class="s">"new-checkout"</span>, user
+):
+  ...</pre></span><span class="oc__foot"><span class="oc__name">flagpole</span><span class="oc__line">Python · FastAPI</span></span></span>
+        </a>
+      </div>
       <div class="hero__text">
         <h1 class="hero__title">Full-stack engineer working with NestJS, Elysia and React</h1>
         <p class="hero__who">Mew <span aria-hidden="true">·</span> 7 years in web and mobile</p>
@@ -118,7 +216,16 @@
           <a class="link" href="https://github.com/ewmew11">GitHub profile</a>
         </div>
       </div>
+      <a class="scroll-cue" href="#run" data-scroll-cue><span>Scroll</span><svg class="icon icon--down" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+    </div>
 
+    <!-- ───────────── The run: rises over the hero ───────────── -->
+    <section class="lead-run" id="run" aria-labelledby="run-title">
+      <div class="lead-run__head">
+        <h2 class="section-title" id="run-title">One command, real output</h2>
+        <p class="lead-run__note">paystream's demo script, replayed from a real run. Payments settle, get declined or get rejected by the fraud rules, and the ledger still balances.</p>
+      </div>
       <figure class="term" aria-labelledby="hero-cap">
         <figcaption class="term__label" id="hero-cap">
           <span>paystream · scripts/demo.sh</span>

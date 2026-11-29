@@ -366,6 +366,10 @@ if ("IntersectionObserver" in window && navInd) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const pinMQ = matchMedia("(min-width: 60rem) and (min-height: 40rem)");
   const hero = document.querySelector(".hero");
+  const heroTrack = document.querySelector("[data-hero-track]");
+  const cards = [...document.querySelectorAll("[data-oc]")];
+  const cue = document.querySelector("[data-scroll-cue]");
+  const navBar = document.querySelector(".nav");
   const band = document.querySelector("main > section.band");
   const sc = document.querySelector("[data-showcase]");
   const items = sc ? [...sc.querySelectorAll("[data-sc-item]")] : [];
@@ -392,10 +396,11 @@ if ("IntersectionObserver" in window && navInd) {
 
   function measure() {
     const vh = innerHeight;
-    if (hero) {
-      const r = hero.getBoundingClientRect();
-      tgt.hero = clamp(-r.top / (r.height * 0.8));
-    }
+    if (heroTrack && html.classList.contains("sc-pin")) {
+      // 0 at the top, 1 after scrolling 70% of a screen into the pinned hero.
+      const top = heroTrack.getBoundingClientRect().top - (navBar?.offsetHeight || 0);
+      tgt.hero = clamp(-top / (vh * 0.7));
+    } else tgt.hero = 0;
     if (band) {
       const r = band.getBoundingClientRect();
       const enter = clamp((r.top - vh * 0.2) / (vh * 0.65));
@@ -458,12 +463,16 @@ if ("IntersectionObserver" in window && navInd) {
   const win = sc?.querySelector(".showcase__window");
   const meter = sc?.querySelector(".showcase__meter span");
   const heroText = hero?.querySelector(".hero__text");
-  const heroTerm = hero?.querySelector(".term");
   const localTargets = items.map((el) => [...el.querySelectorAll(".sc__shot > img")]);
+  let lastHx = "";
   function write() {
     const hx = cur.hero.toFixed(4);
-    heroText?.style.setProperty("--hero-x", hx);
-    heroTerm?.style.setProperty("--hero-x", hx);
+    if (hx !== lastHx) {
+      lastHx = hx;
+      heroText?.style.setProperty("--hx", hx);
+      cue?.style.setProperty("--hx", hx);
+      for (const c of cards) c.style.setProperty("--hx", hx);
+    }
     band?.style.setProperty("--band-k", cur.band.toFixed(4));
     if (sc && html.classList.contains("sc-pin")) {
       meter?.style.setProperty("--sc-p", cur.scP.toFixed(4));
@@ -557,6 +566,52 @@ if ("IntersectionObserver" in window && navInd) {
     items.forEach((el) => el.classList.add("is-in"));
   }
 
+  // A hero card for a showcase project lands on its step, like the rail does.
+  cards.forEach((c) =>
+    c.addEventListener("click", (e) => {
+      const tab = tabs.find((t) => t.getAttribute("href") === c.getAttribute("href"));
+      if (tab && html.classList.contains("sc-pin")) { e.preventDefault(); tab.click(); }
+    }),
+  );
+
+  // Intro: cards start in a small ring around the middle of the hero, the
+  // orbit spins, then each card flies out to its place and the copy blurs in.
+  // The head script sets html.hero-intro before first paint when it applies.
+  function intro() {
+    if (!html.classList.contains("hero-intro")) return;
+    const done = () => html.classList.remove("hero-intro", "hero-ring", "hero-fly");
+    const nav0 = performance.getEntriesByType?.("navigation")[0];
+    if (scrollY > 40 || nav0?.type === "back_forward" || !html.classList.contains("sc-pin") || !cards.length) {
+      done();
+      return;
+    }
+    window.__heroIntro = true;
+    const orbit = hero.querySelector("[data-orbit]");
+    const o = orbit.getBoundingClientRect();
+    const ox = o.left + o.width / 2, oy = o.top + o.height / 2;
+    const R = Math.min(170, o.height * 0.2);
+    cards.forEach((c, i) => {
+      const r = c.getBoundingClientRect();
+      const a = (-90 + (i * 360) / cards.length) * (Math.PI / 180);
+      const rx = ox + R * Math.cos(a) - (r.left + r.width / 2);
+      const ry = oy + R * Math.sin(a) - (r.top + r.height / 2);
+      let rr = (a * 180) / Math.PI + 90;
+      if (rr > 180) rr -= 360;
+      const card = c.firstElementChild;
+      card.style.setProperty("--rx", `${rx.toFixed(1)}px`);
+      card.style.setProperty("--ry", `${ry.toFixed(1)}px`);
+      card.style.setProperty("--rr", `${rr.toFixed(1)}deg`);
+    });
+    void orbit.offsetWidth;
+    html.classList.add("hero-ring");
+    orbit.animate([{ rotate: "-110deg" }, { rotate: "0deg" }], { duration: 1700, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    setTimeout(() => {
+      html.classList.add("hero-fly");
+      html.classList.remove("hero-intro", "hero-ring");
+      setTimeout(() => html.classList.remove("hero-fly"), 1700);
+    }, 520);
+  }
+
   reduce.addEventListener("change", onModeChange);
   pinMQ.addEventListener("change", onModeChange);
   addEventListener("scroll", kick, { passive: true });
@@ -572,4 +627,5 @@ if ("IntersectionObserver" in window && navInd) {
     for (const k of keys) cur[k] = tgt[k];
     write();
   }
+  intro();
 })();
