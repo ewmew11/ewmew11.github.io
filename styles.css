@@ -178,21 +178,15 @@ kbd {
 .sec-lede { font-size: var(--text-base); line-height: 1.5; color: var(--color-muted); max-width: 46ch; }
 .kicker { font: 400 var(--text-xs)/1.3 var(--font-mono); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-muted); }
 
-/* Hand-drawn underline: drawn once, then it "boils" between three frames. */
+/* Hand-drawn underline */
 .scribble { position: absolute; left: -2%; bottom: 0; width: 104%; height: 0.36em; pointer-events: none; }
 .scribble svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.scribble path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
-.scribble__f1, .scribble__f2 { opacity: 0; }
-html.motion .scribble path { stroke-dashoffset: 1; }
-html.motion .scribble.is-drawn .scribble__f0 path { animation: draw 720ms cubic-bezier(0.4, 0, 0.2, 1) 120ms forwards; }
-html.motion .scribble.is-idle path { stroke-dashoffset: 0; animation: none; }
-html.motion .scribble.is-idle .scribble__f0 { animation: boil0 0.6s step-end infinite; }
-html.motion .scribble.is-idle .scribble__f1 { animation: boil1 0.6s step-end infinite; }
-html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end infinite; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes boil0 { 0% { opacity: 1; } 33.3%, 100% { opacity: 0; } }
-@keyframes boil1 { 0%, 33.3% { opacity: 0; } 33.4% { opacity: 1; } 66.6%, 100% { opacity: 0; } }
-@keyframes boil2 { 0%, 66.6% { opacity: 0; } 66.7%, 100% { opacity: 1; } }
+.scribble__ink { color: inherit; }
+/* Ink: one brush stroke sweeps in left to right, then rests. No boil. */
+html.motion .scribble .scribble__ink { clip-path: inset(-40% 100% -40% 0); }
+html.motion .scribble.is-drawn .scribble__ink { animation: ink-sweep 900ms cubic-bezier(0.55, 0.05, 0.25, 1) 120ms forwards; }
+html.motion .scribble.is-idle .scribble__ink { clip-path: inset(-40% 0 -40% 0); animation: none; }
+@keyframes ink-sweep { to { clip-path: inset(-40% 0 -40% 0); } }
 
 /* Project avatars: a soft tint and the repo's initials */
 .av {
@@ -220,7 +214,7 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
 .hero__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: var(--space-md); text-align: center; max-width: 46rem; }
 .hero__title { font-size: clamp(2.5rem, 1.5rem + 2.6vw, 3.5rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 17ch; }
 .hero__mark { position: relative; display: inline-block; padding-bottom: 0.12em; }
-.hero__mark .scribble { color: var(--color-accent); height: 0.22em; bottom: -0.04em; left: 1%; width: 98%; }
+.hero__mark .scribble { color: var(--color-accent); height: 0.3em; bottom: -0.1em; left: 0; width: 100%; }
 .hero__who { font-weight: 500; color: var(--color-ink-2); }
 .hero__lede { font-size: var(--text-lg); line-height: 1.55; color: var(--color-muted); max-width: 44ch; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: var(--space-2xs); }

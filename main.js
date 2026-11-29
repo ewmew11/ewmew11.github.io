@@ -616,7 +616,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
           const delay = el.closest(".hero") && window.__heroIntro ? 1500 : 0;
           setTimeout(() => {
             el.classList.add("is-drawn");
-            setTimeout(() => { el.classList.remove("is-drawn"); el.classList.add("is-idle"); }, 900);
+            setTimeout(() => { el.classList.remove("is-drawn"); el.classList.add("is-idle"); }, 1100);
           }, delay);
         } else {
           el.classList.add("is-in");
