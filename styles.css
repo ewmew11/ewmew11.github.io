@@ -865,3 +865,19 @@ html.motion .row.is-in, html.motion .zz__row.is-in { opacity: 1; translate: 0 0;
   .term__body, .cmd__body, .code pre, .term .ok, .term .prompt, .term .key { color: var(--color-ink); white-space: pre-wrap; overflow: visible; }
   .term__body .ln { opacity: 1 !important; transform: none !important; }
 }
+
+/* ═════════════ Pixel critter (buddy.js) ═════════════ */
+.buddy {
+  position: fixed; right: 1.25rem; bottom: 0.75rem; z-index: 40;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  line-height: 0; image-rendering: pixelated;
+  will-change: transform;
+}
+.buddy svg { display: block; filter: drop-shadow(0 2px 0 oklch(20% 0.02 40 / 0.18)); }
+.buddy g { display: none; }
+.buddy svg[data-on="stand"] [data-f="stand"],
+.buddy svg[data-on="blink"] [data-f="blink"],
+.buddy svg[data-on="a"] [data-f="a"],
+.buddy svg[data-on="b"] [data-f="b"] { display: inline; }
+.buddy:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
+@media print { .buddy { display: none; } }
