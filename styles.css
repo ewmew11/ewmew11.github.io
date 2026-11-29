@@ -205,6 +205,8 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
 .av--lg { width: 4.5rem; height: 4.5rem; font-size: 1.25rem; box-shadow: none; }
 .av--xs { width: 1.5rem; height: 1.5rem; font-size: 0.5625rem; }
 .av--face { width: 1em; height: 1em; font-size: inherit; }
+.av--logo { background: var(--color-paper); box-shadow: 0 0 0 1px var(--color-rule); color: var(--color-ink); }
+.av--logo svg { width: 58%; height: 58%; }
 
 /* ═════════════ 1 · Hero ═════════════ */
 .hero-track { position: relative; background: var(--color-paper); }
@@ -308,11 +310,17 @@ html.motion .scribble.is-idle .scribble__f2 { animation: boil2 0.6s step-end inf
     radial-gradient(90% 120% at 0% 100%, oklch(90% 0.07 calc(var(--h) - 20)) 0%, transparent 70%),
     oklch(95% 0.03 var(--h));
 }
+.pf__cover-logos { position: relative; z-index: 1; display: flex; gap: 0.5rem; margin-bottom: auto; }
+.pf__cover-logo { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 10px; background: var(--color-paper); color: var(--color-ink); box-shadow: 0 1px 2px oklch(20% 0.02 40 / 0.08), 0 6px 16px -8px oklch(20% 0.02 40 / 0.25); }
+.pf__cover-logo svg { width: 1.5rem; height: 1.5rem; }
+.pf__cover:has(.pf__cover-logos) { align-content: space-between; }
 .pf__cover-area { position: relative; z-index: 1; font: 600 clamp(1.25rem, 0.9rem + 1.1vw, 1.75rem)/1.1 var(--font-display); letter-spacing: -0.035em; color: oklch(30% 0.09 var(--h)); }
 .pf__cover-repo { position: relative; z-index: 1; font: 400 var(--text-xs)/1 var(--font-mono); color: oklch(38% 0.08 var(--h)); }
 .pf__cover-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
 .pf__tags { display: flex; flex-wrap: wrap; gap: 0.375rem; list-style: none; margin: 0; padding: 0; }
-.pf__tags li { font-size: 0.6875rem; line-height: 1; color: var(--color-ink); padding: 0.375rem 0.625rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-rule); }
+.pf__tags li { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.6875rem; line-height: 1; color: var(--color-ink); padding: 0.375rem 0.625rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-rule); }
+.pf__tags li:has(.tl) { padding-left: 0.4375rem; }
+.tl { width: 1rem; height: 1rem; flex: none; }
 .pf__tabs { display: flex; gap: 1.5rem; border-bottom: var(--rule-1) solid var(--color-rule); }
 .pf__tabs a {
   padding: 0.625rem 0; margin-bottom: -1px; font-size: var(--text-sm); color: var(--color-muted); text-decoration: none;
