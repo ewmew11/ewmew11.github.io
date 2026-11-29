@@ -613,7 +613,7 @@ if ("IntersectionObserver" in window && navLinks.length) {
         const el = e.target;
         reveal.unobserve(el);
         if (el.matches("[data-scribble]")) {
-          const delay = el.closest(".hero") && window.__heroIntro ? 1500 : 0;
+          const delay = !el.closest(".hero") ? 0 : window.__heroIntro ? 1500 : pinned() ? 0 : 1000;
           setTimeout(() => {
             el.classList.add("is-drawn");
             setTimeout(() => { el.classList.remove("is-drawn"); el.classList.add("is-idle"); }, 1100);
@@ -624,6 +624,28 @@ if ("IntersectionObserver" in window && navLinks.length) {
       }
     }, { rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".row, .zz__row, [data-scribble]").forEach((el) => reveal.observe(el));
+
+    // Phones and small windows (no pinned stage): pieces rise in as they
+    // enter, siblings staggered. Hidden state needs [data-rv], which only JS
+    // adds, and only applies outside html.pin, so nothing sticks hidden.
+    const RV = [
+      ".sec-head", ".pf__crumb", ".pf__identity", ".pf__cover", ".pf__media", ".pf__tags li",
+      ".pf__list--where li", ".community", ".pain .note", ".row dl > div", ".zz__stage",
+      ".cigrid__list > *", ".repogrid > *", ".ticket__main", ".ticket__stub",
+    ].join(",");
+    const rv = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("is-rv");
+        rv.unobserve(e.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(RV).forEach((el) => {
+      const sib = [...el.parentElement.children].indexOf(el);
+      el.style.setProperty("--rv-i", Math.min(sib, 8));
+      el.setAttribute("data-rv", "");
+      rv.observe(el);
+    });
 
     // Decode the showcase screenshots before the stage arrives.
     if (pf) {

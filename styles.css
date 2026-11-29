@@ -681,7 +681,6 @@ html.motion .row.is-in .row__title strong { animation: shimmer 2.4s var(--ease-s
   .oc { width: 7.75rem; margin-inline: -0.5rem; }
   .oc:nth-child(n+4) { display: none; }
   .hero__chip { display: none; }
-  .hero__mark .scribble { display: none; }
 }
 
 /* ═════════════ Pinned stages (html.pin) ═════════════
@@ -875,3 +874,46 @@ html.motion .row.is-in, html.motion .zz__row.is-in { opacity: 1; translate: 0 0;
 .buddy svg[data-on="b"] [data-f="b"] { display: inline; }
 .buddy:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
 @media print { .buddy { display: none; } }
+
+/* ═════════════ Phone motion (no pinned stage) ═════════════
+ * The hero plays in on load, then everything below rises in as it enters.
+ * Only opacity, translate and scale move, so it stays on the compositor. */
+@media (max-width: 59.99rem) {
+  .hero__mark { display: inline-block; }
+  .hero__mark .scribble { height: 0.32em; bottom: -0.16em; }
+}
+html.motion:not(.pin) .hero__title,
+html.motion:not(.pin) .hero__who,
+html.motion:not(.pin) .hero__lede,
+html.motion:not(.pin) .hero__actions,
+html.motion:not(.pin) .hero__chip { animation: m-rise 0.9s var(--ease-out) both; }
+html.motion:not(.pin) .hero__who { animation-delay: 0.14s; }
+html.motion:not(.pin) .hero__lede { animation-delay: 0.24s; }
+html.motion:not(.pin) .hero__actions { animation-delay: 0.34s; }
+html.motion:not(.pin) .hero__chip { animation-delay: 0.42s; }
+html.motion:not(.pin) .oc__card {
+  animation:
+    m-deal 0.95s cubic-bezier(0.22, 1.2, 0.36, 1) calc(0.45s + var(--i) * 0.09s) both,
+    m-float 3.6s ease-in-out calc(1.6s + var(--i) * 0.45s) infinite alternate;
+}
+@keyframes m-rise { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes m-deal { from { opacity: 0; translate: 0 70px; scale: 0.86; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes m-float { from { translate: 0 0; } to { translate: 0 -7px; } }
+
+html.motion:not(.pin) [data-rv] {
+  opacity: 0; translate: 0 26px;
+  transition: opacity 0.7s var(--ease-out), translate 0.85s var(--ease-out), scale 0.85s var(--ease-out);
+  transition-delay: calc(var(--rv-i, 0) * 70ms);
+}
+html.motion:not(.pin) [data-rv].is-rv { opacity: 1; translate: 0 0; scale: 1; }
+/* Small things pop rather than rise */
+html.motion:not(.pin) .pf__tags li[data-rv],
+html.motion:not(.pin) .cigrid__list > [data-rv],
+html.motion:not(.pin) .repogrid > [data-rv] { translate: 0 8px; scale: 0.8; transition-delay: calc(var(--rv-i, 0) * 45ms); }
+html.motion:not(.pin) .pf__tags li[data-rv].is-rv,
+html.motion:not(.pin) .cigrid__list > [data-rv].is-rv,
+html.motion:not(.pin) .repogrid > [data-rv].is-rv { translate: 0 0; scale: 1; }
+/* List rows slide in from the side */
+html.motion:not(.pin) .pf__list--where li[data-rv] { translate: 18px 0; }
+/* Sticky notes get slapped on */
+html.motion:not(.pin) .pain .note[data-rv] { translate: 0 0; scale: 1.18; transition-duration: 0.35s, 0.5s, 0.5s; transition-timing-function: ease-out, ease-out, cubic-bezier(0.33, 1.4, 0.68, 1); }
